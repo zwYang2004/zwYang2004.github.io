@@ -1,5 +1,3 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700&display=swap');
-
 /* CSS Custom Design System for Zhiwen Yang's Personal Academic Website */
 
 :root {
@@ -13,15 +11,15 @@
     --text-secondary: hsl(220, 15%, 72%);
     --text-subtle: hsl(220, 14%, 64%);    /* >= 5.4:1 on --bg-card, >= 6.1:1 on --bg-main */
     
-    /* Branding Accent — single hue family (deep teal).
-       Previously purple + cyan + gold; collapsed to one hue with two depths so
-       existing --accent-purple call sites keep working as a quiet secondary. */
-    --accent-cyan: hsl(187, 50%, 62%);
-    --accent-cyan-hover: hsl(187, 56%, 70%);
-    --accent-cyan-glow: hsla(187, 50%, 62%, 0.18);
-    --accent-purple: hsl(187, 38%, 58%);  /* >= 6.0:1 on --bg-card */
-    --accent-purple-glow: hsla(187, 38%, 58%, 0.16);
-    --accent-gold: hsl(187, 38%, 60%);
+    /* Branding Accent — single hue family (academic brick red). */
+    --accent: #d97373;
+    --accent-hover: #e68a8a;
+    --accent-cyan: #d97373;
+    --accent-cyan-hover: #e68a8a;
+    --accent-cyan-glow: rgba(217, 115, 115, 0.16);
+    --accent-purple: #d97373;
+    --accent-purple-glow: rgba(217, 115, 115, 0.14);
+    --accent-gold: #d97373;
     
     /* Shadow / Glassmorphism */
     --glass-bg: rgba(255, 255, 255, 0.02);
@@ -73,13 +71,15 @@
     --text-secondary: #374151;            /* Readable dark slate */
     --text-subtle: #6b7280;               /* Muted meta grey */
     
-    /* Single accent hue: classic academic crimson (Stanford / Nature style) */
-    --accent-cyan: #c04b41;               /* Academic crimson */
-    --accent-cyan-hover: #c04b41;         /* Darker crimson hover */
-    --accent-cyan-glow: rgba(158, 58, 51, 0.08);
-    --accent-purple: #c04b41;
-    --accent-purple-glow: rgba(158, 58, 51, 0.07);
-    --accent-gold: #c04b41;
+    /* Single accent hue: academic brick red (#9b2c2c) */
+    --accent: #9b2c2c;
+    --accent-hover: #7f1d1d;
+    --accent-cyan: #9b2c2c;
+    --accent-cyan-hover: #7f1d1d;
+    --accent-cyan-glow: rgba(155, 44, 44, 0.08);
+    --accent-purple: #9b2c2c;
+    --accent-purple-glow: rgba(155, 44, 44, 0.07);
+    --accent-gold: #9b2c2c;
     
     --glass-bg: #ffffff;                  /* Card background is solid white in light mode */
     --glass-border: #e5e7eb;
@@ -164,27 +164,6 @@ body {
     overflow-x: clip;
     line-height: var(--lh-body);
     transition: color 0.4s ease;
-}
-
-/* 3D WebGL Canvas Layer */
-#hero-canvas {
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100vw;
-    height: 100vh;
-    z-index: -1;
-    pointer-events: none;
-    transition: opacity 0.5s ease;
-    opacity: 0.18; /* quieter background for academic scan */
-}
-
-.light-mode #hero-canvas {
-    opacity: 0.06;
-}
-
-.dark-mode #hero-canvas {
-    opacity: 0.14;
 }
 
 /* Layout Utilities */
@@ -3643,9 +3622,9 @@ select.form-input {
         --text-primary: #000000;
         --text-secondary: #333333;
         --text-subtle: #444444;
-        --accent-cyan: #c04b41;
-        --accent-purple: #c04b41;
-        --accent-gold: #c04b41;
+        --accent-cyan: #9b2c2c;
+        --accent-purple: #9b2c2c;
+        --accent-gold: #9b2c2c;
         --border-color: #cccccc;
         --glass-bg: #ffffff;
         --glass-border: #cccccc;
@@ -3656,13 +3635,12 @@ select.form-input {
         background: #ffffff !important;
         color: #000000 !important;
         font-size: 10.5pt !important;
-        font-family: 'Inter', 'Noto Sans SC', sans-serif !important;
+        font-family: var(--font-body) !important;
     }
     
     /* 2. Hide Interactive UI Elements */
     #header, 
     #footer, 
-    #hero-canvas, 
     #theme-toggle, 
     #mobile-nav-toggle, 
     .bio-toggle, 
@@ -5034,7 +5012,7 @@ body { line-height: 1.7; }
 .timeline-item-modern { margin-bottom: 1.75rem !important; }
 
 /* ===== v1.8.0: profile card, compact hero, link system, 2-weight type ===== */
-:root, .light-mode { --accent-cyan: #c04b41; --accent-cyan-hover: #c04b41; --accent-purple: #c04b41; --accent-gold: #c04b41; }
+:root, .light-mode { --accent-cyan: #9b2c2c; --accent-cyan-hover: #9b2c2c; --accent-purple: #9b2c2c; --accent-gold: #9b2c2c; }
 html body { font-weight: 400; }
 b, strong, h1, h2, h3, h4, h5 { font-weight: 600 !important; }
 #hero { min-height: auto !important; padding: 7rem 0 0 !important; }
@@ -5065,20 +5043,20 @@ b, strong, h1, h2, h3, h4, h5 { font-weight: 600 !important; }
 /* Content links: red, no underline, underline on hover only */
 .bio-inline-link, .news-text a, .timeline-inst-modern a, #tab-experience a,
 .home-callout a, .profile-card a, .contact-link a, #tab-contact a, .pub-row-authors a, .home-pub-authors a {
-    color: #c04b41 !important;
+    color: #9b2c2c !important;
     text-decoration: none !important;
     border-bottom: none !important;
     font-weight: inherit !important;
 }
 .bio-inline-link:hover, .news-text a:hover, .timeline-inst-modern a:hover, #tab-experience a:hover,
 .home-callout a:hover, .profile-card a:hover, #tab-contact a:hover {
-    color: #c04b41 !important;
+    color: #9b2c2c !important;
     text-decoration: underline !important;
     text-underline-offset: 3px;
     border-bottom: none !important;
 }
 .pub-row-authors a, .home-pub-authors a { color: inherit !important; }
-.pub-row-authors a:hover, .home-pub-authors a:hover { color: #c04b41 !important; text-decoration: underline !important; }
+.pub-row-authors a:hover, .home-pub-authors a:hover { color: #9b2c2c !important; text-decoration: underline !important; }
 .hero-cv-link[hidden] { display: none !important; }
 
 /* v1.8.1: Hide all EN/中 language toggle pills */
@@ -5115,7 +5093,7 @@ b, strong, h1, h2, h3, h4, h5 { font-weight: 600 !important; }
 }
 
 .profile-card-links-grid a {
-    color: var(--accent, #c04b41);
+    color: var(--accent, #9b2c2c);
     text-decoration: none;
     white-space: nowrap;
     overflow: hidden;
@@ -5192,15 +5170,15 @@ b, strong, h1, h2, h3, h4, h5 { font-weight: 600 !important; }
 .social-link-btn:hover,
 .contact-social-btn:hover,
 .social-links a:hover {
-    color: var(--accent, #c04b41) !important;
-    border-color: var(--accent, #c04b41) !important;
+    color: var(--accent, #9b2c2c) !important;
+    border-color: var(--accent, #9b2c2c) !important;
     text-decoration: none !important;
 }
 
 .social-link-btn:hover i,
 .contact-social-btn:hover i,
 .social-links a:hover i {
-    color: var(--accent, #c04b41) !important;
+    color: var(--accent, #9b2c2c) !important;
 }
 
 /* v1.8.8: Remove uppercase transform on Contact labels and card headings */
@@ -5232,12 +5210,12 @@ b, strong, h1, h2, h3, h4, h5 { font-weight: 600 !important; }
 }
 
 .contact-social-links .sidebar-action-btn:hover {
-    color: var(--accent, #c04b41) !important;
-    border-color: var(--accent, #c04b41) !important;
+    color: var(--accent, #9b2c2c) !important;
+    border-color: var(--accent, #9b2c2c) !important;
 }
 
 .contact-social-links .sidebar-action-btn:hover i {
-    color: var(--accent, #c04b41) !important;
+    color: var(--accent, #9b2c2c) !important;
 }
 
 /* v1.9.0: Ensure floated .profile-card sits above adjacent block flow so all links are clickable */
@@ -5368,7 +5346,7 @@ ul.home-pub-list.open-science-grid > li:last-child {
 }
 
 .selected-exp-org {
-    color: var(--accent, #c04b41);
+    color: var(--accent, #9b2c2c);
     text-decoration: none;
     font-weight: 400;
     font-size: 0.98rem;
@@ -5447,7 +5425,7 @@ header#navbar,
 
 #navbar .nav-links a.active,
 .navbar .nav-links a.active {
-    background: rgba(192, 75, 65, 0.35) !important;
+    background: rgba(155, 44, 44, 0.35) !important;
     color: #ffffff !important;
     border-radius: 6px !important;
     padding: 0.35rem 0.75rem !important;
@@ -5501,7 +5479,7 @@ header#header .nav-link:hover {
 }
 
 header#header .nav-link.active {
-    background: rgba(192, 75, 65, 0.35) !important;
+    background: rgba(155, 44, 44, 0.35) !important;
     color: #ffffff !important;
     border-radius: 6px !important;
 }
@@ -5521,10 +5499,10 @@ header#header i {
     width: 42px;
     height: 42px;
     border-radius: 50%;
-    background: #c04b41;
+    background: #9b2c2c;
     color: #ffffff;
     border: none;
-    box-shadow: 0 4px 12px rgba(192, 75, 65, 0.35);
+    box-shadow: 0 4px 12px rgba(155, 44, 44, 0.35);
     cursor: pointer;
     display: flex;
     align-items: center;
@@ -5544,7 +5522,7 @@ header#header i {
 }
 
 #back-to-top:hover {
-    background: #a83d34;
+    background: #7f1d1d;
 }
 
 /* v2.1.8: Tighten top gap across all page tabs and their first section */
@@ -5640,8 +5618,8 @@ html.dark-mode .profile-card li {
 }
 
 html.dark-mode .callout-box {
-    background: rgba(192, 75, 65, 0.12) !important;
-    border-color: rgba(192, 75, 65, 0.35) !important;
+    background: rgba(155, 44, 44, 0.12) !important;
+    border-color: rgba(155, 44, 44, 0.35) !important;
     color: #e5e7eb !important;
 }
 
@@ -5668,8 +5646,8 @@ html.dark-mode #back-to-top {
 }
 
 html.dark-mode .home-callout {
-    background: rgba(192, 75, 65, 0.14) !important;
-    border-color: rgba(192, 75, 65, 0.4) !important;
+    background: rgba(155, 44, 44, 0.14) !important;
+    border-color: rgba(155, 44, 44, 0.4) !important;
     color: #e5e7eb !important;
 }
 
@@ -5710,4 +5688,57 @@ html.dark-mode .me-highlight,
 html.dark-mode .home-pub-authors strong,
 html.dark-mode #tab-publications .pub-row-authors .me-highlight {
     color: #f3f4f6 !important;
+}
+
+/* ==========================================
+   v2.4.0: Unified Academic Brick-Red (#9b2c2c) & Hairline Borders
+   ========================================== */
+.home-pubs-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-bottom: 1.2rem;
+}
+
+.home-pubs-header .section-title {
+    margin-bottom: 0 !important;
+}
+
+.home-pub-legend {
+    margin: 0 !important;
+    font-size: 0.8rem;
+    color: var(--text-subtle);
+}
+
+.profile-card {
+    border: 1px solid var(--border-color) !important;
+    box-shadow: none !important;
+}
+
+.profile-card-photo {
+    box-shadow: none !important;
+    border: 2px solid var(--border-color) !important;
+}
+
+.home-pub-thumb-img {
+    border: 1px solid var(--border-color);
+    border-radius: 4px;
+}
+
+html.dark-mode .bio-inline-link,
+html.dark-mode .news-text a,
+html.dark-mode .timeline-inst-modern a,
+html.dark-mode #tab-experience a,
+html.dark-mode .home-callout a,
+html.dark-mode .profile-card a,
+html.dark-mode #tab-contact a,
+html.dark-mode .pub-row-authors a:hover,
+html.dark-mode .home-pub-authors a:hover {
+    color: #d97373 !important;
+}
+
+html.dark-mode .section-title::after {
+    background: #d97373;
 }

@@ -3,24 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Zhiwen Yang | AI for Science & Data Science · Seeking PhD Fall 2028</title>
-    <meta name="description" content="Zhiwen Yang (杨志文) — Master student at PolyU. Research in mathematical modeling, machine learning, and biomedical data science. Seeking Ph.D. opportunities for Fall 2028.">
-    <meta name="keywords" content="Zhiwen Yang, 杨志文, AI for Science, Computational Biology, Gene Regulatory Networks, Proteomics, Westlake University, HKUST, PolyU">
+    <title>Zhiwen Yang | AI for Molecular &amp; Cellular Biology</title>
+    <meta name="description" content="Zhiwen Yang (杨志文) — M.Sc. student at PolyU. Evaluation-first machine learning for molecular and cellular biology: benchmarking, gene regulation, and proteomics. Seeking Ph.D. for Fall 2028.">
+    <meta name="keywords" content="Zhiwen Yang, 杨志文, AI for Science, Computational Biology, Gene Regulatory Networks, Proteomics, Evaluation-First Benchmarking, Westlake University, HKUST, PolyU">
     <meta name="author" content="Zhiwen Yang">
     
     <!-- Open Graph / Facebook -->
     <meta property="og:type" content="website">
     <meta property="og:url" content="https://zwyang2004.github.io/">
-    <meta property="og:title" content="Zhiwen Yang | AI for Science & Data Science · Seeking PhD Fall 2028">
-    <meta property="og:description" content="AI for Science & Data Science. Research interests center on mathematical modeling, machine learning, and biomedical data.">
+    <meta property="og:title" content="Zhiwen Yang | AI for Molecular &amp; Cellular Biology">
+    <meta property="og:description" content="Evaluation-first machine learning for molecular and cellular biology: benchmarking, gene regulation, and proteomics.">
     <meta property="og:image" content="https://zwyang2004.github.io/assets/img/profile.jpg">
 
     <!-- Twitter -->
     <meta property="twitter:card" content="summary_large_image">
     <meta property="twitter:url" content="https://zwyang2004.github.io/">
-    <meta property="twitter:title" content="Zhiwen Yang | AI for Science & Data Science · Seeking PhD Fall 2028">
-    <meta property="twitter:description" content="AI for Science & Data Science. Research interests center on mathematical modeling, machine learning, and biomedical data.">
+    <meta property="twitter:title" content="Zhiwen Yang | AI for Molecular &amp; Cellular Biology">
+    <meta property="twitter:description" content="Evaluation-first machine learning for molecular and cellular biology: benchmarking, gene regulation, and proteomics.">
     <meta property="twitter:image" content="https://zwyang2004.github.io/assets/img/profile.jpg">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/img/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32x32.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon-180x180.png">
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -30,11 +35,7 @@
     <!-- FontAwesome for Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <!-- Main Style -->
-    <link rel="stylesheet" href="assets/css/style.css?v=2.3.4">
-    <!-- CDNs: Three.js for 3D Background and GSAP for scroll animations -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js" defer></script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js" defer></script>
+    <link rel="stylesheet" href="assets/css/style.css?v=2.4.0">
 </head>
 <body> <!-- Default to light mode (白天模式) -->
 
@@ -43,7 +44,6 @@
     <noscript>
         <style>
             .page-tab:not(#tab-blog-post) { display: block !important; }
-            #hero-canvas { display: none !important; }
             .animate-on-scroll { opacity: 1 !important; transform: none !important; }
             .lang-zh { display: none !important; }
             .noscript-banner {
@@ -59,9 +59,6 @@
             JavaScript is disabled, so all sections are shown below as one continuous page.
         </div>
     </noscript>
-
-    <!-- 3D WebGL Background Canvas -->
-    <canvas id="hero-canvas"></canvas>
 
     <!-- Navigation Header -->
     <header id="header">
@@ -100,7 +97,7 @@
                 <div class="container">
                     <div class="about-intro animate-on-scroll">
                         <div class="bio-header-container">
-                            <h2 class="section-title">📝 Biography</h2>
+                            <h2 class="section-title">Biography</h2>
                             <div class="bio-toggle">
                                 <button class="bio-btn active" data-lang="en">EN</button>
                                 <button class="bio-btn" data-lang="zh">中</button>
@@ -119,7 +116,7 @@
                                 <li><i class="fa-solid fa-file-pdf"></i><a href="files/Zhiwen_Yang_CV.pdf" target="_blank" rel="noopener">CV (PDF)</a></li>
                                 <li><i class="fa-brands fa-google-scholar"></i><a href="https://scholar.google.com/citations?hl=en&user=lIjJiH0AAAAJ" target="_blank" rel="noopener">Google Scholar</a></li>
                                 <li><i class="fa-brands fa-github"></i><a href="https://github.com/zwyang2004" target="_blank" rel="noopener">GitHub</a></li>
-                                <li><i class="fa-regular fa-face-smile"></i><a href="https://huggingface.co/Chris-young-2004" target="_blank" rel="noopener">Hugging Face</a></li>
+                                <li><i class="fa-solid fa-cube"></i><a href="https://huggingface.co/Chris-young-2004" target="_blank" rel="noopener">Hugging Face</a></li>
                                 <li><i class="fa-brands fa-linkedin"></i><a href="https://www.linkedin.com/in/zhiwen-yang-946751332/" target="_blank" rel="noopener">LinkedIn</a></li>
                                 <li><i class="fa-brands fa-orcid"></i><a href="https://orcid.org/0009-0009-1608-7554" target="_blank" rel="noopener">ORCID</a></li>
                             </ul>
@@ -127,7 +124,7 @@
                         <!-- English Biography -->
                         <div class="bio-content bio-active" id="bio-en">
                             <p class="bio-text">
-                                My name is Zhiwen Yang (杨志文). I am a Master student at <a href="https://www.polyu.edu.hk/" target="_blank" class="bio-inline-link">The Hong Kong Polytechnic University</a> (2026–2028). I am interested in how AI and mathematical modeling can help answer broad biological questions. My current work focuses on <strong>evaluation-first benchmarking of molecular prediction</strong>, <strong>mechanistic modeling of gene regulation and cellular perturbations</strong>, and <strong>mass spectrometry proteomics, from measurement to mechanism</strong>.
+                                My name is Zhiwen Yang (杨志文). I am a M.Sc. student in Medical Data Science at <a href="https://www.polyu.edu.hk/" target="_blank" class="bio-inline-link">The Hong Kong Polytechnic University</a> (2026–2028), advised by <a href="https://www.polyu.edu.hk/hti/people/academic-staff/dr-chen-junyi?sc_lang=en" target="_blank" class="bio-inline-link">Dr. Junyi (Jerry) Chen</a>. I work on <strong>evaluation-first machine learning for molecular and cellular biology</strong>, focusing on: (1) <strong>evaluation-first benchmarking of molecular prediction</strong>, (2) <strong>mechanistic modeling of gene regulation and cellular perturbations</strong>, and (3) <strong>mass spectrometry proteomics: from measurement to mechanism</strong>.
                             </p>
                             <p class="bio-text" style="margin-top: 1.2rem; margin-bottom: 1.5rem;">
                                 Previously, I obtained a B.Sc. in Mathematics and Applied Mathematics (2026) from Yangzhou University. I collaborate with Prof. <a href="https://scholar.google.com/citations?user=aPKKpSYAAAAJ" target="_blank" class="bio-inline-link">Jun Xia</a> (HKUST) and Chair Prof. <a href="https://scholar.google.com/citations?user=Y-nyLGIAAAAJ" target="_blank" class="bio-inline-link">Stan Z. Li</a> (IEEE Fellow, Westlake), and previously worked with Prof. <a href="https://en.westlake.edu.cn/faculty/tiannan-guo.html" target="_blank" class="bio-inline-link">Tiannan Guo</a> (Westlake). My research path began under Prof. <a href="https://scholar.google.com/citations?user=QkcU09oAAAAJ" target="_blank" class="bio-inline-link">Lai Zhang</a> at Yangzhou University. <strong>I am seeking Ph.D. opportunities starting Fall 2028.</strong>
@@ -137,7 +134,7 @@
                         <!-- Chinese Biography -->
                         <div class="bio-content" id="bio-zh" style="display: none;">
                             <p class="bio-text">
-                                我目前是<a href="https://www.polyu.edu.hk/" target="_blank" class="bio-inline-link">香港理工大学</a>理学硕士研究生（2026–2028）。我关注 AI 与数学建模能如何帮助回答更广泛的生物学问题。当前工作集中在<b>评测优先的分子预测基准</b>、<b>基因调控与细胞扰动的机制建模</b>，以及<b>从测量到机制的质谱蛋白质组学</b>。
+                                我目前是<a href="https://www.polyu.edu.hk/" target="_blank" class="bio-inline-link">香港理工大学</a>医疗数据科学理学硕士研究生（2026–2028），导师为<a href="https://www.polyu.edu.hk/hti/people/academic-staff/dr-chen-junyi?sc_lang=en" target="_blank" class="bio-inline-link">陈俊逸（Jerry Chen）博士</a>。我的研究围绕<strong>面向分子与细胞生物学的「评测优先」机器学习</strong>展开，集中在：(1) <b>评测优先的分子预测基准</b>、(2) <b>基因调控与细胞扰动的机制建模</b>，以及 (3) <b>从测量到机制的质谱蛋白质组学</b>。
                             </p>
                             <p class="bio-text" style="margin-top: 1.2rem; margin-bottom: 1.5rem;">
                                 2026 年获<a href="https://english.yzu.edu.cn/" target="_blank" class="bio-inline-link">扬州大学</a>数学与应用数学理学学士。合作导师包括<a href="https://scholar.google.com/citations?user=aPKKpSYAAAAJ" target="_blank" class="bio-inline-link">夏俊</a>教授（港科大）与<a href="https://scholar.google.com/citations?user=Y-nyLGIAAAAJ" target="_blank" class="bio-inline-link">李子青</a>讲席教授（西湖，IEEE Fellow），曾在西湖大学<a href="https://en.westlake.edu.cn/faculty/tiannan-guo.html" target="_blank" class="bio-inline-link">郭天南</a>教授课题组工作；科研起点为扬州大学<a href="https://scholar.google.com/citations?user=QkcU09oAAAAJ" target="_blank" class="bio-inline-link">张来</a>教授课题组。<strong>我正在寻求 2028 年秋季入学的博士机会。</strong>
@@ -145,14 +142,20 @@
                         </div>
                     <div class="home-callout animate-on-scroll">
                         <h3 class="home-callout-title"><span class="lang-en">Seeking Ph.D. Opportunities</span><span class="lang-zh" style="display:none;">博士申请</span></h3>
-                        <p><span class="lang-en">Fall 2028 entry &middot; AI for biology: single-cell perturbation, gene regulation, and mass-spectrometry proteomics. Feel free to <a href="mailto:zhiwen.yang@connect.polyu.hk">get in touch</a>.</span><span class="lang-zh" style="display:none;">2028 年秋季入学 &middot; 方向：AI for Biology（单细胞扰动、基因调控、质谱蛋白质组学）。欢迎<a href="mailto:zhiwen.yang@connect.polyu.hk">联系我</a>。</span></p>
+                        <p><span class="lang-en">Fall 2028 entry &middot; Evaluation-first ML for molecular and cellular biology: benchmarking, gene regulation &amp; cellular perturbations, and mass-spectrometry proteomics. Feel free to <a href="mailto:zhiwen.yang@connect.polyu.hk">get in touch</a>.</span><span class="lang-zh" style="display:none;">2028 年秋季入学 &middot; 方向：分子与细胞生物学的评测优先机器学习（基准评测、基因调控与细胞扰动、质谱蛋白质组学）。欢迎<a href="mailto:zhiwen.yang@connect.polyu.hk">联系我</a>。</span></p>
                     </div>
                     <!-- Selected Publications (Home highlight) -->
                     <div class="homepage-selected-pubs home-selected animate-on-scroll" style="margin-top: 3rem;">
-                        <h2 class="section-title" style="margin-bottom: 1.2rem;">
-                            <span class="lang-en">Selected Publications</span>
-                            <span class="lang-zh" style="display:none;">代表性论文</span>
-                        </h2>
+                        <div class="home-pubs-header">
+                            <h2 class="section-title" style="margin-bottom: 1.2rem;">
+                                <span class="lang-en">Selected Publications</span>
+                                <span class="lang-zh" style="display:none;">代表性论文</span>
+                            </h2>
+                            <p class="pub-legend home-pub-legend">
+                                <span class="lang-en"><sup>†</sup> equal contribution &middot; <sup>*</sup> corresponding author</span>
+                                <span class="lang-zh" style="display:none;"><sup>†</sup> 共同贡献 &middot; <sup>*</sup> 通讯作者</span>
+                            </p>
+                        </div>
                         <ul class="home-pub-list">
                             <li class="home-pub-item">
                                 <div class="home-pub-thumb">
@@ -161,9 +164,8 @@
                                 <div class="home-pub-body">
                                 <a class="home-pub-title" href="https://neurips.cc/virtual/2026/loc/sydney/poster/139229" target="_blank" rel="noopener">PepSpecBench: A Unified Evaluation Benchmark for Peptide Tandem Mass Spectrometry Prediction</a>
                                 <p class="home-pub-authors"><span class="me-highlight">Zhiwen Yang</span><sup>†</sup>, Pan Liu<sup>†</sup>, Yifan Li, Yunhua Zhong, <a href="https://scholar.google.com/citations?user=aPKKpSYAAAAJ" target="_blank" rel="noopener">Jun Xia</a><sup>*</sup></p>
-                                <p class="home-pub-venue">NeurIPS 2026 Datasets &amp; Benchmarks Track</p>
+                                <p class="home-pub-venue">NeurIPS 2026 Datasets &amp; Benchmarks Track (Poster)</p>
                                 <div class="home-pub-links">
-                                    <a class="pub-res-link" href="https://neurips.cc/virtual/2026/loc/sydney/poster/139229" target="_blank" rel="noopener">NeurIPS 2026</a>
                                     <a class="pub-res-link" href="https://arxiv.org/abs/2605.01945" target="_blank" rel="noopener">arXiv</a>
                                     <a class="pub-res-link" href="https://github.com/zwYang2004/PepSpecBench" target="_blank" rel="noopener">Code</a>
                                     <a class="pub-res-link" href="https://huggingface.co/datasets/Chris-young-2004/PepSpecBench" target="_blank" rel="noopener">Dataset</a>
@@ -189,7 +191,7 @@
                                 </div>
                                 <div class="home-pub-body">
                                 <a class="home-pub-title" href="https://arxiv.org/abs/2609.32527" target="_blank" rel="noopener">AmbiModBench: Benchmarking Gene Perturbation Prediction Beyond Shared Responses</a>
-                                <p class="home-pub-authors">Sikai Huang<sup>†</sup>, <span class="me-highlight">Zhiwen Yang</span><sup>†</sup> <span class="home-pub-role">(co-first)</span>, Kai Yu, Jiayuan Chen, <a href="https://scholar.google.com/citations?user=Y-nyLGIAAAAJ" target="_blank" rel="noopener">Stan Z. Li</a><sup>*</sup></p>
+                                <p class="home-pub-authors">Sikai Huang<sup>†</sup>, <span class="me-highlight">Zhiwen Yang</span><sup>†*</sup>, Kai Yu, Jiayuan Chen, <a href="https://scholar.google.com/citations?user=Y-nyLGIAAAAJ" target="_blank" rel="noopener">Stan Z. Li</a><sup>*</sup></p>
                                 <p class="home-pub-venue">arXiv</p>
                                 <div class="home-pub-links">
                                     <a class="pub-res-link" href="https://arxiv.org/abs/2609.32527" target="_blank" rel="noopener">Paper</a>
@@ -203,7 +205,7 @@
                     <!-- News (Moved directly under Biography) -->
                     <div class="homepage-news-section animate-on-scroll" style="margin-top: 2.5rem;">
                         <h2 class="section-title" style="margin-bottom: 1.2rem;">
-                            <span class="lang-en">📰 News</span>
+                            <span class="lang-en">News</span>
                             <span class="lang-zh" style="display:none;">最新动态</span>
                         </h2>
                         <div class="news-list">
@@ -212,10 +214,10 @@
                                 <span class="news-date">[2026/12]</span>
                                 <span class="news-text">
                                      <span class="lang-en">
-                                         Our paper, <a href="https://arxiv.org/abs/2602.22822" target="_blank" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;"><strong>FlexMS</strong></a>, is accepted to the <a href="https://ai-2-ase.github.io/" target="_blank" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;"><strong>6th Annual AAAI Workshop on AI to Accelerate Science and Engineering (AI2ASE)</strong></a>.
+                                         Our paper, <a href="https://arxiv.org/abs/2602.22822" target="_blank"><strong>FlexMS</strong></a>, is accepted to the <a href="https://ai-2-ase.github.io/" target="_blank"><strong>AAAI 2027 Workshop on AI to Accelerate Science and Engineering (AI2ASE)</strong></a>.
                                      </span>
                                      <span class="lang-zh" style="display:none;">
-                                         合作论文 <a href="https://arxiv.org/abs/2602.22822" target="_blank" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;"><strong>FlexMS</strong></a> 被 <a href="https://ai-2-ase.github.io/" target="_blank" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;"><strong>AAAI 2027 AI2ASE Workshop</strong></a>（第 6 届 AI 加速科学与工程研讨会）录用。
+                                         合作论文 <a href="https://arxiv.org/abs/2602.22822" target="_blank"><strong>FlexMS</strong></a> 被 <a href="https://ai-2-ase.github.io/" target="_blank"><strong>AAAI 2027 AI2ASE Workshop</strong></a>（AI 加速科学与工程研讨会）录用。
                                      </span>
                                 </span>
                             </div>
@@ -224,10 +226,10 @@
                                 <span class="news-date">[2026/11]</span>
                                 <span class="news-text">
                                      <span class="lang-en">
-                                         Officially open-sourced <a href="https://github.com/zwYang2004/Awesome-Virtual-Cell-2026" target="_blank" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;"><strong>Awesome-Virtual-Cell-2026</strong></a>: a research hub &amp; benchmark registry for single-cell perturbation and virtual cells, archived with CERN Zenodo <a href="https://doi.org/10.5281/zenodo.24489534" target="_blank" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">DOI: 10.5281/zenodo.24489534</a> and <a href="https://zwyang2004.github.io/Awesome-Virtual-Cell-2026/" target="_blank" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">Interactive Portal</a>.
+                                         Released <a href="https://github.com/zwYang2004/Awesome-Virtual-Cell-2026" target="_blank"><strong>Awesome-Virtual-Cell-2026</strong></a>, a curated hub and benchmark registry for single-cell perturbation and virtual cells (<a href="https://doi.org/10.5281/zenodo.24489534" target="_blank">Zenodo DOI</a> &middot; <a href="https://zwyang2004.github.io/Awesome-Virtual-Cell-2026/" target="_blank">Portal</a>).
                                      </span>
                                      <span class="lang-zh" style="display:none;">
-                                         正式开源 <a href="https://github.com/zwYang2004/Awesome-Virtual-Cell-2026" target="_blank" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;"><strong>Awesome-Virtual-Cell-2026</strong></a>：专注于虚拟细胞与单细胞扰动动力学的前沿知识库与评测中心，获 CERN Zenodo 永久学术存证 <a href="https://doi.org/10.5281/zenodo.24489534" target="_blank" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">DOI: 10.5281/zenodo.24489534</a> 与专属<a href="https://zwyang2004.github.io/Awesome-Virtual-Cell-2026/" target="_blank" style="color: inherit; text-decoration: underline; text-underline-offset: 3px;">交互检索门户</a>。
+                                         开源 <a href="https://github.com/zwYang2004/Awesome-Virtual-Cell-2026" target="_blank"><strong>Awesome-Virtual-Cell-2026</strong></a> 虚拟细胞与单细胞扰动评测知识库（<a href="https://doi.org/10.5281/zenodo.24489534" target="_blank">Zenodo DOI</a> &middot; <a href="https://zwyang2004.github.io/Awesome-Virtual-Cell-2026/" target="_blank">门户网站</a>）。
                                      </span>
                                 </span>
                             </div>
@@ -236,10 +238,10 @@
                                 <span class="news-date">[2026/09]</span>
                                 <span class="news-text">
                                      <span class="lang-en">
-                                         A <strong>first-author</strong> paper, <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/139229" target="_blank" style="color: var(--accent-cyan); text-decoration: underline; text-underline-offset: 3px;"><strong>PepSpecBench</strong></a>, is accepted by <a href="https://neurips.cc/Conferences/2026/CallForEvaluationsDatasets" target="_blank" style="color: var(--accent-cyan); text-decoration: underline; text-underline-offset: 3px;"><strong>NeurIPS 2026 Datasets &amp; Benchmarks Track</strong></a> as a poster (<strong style="color: var(--accent-cyan);">971 of 3,757</strong> valid submissions, <strong style="color: var(--accent-cyan);">25.8%</strong>).
+                                         Our <strong>first-author</strong> paper, <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/139229" target="_blank"><strong>PepSpecBench</strong></a>, is accepted to the <a href="https://neurips.cc/Conferences/2026/CallForEvaluationsDatasets" target="_blank"><strong>NeurIPS 2026 Datasets &amp; Benchmarks Track</strong></a> as a poster (<strong>971 / 3,757</strong> submissions, <strong>25.8%</strong>).
                                      </span>
                                      <span class="lang-zh" style="display:none;">
-                                         以<strong>第一作者</strong>完成的论文 <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/139229" target="_blank" style="color: var(--accent-cyan); text-decoration: underline; text-underline-offset: 3px;"><strong>PepSpecBench</strong></a> 被 <a href="https://neurips.cc/Conferences/2026/CallForEvaluationsDatasets" target="_blank" style="color: var(--accent-cyan); text-decoration: underline; text-underline-offset: 3px;"><strong>NeurIPS 2026 Datasets &amp; Benchmarks Track</strong></a> 接收为 Poster（<strong style="color: var(--accent-cyan);">3,757</strong> 篇有效投稿录取 <strong style="color: var(--accent-cyan);">971</strong> 篇，<strong style="color: var(--accent-cyan);">25.8%</strong>）。
+                                         以<strong>第一作者</strong>完成的论文 <a href="https://neurips.cc/virtual/2026/loc/sydney/poster/139229" target="_blank"><strong>PepSpecBench</strong></a> 被 <a href="https://neurips.cc/Conferences/2026/CallForEvaluationsDatasets" target="_blank"><strong>NeurIPS 2026 Datasets &amp; Benchmarks Track</strong></a> 接收为 Poster（<strong>971 / 3,757</strong>，录用率 <strong>25.8%</strong>）。
                                      </span>
                                 </span>
                             </div>
@@ -250,8 +252,8 @@
                     <!-- Selected Experiences (Home) -->
                     <div class="homepage-exp-section animate-on-scroll" style="margin-top: 2.5rem;">
                         <h2 class="section-title" style="margin-bottom: 1.2rem;">
-                            <span class="lang-en">🏢 Selected Experiences</span>
-                            <span class="lang-zh" style="display:none;">🏢 科研经历</span>
+                            <span class="lang-en">Selected Experiences</span>
+                            <span class="lang-zh" style="display:none;">科研经历</span>
                         </h2>
                         <ul class="selected-exp-list">
                             <li class="selected-exp-group">
@@ -278,8 +280,8 @@
                     <!-- Educations (Home) -->
                     <div class="homepage-edu-section animate-on-scroll" style="margin-top: 2.5rem;">
                         <h2 class="section-title" style="margin-bottom: 1.2rem;">
-                            <span class="lang-en">🎓 Educations</span>
-                            <span class="lang-zh" style="display:none;">🎓 教育背景</span>
+                            <span class="lang-en">Education</span>
+                            <span class="lang-zh" style="display:none;">教育背景</span>
                         </h2>
                         <ul class="selected-exp-list">
                             <li class="selected-exp-group">
@@ -306,8 +308,8 @@
                     <!-- Selected Awards (Home) -->
                     <div class="homepage-awards-section animate-on-scroll" style="margin-top: 2.5rem;">
                         <h2 class="section-title" style="margin-bottom: 1.2rem;">
-                            <span class="lang-en">🎖 Selected Awards</span>
-                            <span class="lang-zh" style="display:none;">🎖 荣誉奖项</span>
+                            <span class="lang-en">Selected Awards</span>
+                            <span class="lang-zh" style="display:none;">荣誉奖项</span>
                         </h2>
                         <ul class="selected-exp-list">
                             <li class="selected-exp-group">
@@ -317,6 +319,15 @@
                                 </div>
                                 <div class="selected-exp-role" style="font-style: normal;">
                                     <span>National Undergraduate Training Program for Innovation</span>
+                                </div>
+                            </li>
+                            <li class="selected-exp-group">
+                                <div class="selected-exp-role" style="font-style: normal; margin-top: 0;">
+                                    <span><strong>Honorable Mention</strong></span>
+                                    <span class="selected-exp-date" style="font-style: normal;">2024</span>
+                                </div>
+                                <div class="selected-exp-role" style="font-style: normal;">
+                                    <span>COMAP Mathematical Contest in Modeling (MCM)</span>
                                 </div>
                             </li>
                             <li class="selected-exp-group">
@@ -335,15 +346,6 @@
                                 </div>
                                 <div class="selected-exp-role" style="font-style: normal;">
                                     <span>The 4th &quot;Huashu Cup&quot; National College Students Mathematical Modeling Competition</span>
-                                </div>
-                            </li>
-                            <li class="selected-exp-group">
-                                <div class="selected-exp-role" style="font-style: normal; margin-top: 0;">
-                                    <span><strong>Honorable Mention</strong></span>
-                                    <span class="selected-exp-date" style="font-style: normal;">2024</span>
-                                </div>
-                                <div class="selected-exp-role" style="font-style: normal;">
-                                    <span>COMAP Mathematical Contest in Modeling (MCM)</span>
                                 </div>
                             </li>
                         </ul>
@@ -406,43 +408,26 @@
                                 <h3 class="ri-heading">
                                     <span class="ri-num">02</span>
                                     <span class="ri-title">
-                                        <span class="lang-en">Gene regulatory networks from multimodal physical evidence</span>
-                                        <span class="lang-zh" style="display:none;">基于多模态物理证据的基因调控网络</span>
+                                        <span class="lang-en">Mechanistic modeling of gene regulation and cellular perturbations</span>
+                                        <span class="lang-zh" style="display:none;">基因调控与细胞扰动的机制建模</span>
                                     </span>
                                 </h3>
                                 <p class="ri-desc">
-                                    <span class="lang-en">Using biological priors &mdash; sequence, interaction, structure &mdash; to constrain AI models trained on large-scale omics data.</span>
-                                    <span class="lang-zh" style="display:none;">以生物先验（序列、互作、结构）约束在大规模组学数据上训练的 AI 模型。</span>
+                                    <span class="lang-en">Using biological priors &mdash; sequence, interaction, structure &mdash; to constrain AI models trained on large-scale omics data and learn how RNA-level information drives protein-level control.</span>
+                                    <span class="lang-zh" style="display:none;">以生物先验（序列、互作、结构）约束大规模组学 AI 模型，并从多组学时间序列中学习 RNA 信息如何转化为蛋白层面调控。</span>
                                 </p>
                             </div>
                             <div class="ri-item">
                                 <h3 class="ri-heading">
                                     <span class="ri-num">03</span>
                                     <span class="ri-title">
-                                        <span class="lang-en">Cross-omics modeling along the Central Dogma</span>
-                                        <span class="lang-zh" style="display:none;">沿中心法则的跨组学建模</span>
+                                        <span class="lang-en">Mass spectrometry proteomics: from measurement to mechanism</span>
+                                        <span class="lang-zh" style="display:none;">从测量到机制的质谱蛋白质组学</span>
                                     </span>
                                 </h3>
                                 <p class="ri-desc">
-                                    <span class="lang-en">How RNA-level information becomes protein-level control, learned from multi-omics time courses.</span>
-                                    <span class="lang-zh" style="display:none;">RNA 层面的信息如何转化为蛋白层面的调控：从多组学时间序列中学习。</span>
-                                </p>
-                                <p class="ri-desc">
-                                    <span class="lang-en">De novo discovery of post-translational modifications, read directly from mass spectra.</span>
-                                    <span class="lang-zh" style="display:none;">从质谱谱图中直接发现新的翻译后修饰（de novo PTM discovery）。</span>
-                                </p>
-                            </div>
-                            <div class="ri-item">
-                                <h3 class="ri-heading">
-                                    <span class="ri-num">04</span>
-                                    <span class="ri-title">
-                                        <span class="lang-en">Structure-aware recovery of proteomics measurements</span>
-                                        <span class="lang-zh" style="display:none;">结构感知的蛋白质组测量恢复</span>
-                                    </span>
-                                </h3>
-                                <p class="ri-desc">
-                                    <span class="lang-en">Low-rank and matrix-completion methods that fill gaps in molecular measurements without flattening the biology underneath.</span>
-                                    <span class="lang-zh" style="display:none;">用低秩与矩阵补全方法填补分子测量中的缺失，而不抹平其下的生物学结构。</span>
+                                    <span class="lang-en">Structure-aware recovery of missing proteomics measurements, de novo PTM discovery directly from mass spectra, and robust MS/MS spectrum prediction.</span>
+                                    <span class="lang-zh" style="display:none;">面向蛋白质组缺失数据的结构感知恢复、直接从质谱谱图发现新的翻译后修饰，以及鲁棒的串级质谱预测。</span>
                                 </p>
                             </div>
                         </div></div>
@@ -999,7 +984,7 @@
                         </div>
 
                         <div class="pub-year-section" style="margin-top: 3rem;">
-                            <h3 class="pub-year-header" style="font-family: var(--font-heading); font-size: 1.6rem; font-weight: 700; margin-bottom: 2rem; border-bottom: 2px solid var(--border-color); padding-bottom: 0.5rem; color: var(--accent-cyan);">Patents</h3>
+                            <h3 class="pub-year-header" style="font-family: var(--font-heading); font-size: 1.35rem; font-weight: 600; margin-bottom: 1.8rem; border-bottom: 1px solid var(--border-color); padding-bottom: 0.6rem; color: var(--text-primary); letter-spacing: -0.015em;">Patents</h3>
                             
                             <!-- Pub 5: Patent CN119558222B -->
                             <div class="pub-row" data-tags="all first math" style="grid-template-columns: 1fr;">
@@ -1134,40 +1119,19 @@
                 </div>
             </section>
 
-            <!-- Section: Honors & Skills -->
+            <!-- Section: Honors & Service -->
             <section class="section-padding section-alt">
                 <div class="container">
                     <div class="grid-2">
-                        <!-- Honors & Awards -->
+                        <!-- Honors & Awards (Reverse Chronological) -->
                         <div class="skills-honors">
-                            <h3 class="subsection-title">Honors & Awards</h3>
+                            <h3 class="subsection-title">Honors &amp; Awards</h3>
                             <ul class="honors-list">
-                                <li>
-                                    <div class="honor-icon"><i class="fa-solid fa-award"></i></div>
-                                    <div class="honor-details">
-                                        <h4>National First Prize</h4>
-                                        <p>The 4th "Huashu Cup" National College Students Mathematical Modeling Competition | 2023</p>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="honor-icon"><i class="fa-solid fa-award"></i></div>
-                                    <div class="honor-details">
-                                        <h4>National Second Prize (Top 1.5%)</h4>
-                                        <p>Contemporary Undergraduate Mathematical Contest in Modeling (CUMCM) | 2023</p>
-                                    </div>
-                                </li>
                                 <li>
                                     <div class="honor-icon"><i class="fa-solid fa-award"></i></div>
                                     <div class="honor-details">
                                         <h4>Science Pioneer, Yangzhou University</h4>
                                         <p>University-level honor for outstanding undergraduate research | 2025</p>
-                                    </div>
-                                </li>
-                                <li>
-                                    <div class="honor-icon"><i class="fa-solid fa-award"></i></div>
-                                    <div class="honor-details">
-                                        <h4>First Prize</h4>
-                                        <p>National College Students Statistical Modeling Competition | 2024</p>
                                     </div>
                                 </li>
                                 <li>
@@ -1180,15 +1144,15 @@
                                 <li>
                                     <div class="honor-icon"><i class="fa-solid fa-award"></i></div>
                                     <div class="honor-details">
-                                        <h4>Excellent Project & Project Lead</h4>
-                                        <p>National Undergraduate Training Program for Innovation | 2024 - 2025</p>
+                                        <h4>Excellent Project &amp; Project Lead</h4>
+                                        <p>National Undergraduate Training Program for Innovation | 2024 – 2025</p>
                                     </div>
                                 </li>
                                 <li>
                                     <div class="honor-icon"><i class="fa-solid fa-award"></i></div>
                                     <div class="honor-details">
-                                        <h4>President</h4>
-                                        <p>Mathematical Modeling Association, Yangzhou University | 2024 - 2025</p>
+                                        <h4>First Prize</h4>
+                                        <p>National College Students Statistical Modeling Competition | 2024</p>
                                     </div>
                                 </li>
                                 <li>
@@ -1198,43 +1162,42 @@
                                         <p>COMAP Mathematical Contest in Modeling (MCM) | 2024</p>
                                     </div>
                                 </li>
+                                <li>
+                                    <div class="honor-icon"><i class="fa-solid fa-award"></i></div>
+                                    <div class="honor-details">
+                                        <h4>National Second Prize (Top 1.5%)</h4>
+                                        <p>Contemporary Undergraduate Mathematical Contest in Modeling (CUMCM) | 2023</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="honor-icon"><i class="fa-solid fa-award"></i></div>
+                                    <div class="honor-details">
+                                        <h4>National First Prize</h4>
+                                        <p>The 4th "Huashu Cup" National College Students Mathematical Modeling Competition | 2023</p>
+                                    </div>
+                                </li>
                             </ul>
                         </div>
 
-                        <!-- Technical Skills -->
-                        <div class="skills-tech">
-                            <h3 class="subsection-title">Technical Expertise</h3>
-                            <div class="skill-category">
-                                <h3>Programming Languages</h3>
-                                <div class="tags">
-                                    <span class="tag">Python (Advanced)</span>
-                                    <span class="tag">R</span>
-                                    <span class="tag">SQL</span>
-                                    <span class="tag">MATLAB</span>
-                                    <span class="tag">LaTeX</span>
-                                </div>
-                            </div>
-                            <div class="skill-category">
-                                <h3>AI & Machine Learning</h3>
-                                <div class="tags">
-                                    <span class="tag">PyTorch</span>
-                                    <span class="tag">Transformers</span>
-                                    <span class="tag">Scikit-learn</span>
-                                    <span class="tag">NumPy</span>
-                                    <span class="tag">Pandas</span>
-                                    <span class="tag">Graph Neural Networks (GNNs)</span>
-                                </div>
-                            </div>
-                            <div class="skill-category">
-                                <h3>Tools & Infrastructure</h3>
-                                <div class="tags">
-                                    <span class="tag">Linux/Bash</span>
-                                    <span class="tag">Git/GitHub</span>
-                                    <span class="tag">Docker</span>
-                                    <span class="tag">SSH</span>
-                                    <span class="tag">HPC / GPU Clusters</span>
-                                </div>
-                            </div>
+                        <!-- Service & Leadership -->
+                        <div class="skills-honors">
+                            <h3 class="subsection-title">Service &amp; Leadership</h3>
+                            <ul class="honors-list">
+                                <li>
+                                    <div class="honor-icon"><i class="fa-solid fa-users"></i></div>
+                                    <div class="honor-details">
+                                        <h4>Maintainer, Awesome-Virtual-Cell-2026</h4>
+                                        <p>Open-science hub and benchmark registry for virtual cells &amp; single-cell perturbation biology | 2026 – Present</p>
+                                    </div>
+                                </li>
+                                <li>
+                                    <div class="honor-icon"><i class="fa-solid fa-compass"></i></div>
+                                    <div class="honor-details">
+                                        <h4>President, Mathematical Modeling Association</h4>
+                                        <p>Yangzhou University | 2024 – 2025</p>
+                                    </div>
+                                </li>
+                            </ul>
                         </div>
                     </div>
                 </div>
@@ -1242,90 +1205,15 @@
         </div>
 
         <!-- ========================================== -->
-        <!-- TAB 5: GALLERY (相册) -->
+        <!-- TAB 5: GALLERY (精简学术相册) -->
         <!-- ========================================== -->
         <div class="page-tab" id="tab-gallery" style="display: none;">
             <section class="section-padding">
                 <div class="container">
-                    <h2 class="section-title text-center animate-on-scroll">Gallery & Academic Activities</h2>
-                    <p class="section-subtitle text-center animate-on-scroll">Snapshots of research life, academic credentials, and campus exchanges.</p>
-                    
-                    <h3 class="gallery-category-title animate-on-scroll" style="margin-top: 1rem;">Academic Credentials &amp; Certificates</h3>
-                    <div class="gallery-grid animate-on-scroll">
-                        <!-- Patent -->
-                        <div class="gallery-item animate-on-scroll">
-                            <div class="gallery-image-box credential-box">
-                                <img loading="lazy" decoding="async" src="assets/img/gallery/专利证书.jpg" alt="China National Invention Patent" class="gallery-img">
-                                <div class="gallery-caption">
-                                    <h4>Invention Patent (CN 119558222 B)</h4>
-                                    <p>First Inventor. Coupled hydrodynamic-ecological modeling algorithm on unstructured grids.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- CUMCM -->
-                        <div class="gallery-item animate-on-scroll">
-                            <div class="gallery-image-box credential-box">
-                                <img loading="lazy" decoding="async" src="assets/img/gallery/2023_CUMCM_National_Second_Prize.jpg" alt="CUMCM National Second Prize Certificate" class="gallery-img">
-                                <div class="gallery-caption">
-                                    <h4>CUMCM National 2nd Prize</h4>
-                                    <p>Contemporary Undergraduate Mathematical Contest in Modeling (Top 1.5% nationally).</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- MCM -->
-                        <div class="gallery-item animate-on-scroll">
-                            <div class="gallery-image-box credential-box">
-                                <img loading="lazy" decoding="async" src="assets/img/gallery/MCM_Honerable_Mentioned.jpg" alt="COMAP MCM Honorable Mention Certificate" class="gallery-img">
-                                <div class="gallery-caption">
-                                    <h4>MCM Honorable Mention</h4>
-                                    <p>COMAP's Mathematical Contest in Modeling (International).</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- National Innovation -->
-                        <div class="gallery-item animate-on-scroll">
-                            <div class="gallery-image-box credential-box">
-                                <img loading="lazy" decoding="async" src="assets/img/gallery/National_College_Student_Innovation_and_Entrepreneurship_Training_Excellent_Completion_Certificate.jpg" alt="National Innovation Project Excellent Completion Certificate" class="gallery-img">
-                                <div class="gallery-caption">
-                                    <h4>National Innovation Project — Excellent</h4>
-                                    <p>Awarded "Excellent" final completion grade for the undergraduate research project.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- ZJU SDG -->
-                        <div class="gallery-item animate-on-scroll">
-                            <div class="gallery-image-box credential-box">
-                                <img loading="lazy" decoding="async" src="assets/img/gallery/Zhejiang_University_Summer_School_Completion_Certificate.jpg" alt="Zhejiang University SDG Summer School Completion Certificate" class="gallery-img">
-                                <div class="gallery-caption">
-                                    <h4>ZJU SDG Global Summer School</h4>
-                                    <p>Awarded Full Scholarship for completion of ZJU SDG Global Summer School.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Westlake Guomics -->
-                        <div class="gallery-item animate-on-scroll">
-                            <div class="gallery-image-box credential-box">
-                                <img loading="lazy" decoding="async" src="assets/img/gallery/西湖 Internship_at_Guomics_Westlake_Univesity.jpg" alt="Westlake Guomics Internship Certificate" class="gallery-img">
-                                <div class="gallery-caption">
-                                    <h4>Westlake Guomics Internship</h4>
-                                    <p>Research Assistant internship certificate at Prof. Tiannan Guo's Lab, Westlake University.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Westlake Stan Z Li -->
-                        <div class="gallery-item animate-on-scroll">
-                            <div class="gallery-image-box credential-box">
-                                <img loading="lazy" decoding="async" src="assets/img/gallery/西湖大学李子青实习证明.jpg" alt="Westlake Chair Prof. Stan Z. Li Lab Internship Certificate" class="gallery-img">
-                                <div class="gallery-caption">
-                                    <h4>Westlake Stan Z. Li Lab Internship</h4>
-                                    <p>Research Assistant internship certificate at Chair Prof. Stan Z. Li's Lab, Westlake University.</p>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <h3 class="gallery-category-title animate-on-scroll" style="margin-top: 3.5rem;">Moments &amp; Life</h3>
-                    <div class="gallery-grid animate-on-scroll">
+                    <h2 class="section-title text-center animate-on-scroll">Academic Group Photos</h2>
+                    <p class="section-subtitle text-center animate-on-scroll">Moments with my research advisors and collaborators.</p>
+
+                    <div class="gallery-grid animate-on-scroll" style="margin-top: 2rem;">
                         <!-- Lai Zhang graduation photo -->
                         <div class="gallery-item animate-on-scroll">
                             <div class="gallery-image-box">
@@ -1343,46 +1231,6 @@
                                 <div class="gallery-caption">
                                     <h4>Biomathematics Research Group</h4>
                                     <p>Group photo with Prof. Lai Zhang's research team at the School of Mathematics, YZU.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Degree conferral -->
-                        <div class="gallery-item animate-on-scroll">
-                            <div class="gallery-image-box">
-                                <img loading="lazy" decoding="async" src="assets/img/gallery/学位授予.jpg" alt="Zhiwen Yang's degree conferral ceremony" class="gallery-img">
-                                <div class="gallery-caption">
-                                    <h4>Degree Conferral Ceremony</h4>
-                                    <p>Official graduation degree conferral ceremony at Yangzhou University, June 2026.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- With YZU President -->
-                        <div class="gallery-item animate-on-scroll">
-                            <div class="gallery-image-box">
-                                <img loading="lazy" decoding="async" src="assets/img/gallery/与扬州大学校长集体合影.jpg" alt="Group photo of Zhiwen Yang with YZU President and students" class="gallery-img">
-                                <div class="gallery-caption">
-                                    <h4>With the President of YZU</h4>
-                                    <p>Group photo with the President of Yangzhou University at the 2026 graduation ceremony.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- HKJC international friends -->
-                        <div class="gallery-item animate-on-scroll">
-                            <div class="gallery-image-box">
-                                <img loading="lazy" decoding="async" src="assets/img/gallery/香港赛马会和国际友人交流.jpg" alt="Zhiwen Yang with international friends at Hong Kong Jockey Club" class="gallery-img">
-                                <div class="gallery-caption">
-                                    <h4>Life in Hong Kong</h4>
-                                    <p>An evening out with international friends at the Hong Kong Jockey Club racecourse, early 2026.</p>
-                                </div>
-                            </div>
-                        </div>
-                        <!-- Westlake Concert -->
-                        <div class="gallery-item animate-on-scroll">
-                            <div class="gallery-image-box">
-                                <img loading="lazy" decoding="async" src="assets/img/gallery/西湖大学音乐会 维也纳金音.jpg" alt="Vienna Golden Sound Concert at Westlake University" class="gallery-img">
-                                <div class="gallery-caption">
-                                    <h4>Westlake Concert</h4>
-                                    <p>"Vienna Golden Sound" concert at Westlake University Yungu Campus, attended during my research internship.</p>
                                 </div>
                             </div>
                         </div>
@@ -1473,7 +1321,7 @@
                             <span class="lang-en">Back to Articles</span>
                             <span class="lang-zh" style="display:none;">返回文章列表</span>
                         </a>
-                        <span class="reader-breadcrumb">/ Nature-inspired Review</span>
+                        <span class="reader-breadcrumb">/ Commentary</span>
                     </div>
 
                     <!-- Article Layout Wrapper -->
@@ -1482,7 +1330,7 @@
                         <div class="academic-sidebar">
                             <div class="sidebar-sticky-box">
                                 <div class="sidebar-meta-item">
-                                    <span class="meta-label">JOURNAL SECTOR</span>
+                                    <span class="meta-label">SECTION</span>
                                     <span class="meta-value" id="paper-sector-field">Commentary</span>
                                 </div>
                                 <div class="sidebar-actions">
@@ -1508,13 +1356,13 @@
                         <div class="academic-main animate-on-scroll">
                             <!-- Paper Header -->
                             <header class="paper-header">
-                                <div class="paper-category">COMMENT &amp; OPINION</div>
-                                <h1 class="paper-title" id="paper-title-field">Article Title</h1>
+                                <div class="paper-category">RESEARCH COMMENTARY</div>
+                                <h1 class="paper-title" id="paper-title-field"></h1>
 
                                 <div class="pnas-paper-metrics-row">
                                     <div class="paper-metadata">
-                                        <span class="paper-meta-date"><i class="fa-regular fa-calendar"></i> <span id="paper-date-field">July 2026</span></span>
-                                        <span class="paper-meta-read"><i class="fa-regular fa-clock"></i> <span id="paper-read-field">6 min read</span></span>
+                                        <span class="paper-meta-date"><i class="fa-regular fa-calendar"></i> <span id="paper-date-field"></span></span>
+                                        <span class="paper-meta-read"><i class="fa-regular fa-clock"></i> <span id="paper-read-field"></span></span>
                                     </div>
                                 </div>
                             </header>
@@ -1615,6 +1463,16 @@
                                     </p>
                                 </div>
                             </div>
+                            <div class="contact-info-item">
+                                <div class="contact-info-icon"><i class="fa-regular fa-id-badge"></i></div>
+                                <div class="contact-info-content">
+                                    <h4 class="contact-info-label">Name &amp; Romanization</h4>
+                                    <p class="contact-info-value">
+                                        <span class="lang-en">Zhiwen Yang (杨志文) &middot; Also known as: YEUNG Chi Man (Cantonese romanization)</span>
+                                        <span class="lang-zh" style="display:none;">杨志文（Zhiwen Yang）&middot; 粤语拼音：YEUNG Chi Man</span>
+                                    </p>
+                                </div>
+                            </div>
                             <div class="contact-info-item" style="border-bottom: none; padding-bottom: 0;">
                                 <div class="contact-info-icon"><i class="fa-solid fa-share-nodes"></i></div>
                                 <div class="contact-info-content">
@@ -1622,7 +1480,7 @@
                                     <div class="contact-social-links" style="display: flex; gap: 0.65rem; margin-top: 0.6rem; flex-wrap: wrap;">
                                         <a href="https://scholar.google.com/citations?hl=en&user=lIjJiH0AAAAJ" target="_blank" class="sidebar-action-btn" style="width: auto; padding: 0.55rem 1rem; text-decoration: none;"><i class="fa-brands fa-google-scholar"></i> Scholar</a>
                                         <a href="https://github.com/zwyang2004" target="_blank" class="sidebar-action-btn" style="width: auto; padding: 0.55rem 1rem; text-decoration: none;"><i class="fa-brands fa-github"></i> GitHub</a>
-                                        <a href="https://huggingface.co/Chris-young-2004" target="_blank" rel="noopener" class="sidebar-action-btn" style="width: auto; padding: 0.55rem 1rem; text-decoration: none;"><span style="margin-right: 0.35rem; display: inline-flex; align-items: center;">🤗</span> Hugging Face</a>
+                                        <a href="https://huggingface.co/Chris-young-2004" target="_blank" rel="noopener" class="sidebar-action-btn" style="width: auto; padding: 0.55rem 1rem; text-decoration: none;"><i class="fa-solid fa-cube"></i> Hugging Face</a>
                                         <a href="https://orcid.org/0009-0009-1608-7554" target="_blank" class="sidebar-action-btn" style="width: auto; padding: 0.55rem 1rem; text-decoration: none;"><i class="fa-brands fa-orcid"></i> ORCID</a>
                                         <a href="https://www.linkedin.com/in/zhiwen-yang-946751332/" target="_blank" class="sidebar-action-btn" style="width: auto; padding: 0.55rem 1rem; text-decoration: none;"><i class="fa-brands fa-linkedin"></i> LinkedIn</a>
                                     </div>
@@ -1642,7 +1500,7 @@
             <div class="footer-grid">
                 <div class="footer-brand">
                     <h3>Zhiwen Yang</h3>
-                    <p>AI for Science &amp; Data Science: gene regulation, perturbation modeling, and computational proteomics.</p>
+                    <p>Evaluation-first machine learning for molecular and cellular biology: benchmarking, gene regulation, and proteomics.</p>
                 </div>
                 <div class="footer-links">
                     <h4>Direct Links</h4>
@@ -1650,7 +1508,7 @@
                     <a href="#research">Research</a>
                     <a href="#publications">Publications</a>
                     <a href="#experience">Experience</a>
-                    <a href="#gallery">Gallery</a>
+                    <a href="#blog">Blog</a>
                     <a href="#contact">Contact</a>
                 </div>
                 <div class="footer-contact">
@@ -1672,7 +1530,7 @@
             </div>
             <div class="footer-bottom text-center">
                 <p>&copy; 2026 Zhiwen Yang. All rights reserved.</p>
-                <p class="last-updated">Last Updated: November 2026</p>
+                <p class="last-updated">Last Updated: December 2026</p>
             </div>
         </div>
     </footer>
