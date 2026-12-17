@@ -3105,12 +3105,32 @@
       const chineseCand = baseCand.filter(i => RECORDS[i].wing === "chinese");
       const otherCand = baseCand.filter(i => RECORDS[i].wing !== "chinese");
       let candidates = baseCand;
-      if (playbackMode !== "auto_wing" && chineseCand.length && otherCand.length) {
+      const hasCh = pool.some(i => RECORDS[i].wing === "chinese" && i !== curIdx);
+      const hasOt = pool.some(i => RECORDS[i].wing !== "chinese" && i !== curIdx);
+      if (playbackMode !== "auto_wing" && hasCh && hasOt) {
         if (Math.random() < 0.60) {
-          candidates = chineseCand;
+          if (!chineseCand.length) {
+            pool.forEach(i => { if (RECORDS[i].wing === "chinese" && i !== curIdx) playedRoundSet.delete(i); });
+            saveHeardSet();
+            const fresh = pool.filter(i => RECORDS[i].wing === "chinese" && i !== curIdx);
+            const diffA = fresh.filter(i => ((RECORDS[i].artistGroup || RECORDS[i].artist) || "") !== curArtist);
+            candidates = diffA.length ? diffA : fresh;
+          } else {
+            candidates = chineseCand;
+          }
         } else {
-          const diffOther = otherCand.filter(i => RECORDS[i].wing !== curWing);
-          candidates = diffOther.length ? diffOther : otherCand;
+          if (!otherCand.length) {
+            pool.forEach(i => { if (RECORDS[i].wing !== "chinese" && i !== curIdx) playedRoundSet.delete(i); });
+            saveHeardSet();
+            const fresh = pool.filter(i => RECORDS[i].wing !== "chinese" && i !== curIdx);
+            const diffA = fresh.filter(i => ((RECORDS[i].artistGroup || RECORDS[i].artist) || "") !== curArtist);
+            const baseO = diffA.length ? diffA : fresh;
+            const diffOther = baseO.filter(i => RECORDS[i].wing !== curWing);
+            candidates = diffOther.length ? diffOther : baseO;
+          } else {
+            const diffOther = otherCand.filter(i => RECORDS[i].wing !== curWing);
+            candidates = diffOther.length ? diffOther : otherCand;
+          }
         }
       } else {
         const diffWing = baseCand.filter(i => RECORDS[i].wing !== curWing);
