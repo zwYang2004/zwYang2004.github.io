@@ -1568,19 +1568,23 @@
     }
 
     .modal-close {
-      position: absolute;
-      top: 16px;
+      position: fixed;
+      top: 18px;
       right: 18px;
-      background: transparent;
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      color: #c7bfb2;
-      width: 34px;
-      height: 34px;
+      z-index: 1005;
+      background: rgba(20, 18, 16, 0.82);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      color: #fff;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       cursor: pointer;
-      font-size: 18px;
+      font-size: 20px;
       display: grid;
       place-items: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.45);
       transition: all 0.2s ease;
     }
 
@@ -2131,7 +2135,7 @@
       {
         id: "11", wing: "chinese", wingName: "I. 华语叙事与声景",
         file: "Dear friend.jpg",
-        title: "Dear Friend", artist: "华语翻唱经典",
+        title: "Dear Friend", artist: "顺子",
         album: "单曲《Dear Friend》",
         avg: "#6a565a", accent: "#bd2f1c", hueOrder: 18,
         previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/e7/42/6a/e7426aa6-85d7-544d-6381-2c7c6cb794f7/mzaf_4673945001613139095.plus.aac.p.m4a",
