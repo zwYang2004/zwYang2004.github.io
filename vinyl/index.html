@@ -1797,6 +1797,19 @@
       .mini-title { font-size: 13.5px; }
       .mini-btn { width: 28px; height: 28px; }
     }
+    @media (max-width: 768px) {
+      .modal-footer {
+        position: sticky;
+        bottom: 0;
+        z-index: 15;
+        background: rgba(16, 14, 12, 0.92);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        margin: 8px -22px -22px;
+        padding: 12px 22px calc(12px + env(safe-area-inset-bottom, 0px));
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+      }
+    }
   </style>
 </head>
 <body>
