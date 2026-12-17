@@ -3076,67 +3076,59 @@
       } catch (e) {}
     }
 
-    const HEARD_KEY = "chris_vinyl_heard_v1";
+    const HEARD_KEY = "chris_vinyl_heard_v2";
     const playedRoundSet = new Set((() => {
       try { return JSON.parse(localStorage.getItem(HEARD_KEY) || "[]"); } catch (e) { return []; }
     })());
+    const recentPlayed = [];
+    function markHeard(idx) {
+      if (idx < 0) return;
+      playedRoundSet.add(idx);
+      const pos = recentPlayed.indexOf(idx);
+      if (pos !== -1) recentPlayed.splice(pos, 1);
+      recentPlayed.push(idx);
+      if (recentPlayed.length > 12) recentPlayed.shift();
+      try { localStorage.setItem(HEARD_KEY, JSON.stringify([...playedRoundSet])); } catch (e) {}
+    }
     function saveHeardSet() {
       try { localStorage.setItem(HEARD_KEY, JSON.stringify([...playedRoundSet])); } catch (e) {}
     }
     function getNextPlayIndex(curIdx) {
-      if (curIdx >= 0) { playedRoundSet.add(curIdx); saveHeardSet(); }
+      markHeard(curIdx);
       const basePool = playbackMode === "auto_wing"
         ? filteredRecords().map(r => RECORDS.indexOf(r))
         : RECORDS.map((_, i) => i);
       const playablePool = basePool.filter(i => hasAudioSource(RECORDS[i]));
       const pool = playablePool.length ? playablePool : basePool;
-      let unplayed = pool.filter(i => !playedRoundSet.has(i) && i !== curIdx);
-      if (unplayed.length === 0) {
-        playedRoundSet.clear();
-        if (curIdx >= 0) playedRoundSet.add(curIdx);
-        saveHeardSet();
-        unplayed = pool.filter(i => i !== curIdx);
-        if (unplayed.length === 0) unplayed = pool;
-      }
       const curArtist = (RECORDS[curIdx] && (RECORDS[curIdx].artistGroup || RECORDS[curIdx].artist)) || "";
       const curWing = (RECORDS[curIdx] && RECORDS[curIdx].wing) || "";
-      const diffArtist = unplayed.filter(i => ((RECORDS[i].artistGroup || RECORDS[i].artist) || "") !== curArtist);
-      const baseCand = diffArtist.length ? diffArtist : unplayed;
-      const chineseCand = baseCand.filter(i => RECORDS[i].wing === "chinese");
-      const otherCand = baseCand.filter(i => RECORDS[i].wing !== "chinese");
-      let candidates = baseCand;
-      const hasCh = pool.some(i => RECORDS[i].wing === "chinese" && i !== curIdx);
-      const hasOt = pool.some(i => RECORDS[i].wing !== "chinese" && i !== curIdx);
-      if (playbackMode !== "auto_wing" && hasCh && hasOt) {
-        if (Math.random() < 0.60) {
-          if (!chineseCand.length) {
-            pool.forEach(i => { if (RECORDS[i].wing === "chinese" && i !== curIdx) playedRoundSet.delete(i); });
-            saveHeardSet();
-            const fresh = pool.filter(i => RECORDS[i].wing === "chinese" && i !== curIdx);
-            const diffA = fresh.filter(i => ((RECORDS[i].artistGroup || RECORDS[i].artist) || "") !== curArtist);
-            candidates = diffA.length ? diffA : fresh;
-          } else {
-            candidates = chineseCand;
-          }
-        } else {
-          if (!otherCand.length) {
-            pool.forEach(i => { if (RECORDS[i].wing !== "chinese" && i !== curIdx) playedRoundSet.delete(i); });
-            saveHeardSet();
-            const fresh = pool.filter(i => RECORDS[i].wing !== "chinese" && i !== curIdx);
-            const diffA = fresh.filter(i => ((RECORDS[i].artistGroup || RECORDS[i].artist) || "") !== curArtist);
-            const baseO = diffA.length ? diffA : fresh;
-            const diffOther = baseO.filter(i => RECORDS[i].wing !== curWing);
-            candidates = diffOther.length ? diffOther : baseO;
-          } else {
-            const diffOther = otherCand.filter(i => RECORDS[i].wing !== curWing);
-            candidates = diffOther.length ? diffOther : otherCand;
-          }
-        }
-      } else {
-        const diffWing = baseCand.filter(i => RECORDS[i].wing !== curWing);
-        if (diffWing.length && Math.random() < 0.78) candidates = diffWing;
+
+      const chPool = pool.filter(i => RECORDS[i].wing === "chinese" && i !== curIdx);
+      const otPool = pool.filter(i => RECORDS[i].wing !== "chinese" && i !== curIdx);
+      let targetPool = pool.filter(i => i !== curIdx);
+      let isChPick = false;
+      if (playbackMode !== "auto_wing" && chPool.length && otPool.length) {
+        isChPick = Math.random() < 0.60;
+        targetPool = isChPick ? chPool : otPool;
       }
-      return candidates[Math.floor(Math.random() * candidates.length)];
+
+      const recentSet = new Set(recentPlayed);
+      let cand = targetPool.filter(i => !playedRoundSet.has(i) && !recentSet.has(i));
+      if (!cand.length) {
+        targetPool.forEach(i => playedRoundSet.delete(i));
+        saveHeardSet();
+        cand = targetPool.filter(i => !recentSet.has(i));
+      }
+      if (!cand.length) cand = targetPool;
+      if (!cand.length) cand = pool;
+
+      const diffArtist = cand.filter(i => ((RECORDS[i].artistGroup || RECORDS[i].artist) || "") !== curArtist);
+      if (diffArtist.length) cand = diffArtist;
+      if (!isChPick) {
+        const diffWing = cand.filter(i => RECORDS[i].wing !== curWing);
+        if (diffWing.length && Math.random() < 0.78) cand = diffWing;
+      }
+      return cand[Math.floor(Math.random() * cand.length)];
     }
 
     function getPrevPlayIndex(curIdx) {
@@ -3579,6 +3571,7 @@
         audioEl.currentTime = 0;
       }
       playingIndex = targetIdx;
+      markHeard(targetIdx);
       isPlaying = true;
       inIntro = isFreshTrack;
 
