@@ -3102,8 +3102,20 @@
       const curWing = (RECORDS[curIdx] && RECORDS[curIdx].wing) || "";
       const diffArtist = unplayed.filter(i => ((RECORDS[i].artistGroup || RECORDS[i].artist) || "") !== curArtist);
       const baseCand = diffArtist.length ? diffArtist : unplayed;
-      const diffWing = baseCand.filter(i => RECORDS[i].wing !== curWing);
-      const candidates = (diffWing.length && Math.random() < 0.78) ? diffWing : baseCand;
+      const chineseCand = baseCand.filter(i => RECORDS[i].wing === "chinese");
+      const otherCand = baseCand.filter(i => RECORDS[i].wing !== "chinese");
+      let candidates = baseCand;
+      if (playbackMode !== "auto_wing" && chineseCand.length && otherCand.length) {
+        if (Math.random() < 0.60) {
+          candidates = chineseCand;
+        } else {
+          const diffOther = otherCand.filter(i => RECORDS[i].wing !== curWing);
+          candidates = diffOther.length ? diffOther : otherCand;
+        }
+      } else {
+        const diffWing = baseCand.filter(i => RECORDS[i].wing !== curWing);
+        if (diffWing.length && Math.random() < 0.78) candidates = diffWing;
+      }
       return candidates[Math.floor(Math.random() * candidates.length)];
     }
 
