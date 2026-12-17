@@ -3471,6 +3471,27 @@
       }, 2250);
     }
 
+    const DISCOVERED_URLS_KEY = "chris_vinyl_discovered_urls_v1";
+    (function loadDiscoveredUrls() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(DISCOVERED_URLS_KEY) || "{}");
+        RECORDS.forEach(r => {
+          if (!r.previewUrl && saved[r.id] && saved[r.id].url) {
+            r.previewUrl = saved[r.id].url;
+            if (saved[r.id].label) r.previewLabel = saved[r.id].label;
+          }
+        });
+      } catch (e) {}
+    })();
+
+    function saveDiscoveredUrl(rec) {
+      try {
+        const saved = JSON.parse(localStorage.getItem(DISCOVERED_URLS_KEY) || "{}");
+        saved[rec.id] = { url: rec.previewUrl, label: rec.previewLabel || "" };
+        localStorage.setItem(DISCOVERED_URLS_KEY, JSON.stringify(saved));
+      } catch (e) {}
+    }
+
     async function fetchPreviewOnDemand(rec) {
       if (rec.previewUrl) return rec.previewUrl;
       const term = rec.searchQuery || `${rec.artist} ${rec.title}`;
@@ -3483,7 +3504,9 @@
           if (hit) {
             rec.previewUrl = hit.previewUrl;
             rec.previewLabel = `${hit.artistName}《${hit.trackName}》`;
+            saveDiscoveredUrl(rec);
             refreshAudioCounts();
+            switchMode(activeMode);
             return rec.previewUrl;
           }
         } catch (e) {}
