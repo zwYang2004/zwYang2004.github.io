@@ -361,7 +361,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 14px;
-      transition: transform 0.28s ease, opacity 0.28s ease;
+      transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.45s ease;
     }
     .toolbar.toolbar-hidden {
       transform: translateY(-110%);
@@ -4135,22 +4135,27 @@
     updateBgmUI();
     if (bgmEnabled) startBgm(true);
 
-    // Desktop: hide sticky .toolbar when scrolling down, show when scrolling up
+    // Desktop: hide sticky .toolbar when scrolling down, show when scrolling up (with buffer)
     (function() {
       const tb = document.querySelector(".toolbar");
       if (!tb) return;
       let lastY = window.scrollY;
+      let accDelta = 0;
       window.addEventListener("scroll", () => {
         if (window.innerWidth <= 768) {
           tb.classList.remove("toolbar-hidden");
           return;
         }
         const y = window.scrollY;
-        const delta = y - lastY;
-        if (y > 260 && delta > 8) {
+        const d = y - lastY;
+        if ((d > 0 && accDelta < 0) || (d < 0 && accDelta > 0)) accDelta = 0;
+        accDelta += d;
+        if (y > 280 && accDelta > 45) {
           tb.classList.add("toolbar-hidden");
-        } else if (delta < -6 || y <= 180) {
+          accDelta = 0;
+        } else if (accDelta < -32 || y <= 160) {
           tb.classList.remove("toolbar-hidden");
+          accDelta = 0;
         }
         lastY = y;
       }, { passive: true });
