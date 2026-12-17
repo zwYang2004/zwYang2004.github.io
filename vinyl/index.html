@@ -3065,15 +3065,25 @@
       } catch (e) {}
     }
 
+    const playedRoundSet = new Set();
     function getNextPlayIndex(curIdx) {
-      if (playbackMode === "auto_wing") {
-        const list = filteredRecords();
-        const curRec = RECORDS[curIdx];
-        const pos = list.indexOf(curRec);
-        const nextRec = list[(pos + 1 + list.length) % list.length];
-        return RECORDS.indexOf(nextRec);
+      if (curIdx >= 0) playedRoundSet.add(curIdx);
+      const basePool = playbackMode === "auto_wing"
+        ? filteredRecords().map(r => RECORDS.indexOf(r))
+        : RECORDS.map((_, i) => i);
+      const playablePool = basePool.filter(i => hasAudioSource(RECORDS[i]));
+      const pool = playablePool.length ? playablePool : basePool;
+      let unplayed = pool.filter(i => !playedRoundSet.has(i) && i !== curIdx);
+      if (unplayed.length === 0) {
+        playedRoundSet.clear();
+        if (curIdx >= 0) playedRoundSet.add(curIdx);
+        unplayed = pool.filter(i => i !== curIdx);
+        if (unplayed.length === 0) unplayed = pool;
       }
-      return (curIdx + 1) % RECORDS.length;
+      const curArtist = (RECORDS[curIdx] && (RECORDS[curIdx].artistGroup || RECORDS[curIdx].artist)) || "";
+      const diffArtist = unplayed.filter(i => ((RECORDS[i].artistGroup || RECORDS[i].artist) || "") !== curArtist);
+      const candidates = diffArtist.length ? diffArtist : unplayed;
+      return candidates[Math.floor(Math.random() * candidates.length)];
     }
 
     function getPrevPlayIndex(curIdx) {
@@ -3401,11 +3411,8 @@
     });
 
     function findNextPlayableIndex(fromIdx) {
-      for (let step = 1; step <= RECORDS.length; step++) {
-        const candIdx = (fromIdx + step) % RECORDS.length;
-        if (hasAudioSource(RECORDS[candIdx])) return candIdx;
-      }
-      return -1;
+      const nextIdx = getNextPlayIndex(fromIdx);
+      return hasAudioSource(RECORDS[nextIdx]) ? nextIdx : -1;
     }
 
     function handleUnavailableTrack(failedIdx, reasonText) {
