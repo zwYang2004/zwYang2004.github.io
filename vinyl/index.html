@@ -3472,11 +3472,15 @@
     }
 
     const DISCOVERED_URLS_KEY = "chris_vinyl_discovered_urls_v1";
+    const NO_AUTO_FETCH_IDS = new Set(["11", "022", "035"]);
     (function loadDiscoveredUrls() {
       try {
         const saved = JSON.parse(localStorage.getItem(DISCOVERED_URLS_KEY) || "{}");
+        let dirty = false;
+        NO_AUTO_FETCH_IDS.forEach(id => { if (saved[id]) { delete saved[id]; dirty = true; } });
+        if (dirty) localStorage.setItem(DISCOVERED_URLS_KEY, JSON.stringify(saved));
         RECORDS.forEach(r => {
-          if (!r.previewUrl && saved[r.id] && saved[r.id].url) {
+          if (!NO_AUTO_FETCH_IDS.has(r.id) && !r.previewUrl && saved[r.id] && saved[r.id].url) {
             r.previewUrl = saved[r.id].url;
             if (saved[r.id].label) r.previewLabel = saved[r.id].label;
           }
@@ -3494,6 +3498,7 @@
 
     async function fetchPreviewOnDemand(rec) {
       if (rec.previewUrl) return rec.previewUrl;
+      if (NO_AUTO_FETCH_IDS.has(rec.id)) return "";
       const term = rec.searchQuery || `${rec.artist} ${rec.title}`;
       for (const country of ["hk", "us", "tw"]) {
         try {
