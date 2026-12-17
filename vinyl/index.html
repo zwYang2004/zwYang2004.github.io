@@ -3078,9 +3078,15 @@
       } catch (e) {}
     }
 
-    const playedRoundSet = new Set();
+    const HEARD_KEY = "chris_vinyl_heard_v1";
+    const playedRoundSet = new Set((() => {
+      try { return JSON.parse(localStorage.getItem(HEARD_KEY) || "[]"); } catch (e) { return []; }
+    })());
+    function saveHeardSet() {
+      try { localStorage.setItem(HEARD_KEY, JSON.stringify([...playedRoundSet])); } catch (e) {}
+    }
     function getNextPlayIndex(curIdx) {
-      if (curIdx >= 0) playedRoundSet.add(curIdx);
+      if (curIdx >= 0) { playedRoundSet.add(curIdx); saveHeardSet(); }
       const basePool = playbackMode === "auto_wing"
         ? filteredRecords().map(r => RECORDS.indexOf(r))
         : RECORDS.map((_, i) => i);
@@ -3090,6 +3096,7 @@
       if (unplayed.length === 0) {
         playedRoundSet.clear();
         if (curIdx >= 0) playedRoundSet.add(curIdx);
+        saveHeardSet();
         unplayed = pool.filter(i => i !== curIdx);
         if (unplayed.length === 0) unplayed = pool;
       }
