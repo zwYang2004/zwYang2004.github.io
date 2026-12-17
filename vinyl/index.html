@@ -1,0 +1,4108 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Chris 私人唱片藏馆 · 声纹与封套 | Chris's Sound &amp; Sleeve Cabinet</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Serif+SC:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #0d0c0b;
+      --bg-elevated: #161412;
+      --bg-card: #1a1815;
+      --text: #f1ece3;
+      --text-muted: #9b9184;
+      --text-dim: #665e54;
+      --brass: #c9a86a;
+      --brass-soft: rgba(201, 168, 106, 0.25);
+      --border: rgba(241, 236, 227, 0.08);
+      --shadow-frame: 0 28px 60px rgba(0, 0, 0, 0.65), 0 4px 14px rgba(0, 0, 0, 0.45);
+      --ambient-color: rgba(201, 168, 106, 0.14);
+      --serif: "Cormorant Garamond", "Noto Serif SC", "Songti SC", "STSong", Georgia, serif;
+      --sans: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", sans-serif;
+      --mono: "SF Mono", "JetBrains Mono", Menlo, monospace;
+    }
+
+    body.light-gallery {
+      --bg: #f3efe7;
+      --bg-elevated: #ebe5d9;
+      --bg-card: #faf7f2;
+      --text: #1c1915;
+      --text-muted: #686056;
+      --text-dim: #9b9184;
+      --brass: #8c6a2f;
+      --brass-soft: rgba(140, 106, 47, 0.22);
+      --border: rgba(28, 25, 21, 0.1);
+      --shadow-frame: 0 24px 50px rgba(42, 34, 24, 0.16), 0 4px 12px rgba(42, 34, 24, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    button, a, .exhibit-card, .crate-item, .mosaic-tile, .stream-thumb {
+      touch-action: manipulation;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      line-height: 1.6;
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color 0.55s ease, color 0.45s ease;
+    }
+
+    /* Subtle museum plaster & film grain */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 90;
+      opacity: 0.035;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
+
+    /* Ambient gallery spotlight glow */
+    .ambient-backdrop {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(ellipse 70% 55% at 50% 15%, var(--ambient-color), transparent 72%),
+        radial-gradient(circle at 18% 82%, rgba(201, 168, 106, 0.05), transparent 55%);
+      transition: background 0.7s ease;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 1380px;
+      margin: 0 auto;
+      padding: 0 36px 96px;
+    }
+
+    /* Header / Exhibition Prologue */
+    .exhibition-header {
+      padding: 58px 0 36px;
+      border-bottom: 1px solid var(--border);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 32px;
+      align-items: end;
+    }
+
+    .eyebrow {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.24em;
+      text-transform: uppercase;
+      color: var(--brass);
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 28px;
+      height: 1px;
+      background: var(--brass);
+    }
+
+    .exhibition-title {
+      font-family: var(--serif);
+      font-weight: 500;
+      font-size: clamp(34px, 4.6vw, 58px);
+      line-height: 1.12;
+      letter-spacing: 0.02em;
+    }
+
+    .exhibition-title em {
+      font-style: italic;
+      color: var(--brass);
+      font-weight: 400;
+    }
+
+    .exhibition-subtitle {
+      margin-top: 14px;
+      max-width: 640px;
+      font-family: var(--serif);
+      font-size: 17px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .header-meta {
+      text-align: right;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      line-height: 1.9;
+      letter-spacing: 0.1em;
+    }
+
+    .header-meta strong {
+      color: var(--text-muted);
+      font-weight: 500;
+    }
+
+    /* Flowing Thumbnail Cover Stream (Hero Prologue) */
+    .stream-showcase {
+      position: relative;
+      margin: 26px -36px 8px;
+      padding: 18px 0 26px;
+      border-bottom: 1px solid var(--border);
+      overflow: hidden;
+    }
+
+    .stream-bar {
+      max-width: 1380px;
+      margin: 0 auto 14px;
+      padding: 0 36px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .stream-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--text-dim);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .stream-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--brass);
+      box-shadow: 0 0 8px var(--brass);
+      animation: pulseDot 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseDot {
+      0%, 100% { opacity: 0.45; transform: scale(0.9); }
+      50% { opacity: 1; transform: scale(1.25); }
+    }
+
+    .stream-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .stream-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      padding: 4px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .stream-btn:hover {
+      border-color: var(--brass-soft);
+      color: var(--text);
+    }
+
+    .stream-viewport {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+      mask-image: linear-gradient(90deg, transparent 0%, #000 8%, #000 92%, transparent 100%);
+    }
+
+    .stream-row {
+      display: flex;
+      width: max-content;
+      gap: 16px;
+      padding: 10px 0;
+      will-change: transform;
+    }
+
+    .stream-row.dir-left {
+      animation: flowLeft var(--stream-speed, 44s) linear infinite;
+    }
+
+    .stream-row.dir-right {
+      animation: flowRight var(--stream-speed-alt, 52s) linear infinite;
+    }
+
+    .stream-showcase.paused .stream-row,
+    .stream-row:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes flowLeft {
+      from { transform: translateX(0); }
+      to { transform: translateX(-50%); }
+    }
+
+    @keyframes flowRight {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-5px); }
+    }
+
+    .stream-thumb-wrap {
+      animation: gentleFloat 4.8s ease-in-out infinite;
+    }
+
+    .stream-thumb-wrap:nth-child(2n) { animation-delay: -1.4s; }
+    .stream-thumb-wrap:nth-child(3n) { animation-delay: -2.9s; }
+    .stream-thumb-wrap:nth-child(5n) { animation-delay: -3.7s; }
+
+    .stream-showcase.paused .stream-thumb-wrap,
+    .stream-row:hover .stream-thumb-wrap {
+      animation-play-state: paused;
+    }
+
+    .stream-thumb {
+      position: relative;
+      width: 106px;
+      height: 106px;
+      padding: 4px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45);
+      cursor: pointer;
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.3s ease,
+                  box-shadow 0.35s ease;
+    }
+
+    body.light-gallery .stream-thumb {
+      box-shadow: 0 10px 22px rgba(42, 34, 24, 0.14);
+    }
+
+    .stream-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stream-thumb:hover {
+      transform: scale(1.18) translateY(-6px);
+      z-index: 15;
+      border-color: var(--brass);
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.68), 0 0 24px var(--thumb-glow, rgba(201, 168, 106, 0.25));
+    }
+
+    .stream-tooltip {
+      position: absolute;
+      left: 50%;
+      bottom: 6px;
+      transform: translateX(-50%) translateY(4px);
+      background: rgba(14, 13, 12, 0.9);
+      color: #f3ede2;
+      border: 1px solid rgba(201, 168, 106, 0.45);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 10.5px;
+      white-space: nowrap;
+      max-width: 136px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+    }
+
+    .stream-thumb:hover .stream-tooltip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Curator Toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      margin: 0 -36px 40px;
+      padding: 16px 36px;
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      background: color-mix(in srgb, var(--bg) 84%, transparent);
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .filter-pills, .mode-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pill {
+      appearance: none;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-family: var(--sans);
+      cursor: pointer;
+      transition: all 0.25s ease;
+      letter-spacing: 0.03em;
+    }
+
+    .pill:hover {
+      color: var(--text);
+      border-color: var(--brass-soft);
+    }
+
+    .pill.active {
+      background: var(--brass);
+      color: #14110d;
+      border-color: var(--brass);
+      font-weight: 500;
+    }
+
+    body.light-gallery .pill.active {
+      color: #faf7f2;
+    }
+
+    .pill-icon {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .mood-bar {
+      width: 100%;
+      padding-top: 10px;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .mood-pills {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .mood-label {
+      font-family: var(--mono);
+      font-size: 10.5px;
+      letter-spacing: 0.14em;
+      color: var(--text-dim);
+      margin-right: 4px;
+    }
+
+    .mood-pill {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.025);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    .mood-pill:hover {
+      border-color: var(--brass-soft);
+      color: var(--text);
+    }
+
+    .mood-pill.active {
+      background: color-mix(in srgb, var(--brass) 22%, transparent);
+      border-color: var(--brass);
+      color: var(--brass);
+      font-weight: 500;
+    }
+
+    /* Artist Pills & Search Box */
+    .search-wrap {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      margin-left: auto;
+    }
+
+    .search-input {
+      appearance: none;
+      width: 210px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-family: var(--sans);
+      font-size: 12px;
+      padding: 6px 28px 6px 12px;
+      border-radius: 999px;
+      outline: none;
+      transition: border-color 0.25s ease, width 0.25s ease;
+    }
+
+    .search-input::placeholder { color: var(--text-dim); }
+    .search-input:focus { border-color: var(--brass); width: 250px; }
+
+    .search-clear {
+      position: absolute;
+      right: 8px;
+      background: transparent;
+      border: none;
+      color: var(--text-dim);
+      font-size: 14px;
+      cursor: pointer;
+      display: none;
+      line-height: 1;
+    }
+    .search-clear.visible { display: block; }
+
+    /* Compact Gallery Grid Mode */
+    .gallery-grid.compact {
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 22px 18px;
+    }
+
+    .gallery-grid.compact .sleeve-frame { padding: 4px; }
+    .gallery-grid.compact .plaque { margin-top: 8px; padding: 8px 10px; }
+    .gallery-grid.compact .plaque-title { font-size: 14px; }
+    .gallery-grid.compact .plaque-artist { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .gallery-grid.compact .plaque-scene { display: none; }
+    .gallery-grid.compact .vinyl-disc-peek { display: none; }
+
+    /* Crate Slider */
+    .crate-slider-wrap {
+      margin-top: 16px;
+      width: min(420px, 86vw);
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+    }
+    .crate-slider-wrap input[type="range"] {
+      flex: 1;
+      accent-color: var(--brass);
+      cursor: pointer;
+    }
+
+    /* Back to Top Floating Button */
+    .back-top-btn {
+      position: fixed;
+      right: 22px;
+      bottom: 88px;
+      z-index: 45;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--bg-elevated);
+      border: 1px solid var(--brass-soft);
+      color: var(--brass);
+      font-size: 16px;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.45);
+      opacity: 0;
+      pointer-events: none;
+      transform: translateY(12px);
+      transition: opacity 0.3s ease, transform 0.3s ease, background 0.2s ease;
+    }
+    .back-top-btn.visible {
+      opacity: 1;
+      pointer-events: auto;
+      transform: translateY(0);
+    }
+    .back-top-btn:hover {
+      background: var(--brass);
+      color: #14110d;
+    }
+
+    /* Ambient BGM Pulse */
+    .bgm-btn.waiting {
+      animation: bgmPulse 2s ease-in-out infinite;
+      border-color: var(--brass);
+      color: var(--brass);
+    }
+    @keyframes bgmPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201, 168, 106, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(201, 168, 106, 0); }
+    }
+
+    /* No-audio pre-mark & auto-skip toast */
+    .exhibit-card.no-audio .play-chip {
+      background: transparent;
+      border-color: var(--border);
+      color: var(--text-dim);
+      opacity: 0.78;
+    }
+    .exhibit-card.no-audio .play-chip:hover {
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text-muted);
+      border-color: var(--text-dim);
+    }
+
+    .skip-toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-150%);
+      z-index: 125;
+      padding: 9px 14px 9px 18px;
+      border-radius: 999px;
+      background: rgba(22, 20, 18, 0.95);
+      border: 1px solid rgba(201, 168, 106, 0.45);
+      color: #e8e1d5;
+      font-size: 12.5px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.65);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+      max-width: calc(100vw - 24px);
+    }
+    .skip-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+    .stay-btn {
+      appearance: none;
+      background: var(--brass);
+      color: #14110d;
+      border: none;
+      font-family: var(--sans);
+      font-size: 11.5px;
+      font-weight: 500;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+      0%, 100% { box-shadow: 0 0 0 0 rgba(201, 168, 106, 0.35); }
+      50% { box-shadow: 0 0 0 6px rgba(201, 168, 106, 0); }
+    }
+
+    .fav-btn {
+      appearance: none;
+      background: transparent;
+      border: 1px solid transparent;
+      color: var(--text-dim);
+      font-size: 13px;
+      cursor: pointer;
+      padding: 2px 6px;
+      border-radius: 999px;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .fav-btn:hover {
+      color: #d96b6b;
+      transform: scale(1.15);
+    }
+
+    .fav-btn.faved {
+      color: #e05d5d;
+    }
+
+    .plaque-scene {
+      margin-top: 2px;
+      font-size: 11px;
+      color: var(--text-dim);
+      font-family: var(--serif);
+      font-style: italic;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 72px 20px;
+      color: var(--text-muted);
+      font-family: var(--serif);
+      font-size: 17px;
+    }
+
+    /* Blind Vinyl Pick Toast */
+    .blind-toast {
+      position: fixed;
+      top: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(-140%);
+      z-index: 120;
+      padding: 10px 20px;
+      border-radius: 999px;
+      background: rgba(20, 18, 16, 0.94);
+      border: 1px solid var(--brass);
+      color: #f3ede2;
+      font-family: var(--serif);
+      font-size: 14px;
+      letter-spacing: 0.04em;
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.65);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      pointer-events: none;
+    }
+
+    .blind-toast.show {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* Section Wing Header */
+    .wing-section {
+      margin-bottom: 68px;
+    }
+
+    .wing-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 20px;
+      padding-bottom: 14px;
+      margin-bottom: 30px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .wing-title {
+      font-family: var(--serif);
+      font-size: 26px;
+      font-weight: 500;
+      letter-spacing: 0.03em;
+      display: flex;
+      align-items: baseline;
+      gap: 14px;
+    }
+
+    .wing-num {
+      font-family: var(--mono);
+      font-size: 12px;
+      color: var(--brass);
+      letter-spacing: 0.16em;
+    }
+
+    .wing-desc {
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    /* Gallery Grid */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 44px 36px;
+    }
+
+    .exhibit-card {
+      position: relative;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      content-visibility: auto;
+      contain-intrinsic-size: 360px;
+      opacity: 0;
+      transform: translateY(28px) scale(0.97);
+      transition:
+        opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+        transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .exhibit-card.revealed {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .exhibit-card.revealed:hover {
+      transform: translateY(-6px);
+    }
+
+    .sleeve-stage {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 1 / 1;
+      perspective: 1100px;
+    }
+
+    .sleeve-frame {
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .vinyl-disc-peek {
+      position: absolute;
+      top: 5%;
+      right: 4%;
+      width: 90%;
+      height: 90%;
+      border-radius: 50%;
+      background:
+        radial-gradient(circle at center,
+          var(--vinyl-label, #c9a86a) 0 18%,
+          #121212 18.5% 19.5%,
+          #1b1b1b 20% 34%,
+          #0f0f0f 34.5% 48%,
+          #1d1d1d 48.5% 65%,
+          #0e0e0e 65.5% 84%,
+          #1a1a1a 84.5% 98%,
+          #090909 100%);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+      transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 1;
+    }
+
+    .vinyl-disc-peek::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 20deg,
+        transparent 0deg 55deg,
+        rgba(255, 255, 255, 0.08) 70deg 95deg,
+        transparent 110deg 230deg,
+        rgba(255, 255, 255, 0.06) 248deg 272deg,
+        transparent 285deg 360deg
+      );
+    }
+
+    .vinyl-disc-peek::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 10px;
+      height: 10px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: var(--bg);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .exhibit-card:hover .vinyl-disc-peek {
+      transform: translateX(22%) rotate(32deg);
+    }
+
+    .sleeve-frame {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+      background: var(--bg-card);
+      padding: 8px;
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      box-shadow: var(--shadow-frame);
+      transition: box-shadow 0.45s ease, border-color 0.45s ease;
+    }
+
+    body.light-gallery .sleeve-frame {
+      border: 1px solid rgba(28, 25, 21, 0.12);
+    }
+
+    .exhibit-card:hover .sleeve-frame {
+      border-color: var(--brass-soft);
+      box-shadow: 0 32px 66px rgba(0, 0, 0, 0.72), 0 0 40px var(--card-glow, rgba(201, 168, 106, 0.18));
+    }
+
+    body.light-gallery .exhibit-card:hover .sleeve-frame {
+      box-shadow: 0 28px 58px rgba(42, 34, 24, 0.22), 0 0 34px var(--card-glow, rgba(140, 106, 47, 0.16));
+    }
+
+    .sleeve-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      filter: contrast(1.02) saturate(1.02);
+    }
+
+    /* Subtle vinyl ringwear / sheen overlay */
+    .sleeve-frame::after {
+      content: "";
+      position: absolute;
+      inset: 8px;
+      pointer-events: none;
+      background:
+        radial-gradient(circle at 50% 50%, transparent 56%, rgba(255, 255, 255, 0.03) 64%, transparent 72%),
+        linear-gradient(135deg, rgba(255, 255, 255, 0.08) 0%, transparent 38%);
+      mix-blend-mode: screen;
+    }
+
+    /* Museum Wall Plaque */
+    .plaque {
+      margin-top: 16px;
+      padding: 12px 14px;
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      border-left: 2px solid var(--card-accent, var(--brass));
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .plaque-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: var(--text-dim);
+      letter-spacing: 0.12em;
+    }
+
+    .plaque-swatch {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+    }
+
+    .plaque-title {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 500;
+      color: var(--text);
+      line-height: 1.3;
+    }
+
+    .plaque-artist {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .plaque-bottom {
+      margin-top: 6px;
+      padding-top: 8px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .play-chip {
+      appearance: none;
+      background: rgba(201, 168, 106, 0.1);
+      border: 1px solid var(--brass-soft);
+      color: var(--brass);
+      font-family: var(--mono);
+      font-size: 10.5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      transition: all 0.25s ease;
+    }
+
+    .play-chip:hover {
+      background: var(--brass);
+      color: #14110d;
+      border-color: var(--brass);
+    }
+
+    .exhibit-card.is-playing .play-chip {
+      background: var(--brass);
+      color: #14110d;
+      border-color: var(--brass);
+    }
+
+    .exhibit-card.is-playing .vinyl-disc-peek {
+      transform: translateX(26%) rotate(45deg);
+    }
+
+    .preview-tag {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text-dim);
+      letter-spacing: 0.06em;
+    }
+
+    /* Mode 2: Crate / Coverflow Stage */
+    .crate-stage {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      padding: 20px 0 40px;
+    }
+
+    .crate-stage.active {
+      display: flex;
+    }
+
+    .crate-viewport {
+      position: relative;
+      width: 100%;
+      height: 440px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1400px;
+      overflow: hidden;
+    }
+
+    .crate-item {
+      position: absolute;
+      width: 310px;
+      height: 310px;
+      transition: all 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer;
+      padding: 8px;
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      box-shadow: var(--shadow-frame);
+    }
+
+    .crate-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .crate-caption {
+      margin-top: 18px;
+      text-align: center;
+      max-width: 580px;
+    }
+
+    .crate-caption .plaque-title {
+      font-size: 28px;
+      margin-top: 4px;
+    }
+
+    .crate-caption .crate-note {
+      margin-top: 10px;
+      font-family: var(--serif);
+      font-size: 16px;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .crate-nav {
+      margin-top: 22px;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .nav-btn {
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      color: var(--text);
+      padding: 9px 18px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 13px;
+      transition: all 0.25s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--brass);
+      color: var(--brass);
+    }
+
+    /* Mode 3: Chromatic Mosaic */
+    .mosaic-grid {
+      display: none;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 14px;
+    }
+
+    .mosaic-grid.active {
+      display: grid;
+    }
+
+    .mosaic-tile {
+      position: relative;
+      aspect-ratio: 1 / 1;
+      overflow: hidden;
+      cursor: pointer;
+      border: 1px solid var(--border);
+      transition: transform 0.35s ease;
+    }
+
+    .mosaic-tile:hover {
+      transform: scale(1.03);
+      z-index: 4;
+      box-shadow: var(--shadow-frame);
+    }
+
+    .mosaic-tile img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mosaic-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to top, rgba(10, 9, 8, 0.88) 0%, transparent 55%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 14px;
+      color: #f4efe6;
+    }
+
+    .mosaic-tile:hover .mosaic-overlay {
+      opacity: 1;
+    }
+
+    .mosaic-overlay strong {
+      font-family: var(--serif);
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .mosaic-overlay span {
+      font-size: 11px;
+      color: #c9b99e;
+    }
+
+    /* Turntable Inspection Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(8, 7, 6, 0.86);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 28px;
+      opacity: 0;
+      transition: opacity 0.35s ease;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      opacity: 1;
+    }
+
+    .modal-panel {
+      position: relative;
+      width: min(1020px, 100%);
+      max-height: 92vh;
+      overflow-y: auto;
+      background: #141210;
+      color: #f1ece3;
+      border: 1px solid rgba(201, 168, 106, 0.25);
+      box-shadow: 0 40px 100px rgba(0, 0, 0, 0.8);
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+    }
+
+    .modal-visual {
+      position: relative;
+      padding: 42px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: radial-gradient(circle at center, var(--modal-glow, rgba(201, 168, 106, 0.18)), #0d0c0b 75%);
+      border-right: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .turntable-box {
+      position: relative;
+      width: min(360px, 72vw);
+      aspect-ratio: 1 / 1;
+    }
+
+    /* Animated Brass Tonearm */
+    .tonearm {
+      position: absolute;
+      top: -12px;
+      right: -18px;
+      width: 120px;
+      height: 220px;
+      pointer-events: none;
+      z-index: 6;
+      transform-origin: 86px 26px;
+      transform: rotate(-16deg);
+      transition: transform 0.7s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      opacity: 0.35;
+    }
+
+    .turntable-box.spinning .tonearm {
+      transform: rotate(15deg);
+      opacity: 1;
+    }
+
+    @keyframes modalFlipIn {
+      from { opacity: 0; transform: scale(0.94) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-panel.animating {
+      animation: modalFlipIn 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* Floating Wing Scroll Progress Rail */
+    .wing-rail {
+      position: fixed;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 25;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      padding: 12px 8px;
+      border-radius: 999px;
+      background: color-mix(in srgb, var(--bg-elevated) 78%, transparent);
+      border: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+    }
+
+    .rail-dot {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid var(--text-dim);
+      background: transparent;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      padding: 0;
+    }
+
+    .rail-dot.active {
+      background: var(--brass);
+      border-color: var(--brass);
+      transform: scale(1.25);
+      box-shadow: 0 0 10px var(--brass-soft);
+    }
+
+    .rail-dot::after {
+      content: attr(data-label);
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%) translateX(6px);
+      white-space: nowrap;
+      font-family: var(--mono);
+      font-size: 10px;
+      color: var(--text);
+      background: var(--bg-elevated);
+      border: 1px solid var(--border);
+      padding: 3px 8px;
+      border-radius: 4px;
+      opacity: 0;
+      pointer-events: none;
+      transition: all 0.2s ease;
+    }
+
+    .rail-dot:hover::after {
+      opacity: 1;
+      transform: translateY(-50%) translateX(0);
+    }
+
+    @media (max-width: 1120px) {
+      .wing-rail { display: none; }
+    }
+
+    .modal-cover {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      box-shadow: 0 28px 65px rgba(0, 0, 0, 0.75);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .modal-vinyl-view {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      background:
+        radial-gradient(circle at center,
+          transparent 0 22%,
+          #101010 22.5% 24%,
+          #1c1c1c 24.5% 38%,
+          #0d0d0d 38.5% 53%,
+          #1d1d1d 53.5% 68%,
+          #0e0e0e 68.5% 84%,
+          #1a1a1a 84.5% 98%,
+          #080808 100%);
+      box-shadow: 0 28px 70px rgba(0, 0, 0, 0.85);
+      opacity: 0;
+      pointer-events: none;
+      transform: scale(0.92);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .modal-vinyl-view::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      background: conic-gradient(
+        from 0deg,
+        transparent 0deg 60deg,
+        rgba(255, 255, 255, 0.09) 75deg 100deg,
+        transparent 115deg 240deg,
+        rgba(255, 255, 255, 0.08) 255deg 280deg,
+        transparent 295deg 360deg
+      );
+    }
+
+    .modal-vinyl-label {
+      width: 42%;
+      height: 42%;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 3px solid #161412;
+      position: relative;
+      z-index: 2;
+    }
+
+    .modal-vinyl-label img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .modal-vinyl-label::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 14px;
+      height: 14px;
+      transform: translate(-50%, -50%);
+      border-radius: 50%;
+      background: #0d0c0b;
+      border: 1.5px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .turntable-box.spinning .modal-cover {
+      opacity: 0;
+      transform: scale(0.94);
+    }
+
+    .turntable-box.spinning .modal-vinyl-view {
+      opacity: 1;
+      pointer-events: auto;
+      transform: scale(1);
+      animation: spin33 4.2s linear infinite;
+    }
+
+    @keyframes spin33 {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
+
+    .spin-toggle {
+      margin-top: 24px;
+      background: rgba(201, 168, 106, 0.14);
+      border: 1px solid rgba(201, 168, 106, 0.45);
+      color: #e6cfa3;
+      padding: 8px 18px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      cursor: pointer;
+      letter-spacing: 0.06em;
+      transition: all 0.25s ease;
+    }
+
+    .spin-toggle:hover {
+      background: rgba(201, 168, 106, 0.26);
+    }
+
+    .audio-deck {
+      width: 100%;
+      max-width: 360px;
+      margin-top: 18px;
+      padding: 12px 14px;
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.09);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .audio-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: var(--mono);
+      font-size: 10.5px;
+      color: #9b9184;
+    }
+
+    .audio-bar {
+      flex: 1;
+      height: 4px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .audio-bar-fill {
+      height: 100%;
+      width: 0%;
+      background: #c9a86a;
+      border-radius: 999px;
+      transition: width 0.12s linear;
+    }
+
+    .audio-extras {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: #9b9184;
+    }
+
+    .crackle-toggle {
+      appearance: none;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      color: #b7aea1;
+      font-size: 10.5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .crackle-toggle.active {
+      border-color: #c9a86a;
+      color: #e6cfa3;
+      background: rgba(201, 168, 106, 0.14);
+    }
+
+    .volume-wrap {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--mono);
+      font-size: 10px;
+    }
+
+    .volume-wrap input[type="range"] {
+      width: 72px;
+      accent-color: #c9a86a;
+      cursor: pointer;
+    }
+
+    .audio-status {
+      font-size: 11px;
+      color: #b7aea1;
+      text-align: center;
+      min-height: 16px;
+    }
+
+    /* Floating Mini Vinyl Player */
+    .mini-player {
+      position: fixed;
+      left: 50%;
+      bottom: 22px;
+      transform: translateX(-50%) translateY(120%);
+      z-index: 60;
+      width: min(640px, calc(100vw - 28px));
+      padding: 10px 14px;
+      background: rgba(20, 18, 16, 0.92);
+      color: #f1ece3;
+      border: 1px solid rgba(201, 168, 106, 0.35);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.65);
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .mini-player.visible {
+      transform: translateX(-50%) translateY(0);
+    }
+
+    .mini-disc {
+      width: 42px;
+      height: 42px;
+      border-radius: 50%;
+      overflow: hidden;
+      border: 2px solid #c9a86a;
+      flex-shrink: 0;
+    }
+
+    .mini-disc.spinning {
+      animation: spin33 4.2s linear infinite;
+    }
+
+    .mini-disc img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .mini-meta {
+      flex: 1;
+      min-width: 0;
+      cursor: pointer;
+    }
+
+    .mini-title {
+      font-family: var(--serif);
+      font-size: 15px;
+      font-weight: 500;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-sub {
+      font-size: 11px;
+      color: #a39a8d;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .mini-progress {
+      margin-top: 5px;
+      height: 2.5px;
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .mini-progress-fill {
+      height: 100%;
+      width: 0%;
+      background: #c9a86a;
+    }
+
+    .mini-ctrls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .mini-btn {
+      appearance: none;
+      background: rgba(255, 255, 255, 0.06);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #f1ece3;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 12px;
+      transition: all 0.2s ease;
+    }
+
+    .mini-btn:hover {
+      border-color: #c9a86a;
+      color: #c9a86a;
+    }
+
+    .mini-btn.primary {
+      background: #c9a86a;
+      color: #14110d;
+      border-color: #c9a86a;
+    }
+
+    .modal-info {
+      padding: 42px 38px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 16px;
+      right: 18px;
+      background: transparent;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: #c7bfb2;
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      cursor: pointer;
+      font-size: 18px;
+      display: grid;
+      place-items: center;
+      transition: all 0.2s ease;
+    }
+
+    .modal-close:hover {
+      border-color: var(--brass);
+      color: #fff;
+    }
+
+    .modal-cat {
+      font-family: var(--mono);
+      font-size: 11px;
+      letter-spacing: 0.18em;
+      color: #c9a86a;
+      text-transform: uppercase;
+    }
+
+    .modal-title {
+      margin-top: 10px;
+      font-family: var(--serif);
+      font-size: 32px;
+      font-weight: 500;
+      line-height: 1.2;
+    }
+
+    .modal-artist {
+      margin-top: 6px;
+      font-size: 15px;
+      color: #b7aea1;
+    }
+
+    .modal-divider {
+      height: 1px;
+      background: rgba(255, 255, 255, 0.08);
+      margin: 18px 0;
+    }
+
+    .modal-curatorial {
+      font-family: var(--serif);
+      font-size: 16.5px;
+      line-height: 1.78;
+      color: #d7d0c4;
+    }
+
+    .modal-specs {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+      margin-top: 20px;
+      font-size: 12px;
+    }
+
+    .spec-box {
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.03);
+      border: 1px solid rgba(255, 255, 255, 0.07);
+    }
+
+    .spec-label {
+      font-family: var(--mono);
+      font-size: 10px;
+      color: #847b70;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+    }
+
+    .spec-val {
+      margin-top: 4px;
+      color: #ede6da;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .palette-bar {
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .palette-chip {
+      width: 16px;
+      height: 16px;
+      border-radius: 3px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding-top: 16px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .footer-sign {
+      margin-top: 56px;
+      padding-top: 28px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-family: var(--mono);
+      font-size: 11px;
+      color: var(--text-dim);
+      letter-spacing: 0.1em;
+    }
+
+    @media (max-width: 860px) {
+      /* Disable expensive full-screen SVG noise & heavy blurs on mobile for 60fps */
+      body::before { display: none; }
+      .ambient-backdrop { transition: none; }
+      .stream-thumb-wrap { animation: none; }
+
+      .container { padding: 0 16px calc(98px + env(safe-area-inset-bottom)); }
+      .exhibition-header { grid-template-columns: 1fr; padding: 34px 0 22px; gap: 16px; }
+      .exhibition-subtitle { font-size: 14.5px; }
+      .header-meta { text-align: left; display: grid; grid-template-columns: repeat(2, 1fr); gap: 4px 12px; }
+
+      .stream-showcase { margin: 14px -16px 4px; padding: 14px 0 18px; }
+      .stream-bar { padding: 0 16px; margin-bottom: 10px; }
+      .stream-thumb { width: 76px; height: 76px; }
+      .stream-row { gap: 12px; padding: 6px 0; }
+
+      /* Non-blocking single-line scrollable toolbar on mobile */
+      .toolbar {
+        position: static;
+        margin: 0 -16px 24px;
+        padding: 12px 16px;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: var(--bg-elevated);
+        gap: 10px;
+      }
+      .filter-pills, .mode-controls, .mood-pills {
+        width: 100%;
+        flex-wrap: nowrap;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: none;
+        padding-bottom: 2px;
+      }
+      .filter-pills::-webkit-scrollbar,
+      .mode-controls::-webkit-scrollbar,
+      .mood-pills::-webkit-scrollbar { display: none; }
+      .pill, .mood-pill { flex-shrink: 0; padding: 6px 12px; font-size: 12px; }
+      .search-wrap { width: 100%; margin-left: 0; }
+      .search-input, .search-input:focus { width: 100%; }
+      .gallery-grid.compact { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 8px; }
+      .gallery-grid.compact .plaque-bottom { display: none; }
+      .back-top-btn { right: 14px; bottom: calc(82px + env(safe-area-inset-bottom)); width: 36px; height: 36px; }
+      .plaque-scene { display: none; }
+
+      .wing-section { margin-bottom: 44px; }
+      .wing-header { flex-direction: column; gap: 4px; margin-bottom: 18px; }
+      .wing-title { font-size: 20px; }
+      .wing-desc { font-size: 13px; }
+
+      /* Two-column boutique vinyl shelf on phones */
+      .gallery-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 22px 14px;
+      }
+      .exhibit-card:hover .vinyl-disc-peek { transform: none; }
+      .exhibit-card.is-playing .vinyl-disc-peek { transform: translateX(16%) rotate(30deg); }
+      .sleeve-frame { padding: 4px; box-shadow: 0 10px 24px rgba(0, 0, 0, 0.45); }
+      .plaque { margin-top: 10px; padding: 9px 10px; }
+      .plaque-top { font-size: 9.5px; }
+      .plaque-title { font-size: 14.5px; }
+      .plaque-artist { font-size: 11px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+      .plaque-bottom { margin-top: 4px; padding-top: 6px; }
+      .play-chip { font-size: 10px; padding: 3px 8px; }
+      .preview-tag { display: none; }
+
+      /* Crate & Mosaic mobile tuning */
+      .crate-viewport { height: 290px; }
+      .crate-item { width: 205px; height: 205px; padding: 5px; }
+      .crate-caption .plaque-title { font-size: 21px; }
+      .mosaic-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; }
+
+      /* Modal mobile tuning */
+      .modal-backdrop { padding: 10px; backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px); }
+      .modal-panel { grid-template-columns: 1fr; max-height: 92dvh; border-radius: 12px; }
+      .modal-visual { border-right: none; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: 24px 18px 20px; }
+      .turntable-box { width: min(240px, 64vw); }
+      .tonearm { width: 84px; height: 155px; top: -8px; right: -10px; transform-origin: 60px 18px; }
+      .spin-toggle { margin-top: 16px; font-size: 12px; padding: 8px 15px; }
+      .audio-deck { margin-top: 14px; padding: 10px 12px; }
+      .modal-info { padding: 20px 18px calc(24px + env(safe-area-inset-bottom)); gap: 16px; }
+      .modal-title { font-size: 24px; }
+      .modal-curatorial { font-size: 14.5px; line-height: 1.68; }
+      .modal-specs { grid-template-columns: 1fr; gap: 8px; }
+
+      /* Mini-player safe area */
+      .mini-player {
+        bottom: calc(10px + env(safe-area-inset-bottom));
+        padding: 8px 10px;
+        gap: 10px;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        background: rgba(20, 18, 16, 0.96);
+      }
+      .mini-disc { width: 38px; height: 38px; }
+      .mini-title { font-size: 13.5px; }
+      .mini-btn { width: 28px; height: 28px; }
+    }
+  </style>
+</head>
+<body>
+<a href="../" class="home-back-btn" style="position:fixed;top:14px;left:14px;z-index:9999;padding:8px 14px;border-radius:999px;background:rgba(20,18,16,.72);color:#eee;border:1px solid rgba(255,255,255,.22);font:500 13px/1 system-ui,sans-serif;text-decoration:none;backdrop-filter:blur(8px);">← 返回主页</a>
+
+  <div class="ambient-backdrop" id="ambientBackdrop"></div>
+
+  <div class="container">
+    <header class="exhibition-header">
+      <div>
+        <div class="eyebrow">The Chris Collection · Private Vinyl Salon · Vol. I</div>
+        <h1 class="exhibition-title">声纹与封套 <em>Chris’s Sound Cabinet</em></h1>
+        <p class="exhibition-subtitle">
+          Chris 的私人唱片艺术藏馆——收录 117 方黑胶与数字封套典藏。从拉赫马尼诺夫的深沉浪漫到巴黎香颂的午后微风，再到华语流行的都市独白，每一寸方寸纸面，皆是一段被私藏的听觉时刻。
+        </p>
+      </div>
+      <div class="header-meta">
+        <div>COLLECTOR · <strong>CHRIS</strong></div>
+        <div>COLLECTION · <strong>117 ARCHIVAL SLEEVES</strong></div>
+        <div>GALLERIES · <strong>3 CURATED WINGS</strong></div>
+        <div>ESTABLISHED · <strong>2026.12.17</strong></div>
+      </div>
+    </header>
+
+    <!-- Hero Flowing Thumbnail Ribbon -->
+    <section class="stream-showcase" id="streamShowcase" aria-label="流动封面缩略图序厅">
+      <div class="stream-bar">
+        <div class="stream-label">
+          <span class="stream-dot"></span>
+          <span>PROLOGUE STREAM · 117 张馆藏流动缩略图（悬停定格光影，点击直达唱机特写）</span>
+        </div>
+        <div class="stream-controls">
+          <button class="stream-btn bgm-btn" id="bgmToggleBtn" title="开启或关闭入馆随机轻背景音乐">🎵 背景乐：准备中</button>
+          <button class="stream-btn" id="bgmNextBtn" title="换一首背景音乐">↻ 换一首</button>
+          <button class="stream-btn" id="blindPickBtn" style="border-color:var(--brass);color:#f3ede2;background:rgba(201,168,106,0.18);">🎲 今夜盲抽一张</button>
+          <button class="stream-btn" id="playAllBtn" style="border-color:var(--brass-soft);color:var(--brass);">▶ 播放全部藏品</button>
+          <button class="stream-btn" id="localAudioBtn" title="导入电脑或手机里的完整音频文件，替代 30s 在线试听">📂 导入完整本地歌曲</button>
+          <input type="file" id="localAudioInput" multiple accept="audio/*,.mp3,.m4a,.flac,.wav,.aac,.ogg" style="display:none" />
+          <button class="stream-btn" id="streamSpeedBtn">流速：舒缓</button>
+          <button class="stream-btn" id="streamPauseBtn">❚❚ 暂停流动</button>
+        </div>
+      </div>
+      <div class="stream-viewport">
+        <div class="stream-row dir-left" id="streamRowTop"></div>
+        <div class="stream-row dir-right" id="streamRowBottom"></div>
+      </div>
+    </section>
+
+    <nav class="toolbar" aria-label="展览控制栏">
+      <div class="filter-pills" id="filterPills">
+        <button class="pill active" data-filter="all">全部展品 (117)</button>
+        <button class="pill" data-filter="chinese">I. 华语叙事与声景 (52)</button>
+        <button class="pill" data-filter="jazz">II. 爵士、香颂与跨界 (31)</button>
+        <button class="pill" data-filter="classical">III. 古典乐章与影像配乐 (34)</button>
+      </div>
+
+      <div class="mode-controls">
+        <button class="pill active" data-mode="gallery">展厅陈列</button>
+        <button class="pill" data-mode="crate">唱片架翻阅</button>
+        <button class="pill" data-mode="mosaic">色彩光谱墙</button>
+        <button class="pill pill-icon" id="densityToggle" title="切换宽敞画廊与紧凑唱片墙">⊞ 紧凑墙</button>
+      </div>
+
+      <div class="mode-controls" id="playModeGroup" role="group" aria-label="全局播放模式">
+        <button class="pill active" data-playmode="auto_all" title="播完当前自动间隔 1.25s 切下一张，听完全部 21 张">⇄ 全馆连播</button>
+        <button class="pill" data-playmode="auto_wing" title="仅在当前筛选的展区内含间隔连播">↻ 展区连播</button>
+        <button class="pill" data-playmode="single" title="播完当前这首即停止">1× 单曲</button>
+        <button class="pill pill-icon" id="sfxToggle" title="开启或关闭翻页与拆封物理微音效">♪ 音效：开</button>
+        <button class="pill pill-icon" id="themeToggle" title="切换展厅墙面光线">◐ 照明</button>
+      </div>
+
+      <div class="mood-bar" aria-label="按心情与场景筛选">
+        <div class="mood-pills" id="moodPills">
+          <span class="mood-label">MOOD · 心境</span>
+          <button class="mood-pill active" data-mood="all">全部心境</button>
+          <button class="mood-pill" data-mood="midnight">🌙 深夜独处</button>
+          <button class="mood-pill" data-mood="breeze">☕ 午后慵懒</button>
+          <button class="mood-pill" data-mood="cinematic">🎬 电影史诗</button>
+          <button class="mood-pill" data-mood="nostalgia">🎞️ 怀旧微醺</button>
+          <button class="mood-pill" data-mood="fav" id="favFilterBtn">♥ 红心私藏 (0)</button>
+        </div>
+        <div class="search-wrap">
+          <input class="search-input" id="searchInput" type="search" placeholder="🔍 搜曲名 / 歌手 / 场景…" autocomplete="off" />
+          <button class="search-clear" id="searchClear" type="button" aria-label="清空搜索">×</button>
+        </div>
+      </div>
+
+      <div class="mood-bar" id="subBar" aria-label="按展区细分流派筛选" style="display:none;">
+        <div class="mood-pills" id="subPills"></div>
+      </div>
+
+      <div class="mood-bar" aria-label="按音乐人专题与音源状态筛选">
+        <div class="mood-pills" id="artistPills"></div>
+        <div class="mood-pills" id="audioFilterPills" style="flex-shrink:0;">
+          <span class="mood-label">AUDIO · 音源</span>
+          <button class="mood-pill active" data-audiofilter="all" id="afAll">全部 (117)</button>
+          <button class="mood-pill" data-audiofilter="has" id="afHas">🎧 有音源 (74)</button>
+          <button class="mood-pill" data-audiofilter="none" id="afNone">⊘ 暂无 (43)</button>
+        </div>
+      </div>
+    </nav>
+
+    <div class="blind-toast" id="blindToast"></div>
+    <div class="skip-toast" id="skipToast" role="status">
+      <span id="skipToastText"></span>
+      <button class="stay-btn" id="stayHereBtn" type="button">留在此首（不要跳过）</button>
+    </div>
+
+    <!-- Gallery Wing Scroll Progress Rail -->
+    <aside class="wing-rail" id="wingRail" aria-label="展区导览标尺">
+      <button class="rail-dot active" data-wing="chinese" data-label="I. 华语叙事"></button>
+      <button class="rail-dot" data-wing="jazz" data-label="II. 爵士香颂"></button>
+      <button class="rail-dot" data-wing="classical" data-label="III. 古典配乐"></button>
+    </aside>
+
+    <!-- Mode 1: Curated Gallery Wings -->
+    <main id="galleryMode"></main>
+
+    <!-- Mode 2: Crate Digging Coverflow -->
+    <section class="crate-stage" id="crateMode" aria-label="唱片架翻阅模式">
+      <div class="crate-viewport" id="crateViewport"></div>
+      <div class="crate-caption" id="crateCaption"></div>
+      <div class="crate-slider-wrap">
+        <span>1</span>
+        <input type="range" id="crateSlider" min="0" max="0" value="0" aria-label="唱片架快速浏览滑块" />
+        <span id="crateMaxLabel">1</span>
+      </div>
+      <div class="crate-nav">
+        <button class="nav-btn" id="cratePrev">← 上一张</button>
+        <button class="nav-btn" id="crateInspect">打开唱机特写</button>
+        <button class="nav-btn" id="crateNext">下一张 →</button>
+      </div>
+    </section>
+
+    <!-- Mode 3: Chromatic Mosaic -->
+    <section class="mosaic-grid" id="mosaicMode" aria-label="色彩光谱墙"></section>
+
+    <footer class="footer-sign">
+      <span>THE CHRIS COLLECTION · PRIVATE SOUND &amp; SLEEVE CABINET</span>
+      <span>CLICK ANY SLEEVE TO INSPECT &amp; LISTEN (30S OFFICIAL PREVIEW) · KEYBOARD ← / → SUPPORTED</span>
+    </footer>
+  </div>
+
+  <button class="back-top-btn" id="backToTop" type="button" aria-label="返回顶部" title="返回顶部">↑</button>
+
+  <!-- Floating Mini Player -->
+  <aside class="mini-player" id="miniPlayer" aria-label="迷你唱片播放器">
+    <div class="mini-disc" id="miniDisc"><img id="miniDiscImg" src="" alt="" /></div>
+    <div class="mini-meta" id="miniMeta" title="点击打开唱机特写">
+      <div class="mini-title" id="miniTitle">未选择唱片</div>
+      <div class="mini-sub" id="miniSub">30s 官方高潮试听</div>
+      <div class="mini-progress"><div class="mini-progress-fill" id="miniProgressFill"></div></div>
+    </div>
+    <div class="mini-ctrls">
+      <button class="mini-btn" id="miniModeBtn" title="切换连播模式" style="width:auto;padding:0 9px;font-family:var(--mono);font-size:10px;border-radius:999px;">⇄ 连播</button>
+      <button class="mini-btn" id="miniPrev" title="上一张">‹</button>
+      <button class="mini-btn primary" id="miniPlayBtn" title="播放 / 暂停">▶</button>
+      <button class="mini-btn" id="miniNext" title="下一张">›</button>
+      <button class="mini-btn" id="miniClose" title="收起">×</button>
+    </div>
+  </aside>
+
+  <!-- Turntable Inspection Modal -->
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-panel">
+      <button class="modal-close" id="modalClose" aria-label="关闭">×</button>
+      <div class="modal-visual" id="modalVisual">
+        <div class="turntable-box" id="turntableBox">
+          <img class="modal-cover" id="modalCover" src="" alt="" />
+          <div class="modal-vinyl-view">
+            <div class="modal-vinyl-label">
+              <img id="modalLabelImg" src="" alt="" />
+            </div>
+          </div>
+          <!-- Brass Tonearm -->
+          <svg class="tonearm" viewBox="0 0 120 220" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <circle cx="86" cy="26" r="18" fill="#221e1a" stroke="#c9a86a" stroke-width="2"/>
+            <circle cx="86" cy="26" r="6" fill="#c9a86a"/>
+            <path d="M86 26 L74 148 L54 176" stroke="#d9bc82" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+            <rect x="44" y="170" width="16" height="22" rx="3" transform="rotate(34 44 170)" fill="#2a241e" stroke="#c9a86a" stroke-width="1.5"/>
+          </svg>
+        </div>
+        <button class="spin-toggle" id="spinToggle">▶ 落针播放（30s 官方高潮试听）</button>
+        <div class="audio-deck">
+          <div class="audio-progress-row">
+            <span id="audioCurTime">00:00</span>
+            <div class="audio-bar" id="audioBar"><div class="audio-bar-fill" id="audioBarFill"></div></div>
+            <span id="audioDurTime">00:30</span>
+          </div>
+          <div class="audio-extras">
+            <button class="crackle-toggle active" id="crackleToggle">✦ 黑胶底噪：开</button>
+            <div class="volume-wrap">
+              <span>VOL</span>
+              <input type="range" id="volumeSlider" min="0" max="1" step="0.02" value="0.82" />
+            </div>
+          </div>
+          <div class="audio-status" id="audioStatus">联网试听源就绪 · 点击上方按钮落针播放</div>
+        </div>
+      </div>
+
+      <div class="modal-info">
+        <div>
+          <div class="modal-cat" id="modalCat"></div>
+          <h2 class="modal-title" id="modalTitle"></h2>
+          <div class="modal-artist" id="modalArtist"></div>
+          <div class="modal-divider"></div>
+          <p class="modal-curatorial" id="modalNote"></p>
+
+          <div class="modal-specs">
+            <div class="spec-box">
+              <div class="spec-label">展区归属</div>
+              <div class="spec-val" id="modalWing"></div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">厂牌 / 专辑出处</div>
+              <div class="spec-val" id="modalAlbum"></div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">提取主色调</div>
+              <div class="spec-val">
+                <div class="palette-bar" id="modalPalette"></div>
+              </div>
+            </div>
+            <div class="spec-box">
+              <div class="spec-label">归档文件名</div>
+              <div class="spec-val" id="modalFile" style="font-family:var(--mono);font-size:11px;word-break:break-all;"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <button class="nav-btn" id="modalPrev">← 上一件展品</button>
+          <span style="font-family:var(--mono);font-size:11px;color:#847b70;" id="modalCounter"></span>
+          <button class="nav-btn" id="modalNext">下一件展品 →</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const RECORDS = [
+      // Wing I: Chinese Pop & Poetic Narratives
+      {
+        id: "01", wing: "chinese", wingName: "I. 华语叙事与声景",
+        file: "照片 单依纯.jpg",
+        title: "照片", artist: "单依纯",
+        album: "单依纯《照片》单曲封套",
+        avg: "#b2aaac", accent: "#c76666", hueOrder: 1,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/14/b1/eb/14b1eb00-c492-ad63-17fa-9775dfd54ee0/mzaf_630037197938109710.plus.aac.p.m4a",
+        previewLabel: "单依纯《照片》",
+        note: "素净冷灰油画底色衬出半面特写与散落发丝，右侧竖排铅字「照／片」留白克制，仿佛将瞬间神情定格在相纸边缘。"
+      },
+      {
+        id: "02", wing: "chinese", wingName: "I. 华语叙事与声景",
+        file: "七彩光 单依纯.jpg",
+        title: "七彩光", artist: "单依纯（词曲：常石磊）",
+        album: "电影《日挂中天》主题曲",
+        avg: "#5f4749", accent: "#ac5e47", hueOrder: 2,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a6/0e/de/a60ede43-6804-79a2-d5f2-9e35c797ee86/mzaf_13364475707969943805.plus.aac.p.m4a",
+        previewLabel: "单依纯《七彩光》",
+        note: "暗暖胶片色调中一抹流淌的红发遮蔽双眼，白蕾丝领口与细长竖排宋体形成极具电影感的张力，呼应银幕光影的宿命感。"
+      },
+      {
+        id: "03", wing: "chinese", wingName: "I. 华语叙事与声景",
+        file: "向往 李健.jpg",
+        title: "向往", artist: "李健",
+        album: "专辑《为你而来》",
+        avg: "#756c6d", accent: "#c1784c", hueOrder: 4,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d1/7d/99/d17d992c-a1e7-4ecd-40c2-720e8ad9b599/mzaf_753811756965274819.plus.aac.p.m4a",
+        previewLabel: "李健《向往》",
+        note: "皮衣立领、暖阳侧逆光与竖排金字构成千禧年初华语创作歌手的典型纸媒质感，清澈而克制的目光正指向「为你而来」的远方。"
+      },
+      {
+        id: "04", wing: "chinese", wingName: "I. 华语叙事与声景",
+        file: "水流众生 李健.jpg",
+        title: "水流众生", artist: "李健",
+        album: "单曲《水流众生》",
+        avg: "#b4b8b2", accent: "#ab902d", hueOrder: 9,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ce/fd/7c/cefd7c9b-6085-5070-d411-bc0fe83f43ac/mzaf_14938529517157169522.plus.aac.p.m4a",
+        previewLabel: "李健《水流众生》",
+        note: "高原山岚与经幡之下，黑白墨线勾勒出山川水波与「水流众生」四字。宽阔的天地留白让声音仿佛有了海拔与风的呼吸。"
+      },
+      {
+        id: "05", wing: "chinese", wingName: "I. 华语叙事与声景",
+        file: "枯荣 林忆莲.jpg",
+        title: "枯荣", artist: "林忆莲",
+        album: "专辑《盖亚 GAIA》",
+        avg: "#433837", accent: "#977b71", hueOrder: 5,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/38/dd/e7/38dde7af-75f0-5529-f66e-34cdfec8cb84/mzaf_3125519368897967194.plus.aac.p.m4a",
+        previewLabel: "林忆莲《枯荣》",
+        note: "黑烟尘埃与斑驳裂纹字体塑造出大地女神般的神性与荒凉，视觉语言彻底摆脱常规都市情歌，直抵生命循环的哲学母题。"
+      },
+      {
+        id: "06", wing: "chinese", wingName: "I. 华语叙事与声景",
+        file: "阴天 莫文蔚.jpg",
+        title: "阴天", artist: "莫文蔚",
+        album: "专辑《You Can 你可以》",
+        avg: "#929992", accent: "#008ccf", hueOrder: 14,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e6/34/db/e634db60-abb8-47f6-fab3-eb038d600929/mzaf_7406713660273189854.plus.aac.p.m4a",
+        previewLabel: "莫文蔚《阴天》",
+        note: "白衬衫、微仰的侧脸与标志性的 90 年代末克莱因蓝几何字体。柔和的玻璃反光恰如歌词里「阴天，在不开灯的房间」那般通透。"
+      },
+      {
+        id: "07", wing: "chinese", wingName: "I. 华语叙事与声景",
+        file: "流沙 陶吉吉.jpg",
+        title: "流沙 (Reimagined)", artist: "陶喆 David Tao",
+        album: "单曲《流沙 Everything's Gone》",
+        avg: "#6b573e", accent: "#c49b48", hueOrder: 7,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/4c/ed/41/4ced41cf-ec2d-5fe5-627a-7958245d5603/mzaf_17004535619893248990.plus.aac.p.m4a",
+        previewLabel: "陶喆《流沙 (Reimagined)》",
+        note: "粗砺岩石背景上泼洒着金箔质感的大写意毛笔「流沙」，二十多年后的重制版把青春的酸涩沉淀成时间风化后的金沙。"
+      },
+      {
+        id: "08", wing: "chinese", wingName: "I. 华语叙事与声景",
+        file: "守村人 薛之谦.jpg",
+        title: "守村人", artist: "薛之谦",
+        album: "单曲《守村人》",
+        avg: "#9a806e", accent: "#9c6e4e", hueOrder: 6,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/23/23/bf/2323bfa1-2a63-0b65-9fdc-535baa68e2a1/mzaf_1271357156035997069.plus.aac.p.m4a",
+        previewLabel: "薛之谦《守村人》",
+        note: "没有人物出镜，只用黄土地上的几段枯枝与碎石拼出「守村人」三字，斑驳树影斜落其上，朴拙而带有浓厚的乡土寓言意味。"
+      },
+      {
+        id: "09", wing: "chinese", wingName: "I. 华语叙事与声景",
+        file: "陪你去流浪 薛之谦.jpg",
+        title: "陪你去流浪", artist: "薛之谦",
+        album: "第十张专辑《尘》",
+        avg: "#5f3d34", accent: "#e35b2b", hueOrder: 3,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/f3/c7/44/f3c7447c-63b6-1055-d80b-4ba9c217e3ab/mzaf_6578522081906127249.plus.aac.p.m4a",
+        previewLabel: "薛之谦《陪你去流浪》",
+        note: "砖红底框内是超现实拼贴：斑马纹与麋鹿身体缝合对望，版式如同精密的现代平面海报，在秩序感中藏着孤独与出走。"
+      },
+      {
+        id: "10", wing: "chinese", wingName: "I. 华语叙事与声景",
+        file: "霸王别姬 薛之谦_张靓颖.jpg",
+        title: "霸王别姬", artist: "薛之谦 / 张靓颖",
+        album: "单曲《霸王别姬》",
+        avg: "#dad8d1", accent: "#cb7f86", hueOrder: 20,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/99/30/46/993046dd-7071-a266-6df0-fb7f86788cad/mzaf_10546240188485232387.plus.aac.p.m4a",
+        previewLabel: "薛之谦 & 张靓颖《霸王别姬》",
+        note: "宣纸肌理之上，右上角水墨铁骑烟尘滚滚，左下角一袭白衣红伞孤立。朱红篆书「霸王别姬」悬于中轴，一动一静尽显戏梦悲凉。"
+      },
+      {
+        id: "11", wing: "chinese", wingName: "I. 华语叙事与声景",
+        file: "Dear friend.jpg",
+        title: "Dear Friend", artist: "华语翻唱经典",
+        album: "单曲《Dear Friend》",
+        avg: "#6a565a", accent: "#bd2f1c", hueOrder: 18,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/e7/42/6a/e7426aa6-85d7-544d-6381-2c7c6cb794f7/mzaf_4673945001613139095.plus.aac.p.m4a",
+        previewLabel: "顺子《Dear Friend》",
+        note: "茜红花冠与挑染粉发在暮色远山前俯身回望，饱和的红蓝碰撞让这首关于友人与别离的老歌重新染上浓烈的戏剧色彩。"
+      },
+
+      // Wing II: Jazz, Chanson & Bossa Nova
+      {
+        id: "12", wing: "jazz", wingName: "II. 爵士、香颂与跨界",
+        file: "Fly me to the moon.jpg",
+        title: "Fly Me to the Moon", artist: "Olivia Ong",
+        album: "《A Girl Meets Bossanova》",
+        avg: "#c9b6a8", accent: "#c77745", hueOrder: 19,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/77/c0/27/77c027bd-69f1-5b83-f1fd-87ba59532ff3/mzaf_12368376251453888027.plus.aac.p.m4a",
+        previewLabel: "Olivia Ong《Fly Me to the Moon》",
+        note: "大量纯净留白与轻盈的侧脸微风发丝，极简无衬线小字「a girl meets bossanova」恰如她慵懒温柔的轻爵士吟唱。"
+      },
+      {
+        id: "13", wing: "jazz", wingName: "II. 爵士、香颂与跨界",
+        file: "La Vie En Rose.jpg",
+        title: "La Vie En Rose（玫瑰人生）", artist: "Lisa Ono 小野丽莎",
+        album: "《Dans Mon Île》（法语香颂遇上波萨诺瓦）",
+        avg: "#967f75", accent: "#be6f48", hueOrder: 11,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1e/c2/f9/1ec2f9cc-fa9b-6b34-5851-6602da4ddc4c/mzaf_1044155772163448321.plus.aac.p.m4a",
+        previewLabel: "小野丽莎《La Vie En Rose》",
+        note: "巴黎街头露天咖啡座的藤椅、身后的吉他盒与手中翻阅的画册，下方曲目列表以复古唱片排版罗列，把左岸午后装进封套。"
+      },
+      {
+        id: "14", wing: "jazz", wingName: "II. 爵士、香颂与跨界",
+        file: "Les Champs Elysees.jpg",
+        title: "Les Champs-Élysées（香榭丽舍）", artist: "Joe Dassin",
+        album: "Joe Dassin 经典精选",
+        avg: "#968b75", accent: "#ae8050", hueOrder: 10,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/00/e4/32/00e4326a-a3d6-4c85-b7be-8a123f04f6cb/mzaf_10395904914225014080.plus.aac.p.m4a",
+        previewLabel: "Joe Dassin《Les Champs-Élysées》",
+        note: "70 年代法式摩登印记：暖黄做旧衬底、飞行员墨镜与唇间雪茄，醒目的粗衬线「JOE DASSIN」让人瞬间置身塞纳河畔的阳光里。"
+      },
+      {
+        id: "15", wing: "jazz", wingName: "II. 爵士、香颂与跨界",
+        file: "Quizas, Quizas, Quizas.jpg",
+        title: "Quizás, Quizás, Quizás", artist: "Nat King Cole",
+        album: "《Cole Español and More Vol. 1》",
+        avg: "#947e83", accent: "#c84b2e", hueOrder: 16,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/fe/f1/4d/fef14d91-7b7e-5a31-360f-22eef6360176/mzaf_6148693473013948596.plus.aac.p.m4a",
+        previewLabel: "Nat King Cole《Quizás, Quizás, Quizás》",
+        note: "拿着老式旁轴相机的 Nat King Cole 笑对拉美集市，紫罗兰顶条配朱红手写体，满溢着上世纪五十年代拉丁爵士的热带胶片感。"
+      },
+      {
+        id: "16", wing: "jazz", wingName: "II. 爵士、香颂与跨界",
+        file: "Creep.jpg",
+        title: "Creep (Vintage Jazz Version)", artist: "Scott Bradlee's Postmodern Jukebox",
+        album: "《Emoji Antique》",
+        avg: "#b6aa86", accent: "#bf8f4d", hueOrder: 12,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/05/02/37/0502377b-0f7c-08af-8a84-1235de87c8cb/mzaf_5819160441073279487.plus.aac.p.m4a",
+        previewLabel: "Postmodern Jukebox《Creep》",
+        note: "极具幽默感的复古混搭：用 1920 年代电报与牛皮纸海报美学重构现代聊天气泡和绅士礼帽 Emoji，完美诠释「旧瓶装新酒」。"
+      },
+
+      // Wing III: Classical & Film Scores
+      {
+        id: "17", wing: "classical", wingName: "III. 古典乐章与影像配乐",
+        file: "c 小调第二钢琴协奏曲 拉赫马尼诺夫.jpg",
+        title: "c 小调第二钢琴协奏曲 Op.18", artist: "Zimerman / 小泽征尔 / 波士顿交响乐团",
+        album: "Deutsche Grammophon（大禾花）",
+        avg: "#90867b", accent: "#f6ec00", hueOrder: 13,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/78/9c/ea/789ceaa1-d4cd-c8db-f1f0-c73e96e5413c/mzaf_18397607723171514587.plus.aac.p.m4a",
+        previewLabel: "Zimerman / 小泽征尔《拉赫马尼诺夫第二钢协》",
+        note: "DG 传奇黄标配黑白银盐肖像：齐默尔曼托腮沉思，冷峻而深邃的构图，正对应拉赫马尼诺夫第二钢协开篇那几记如钟声般的和弦。"
+      },
+      {
+        id: "18", wing: "classical", wingName: "III. 古典乐章与影像配乐",
+        file: "e小调第二交响曲 拉赫马尼诺夫.jpg",
+        title: "e 小调第二交响曲 Op.27", artist: "柏林爱乐乐团 Berliner Philharmoniker",
+        album: "DG《Russian Composers》",
+        avg: "#835761", accent: "#e4d902", hueOrder: 17,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/e8/98/c0/e898c0d2-0b5d-f114-6cb1-bc9c761a12d1/mzaf_9540066946281588097.plus.aac.p.m4a",
+        previewLabel: "柏林爱乐《拉赫马尼诺夫第二交响曲 III. Adagio》",
+        note: "醇厚如勃艮第酒红的极简纯色版面，右上角亮黄 DG 徽章与居中优雅无衬线字体，让第三乐章如潮水般的弦乐抒情提前在视觉上凝结。"
+      },
+      {
+        id: "19", wing: "classical", wingName: "III. 古典乐章与影像配乐",
+        file: "帕格尼尼狂想曲 拉赫马尼诺夫.jpg",
+        title: "帕格尼尼主题狂想曲（第 18 变奏）", artist: "电影原声合辑",
+        album: "Varèse Sarabande《Great Movie Love Themes》",
+        avg: "#835746", accent: "#c97f50", hueOrder: 8,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1d/69/0f/1d690f01-000a-2926-8662-a35827b287c8/mzaf_12910990442427825018.plus.aac.p.m4a",
+        previewLabel: "Great Movie Love Themes《帕格尼尼第18变奏》",
+        note: "落日余晖中的巴黎亚历山大三世桥与飞鸟群，深红电影厂牌标头记录下第 18 变奏在《时光倒流七十年》等银幕经典中的永恒回响。"
+      },
+      {
+        id: "20", wing: "classical", wingName: "III. 古典乐章与影像配乐",
+        file: "升C小调第14钢琴奏鸣曲 贝多芬.jpg",
+        title: "升 c 小调第 14 钢琴奏鸣曲《月光》", artist: "Wilhelm Kempff / 小泽征尔",
+        album: "UR《Beethoven: Piano Concerto No. 5 & Moonlight Sonata》",
+        avg: "#514e46", accent: "#7e704d", hueOrder: 15,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/38/dd/5c/38dd5c8c-aea8-a600-2a79-bb0ccf3f6e9a/mzaf_4012503648785281807.plus.aac.p.m4a",
+        previewLabel: "Wilhelm Kempff《贝多芬月光奏鸣曲》",
+        note: "橄榄金镶边衬托黑白高反差大师肖像，肯普夫眉宇间的肃穆与银发，仿佛诉说着贝多芬「月光」第一乐章低回流动的三连音。"
+      },
+      {
+        id: "21", wing: "classical", wingName: "III. 古典乐章与影像配乐",
+        file: "裸体圆舞曲_Gymnopédies Erik Satie.jpg",
+        title: "Gymnopédies（裸体圆舞曲）", artist: "Erik Satie 埃里克·萨蒂",
+        album: "萨蒂钢琴作品集",
+        avg: "#78818d", accent: "#7d97b3", hueOrder: 21,
+        previewUrl: "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e8/3f/57/e83f57f3-68a1-f88f-d7ad-741e12e48c6d/mzaf_14596551055740884645.plus.aac.p.m4a",
+        previewLabel: "Erik Satie《Gymnopédie No.1》",
+        note: "蒙马特红磨坊剪影与雾蓝画布上的高礼帽作曲家，极简衬线字母悬于画面上下，把 19 世纪末巴黎午夜的疏离与静谧具象化。"
+      },
+      {"id": "022", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "Forever Young 单依纯.jpg", "title": "Forever Young", "artist": "单依纯", "album": "《中国好声音》", "avg": "#37676d", "accent": "#02a2d7", "hueOrder": 22, "moods": ["cinematic", "nostalgia"], "scene": "毕业季操场上的落日余晖", "searchQuery": "单依纯 forever young", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/da/f4/b2/daf4b26a-83da-1e34-bbba-546e253798c7/mzaf_14148949332076372597.plus.aac.p.m4a", "previewLabel": "Alphaville《Forever Young》", "note": "空灵清透的高音把这首经典焕发出全新的东方少女诗意。"},
+      {"id": "023", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "再见往事 单依纯.jpg", "title": "Goodbye the Past (Ending Song for Film \"Wolf Hiding\")", "artist": "Yichun Shan", "album": "Goodbye the Past (Ending Song for Film \"Wolf Hiding\") - Single", "avg": "#39353c", "accent": "#920b0e", "hueOrder": 23, "moods": ["midnight", "nostalgia"], "scene": "夜色渐浓时的私人耳机时刻", "searchQuery": "再见往事 单依纯", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview126/v4/e3/9e/d5/e39ed5d8-4e9e-c393-52a3-9eeaf0339766/mzaf_10789673598692959563.plus.aac.p.m4a", "previewLabel": "Yichun Shan《Goodbye the Past (Ending Song for Film \"Wolf Hiding\")》", "note": "收录于 Chris 的私人华语歌单，Yichun Shan以细腻真挚的声线演绎《Goodbye the Past (Ending Song for Film \"Wolf Hiding\")》，封面质感与旋律情绪相得益彰。"},
+      {"id": "024", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "分身 单依纯.jpg", "title": "分身", "artist": "單依純", "album": "分身 - Single", "avg": "#736d7b", "accent": "#957a92", "hueOrder": 24, "moods": ["midnight", "nostalgia"], "scene": "夜色渐浓时的私人耳机时刻", "searchQuery": "分身 单依纯", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b9/22/8c/b9228c40-8ad4-3a79-2287-a81609044dd4/mzaf_17138429487474750249.plus.aac.p.m4a", "previewLabel": "單依純《分身》", "note": "收录于 Chris 的私人华语歌单，單依純以细腻真挚的声线演绎《分身》，封面质感与旋律情绪相得益彰。"},
+      {"id": "025", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "到此为止 徐佳莹.jpg", "title": "到此为止", "artist": "徐佳莹", "album": "《心里学》", "avg": "#1f1f1f", "accent": "#0a101e", "hueOrder": 25, "moods": ["midnight", "nostalgia"], "scene": "凌晨两点终于关掉手机的夜晚", "searchQuery": "到此为止 徐佳莹", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a2/7f/c4/a27fc416-7377-c7b0-b0e2-5856cdc060c4/mzaf_5642595040289497521.plus.aac.p.m4a", "previewLabel": "Lala Hsu《From Now On》", "note": "克制而极具穿透力的抒情，为一段感情画上清醒体面的句点。"},
+      {"id": "026", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "南山南.jpg", "title": "南山南", "artist": "马頔", "album": "《孤岛》", "avg": "#bfc0ba", "accent": "#aa976a", "hueOrder": 26, "moods": ["nostalgia", "midnight"], "scene": "北方秋夜暖黄台灯下的民谣", "searchQuery": "馬頔 南山南", "previewUrl": "", "previewLabel": "马頔《南山南》", "note": "质朴吉他与低沉叙事，把南方艳阳与北方大雪写进同一首歌。"},
+      {"id": "027", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "南方姑娘 赵雷.jpg", "title": "南方姑娘", "artist": "赵雷", "album": "《赵小雷》", "avg": "#4f4f56", "accent": "#6d7f97", "hueOrder": 27, "moods": ["nostalgia", "breeze"], "scene": "微风轻拂的傍晚小巷", "searchQuery": "趙雷 南方姑娘", "previewUrl": "", "previewLabel": "赵雷《南方姑娘》", "note": "干净的木吉他与口琴，诉说对远方温柔姑娘的朴素惦念。"},
+      {"id": "028", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "君 单依纯.jpg", "title": "君", "artist": "单依纯", "album": "《君》", "avg": "#995a48", "accent": "#df6f50", "hueOrder": 28, "moods": ["breeze", "nostalgia"], "scene": "微风拂面的午后书桌旁", "searchQuery": "單依純 君", "previewUrl": "", "previewLabel": "单依纯《君》", "note": "收录于 Chris 的私人华语歌单，单依纯以细腻真挚的声线演绎《君》，封面质感与旋律情绪相得益彰。"},
+      {"id": "029", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "喂 单依纯.jpg", "title": "喂", "artist": "單依純", "album": "喂 - Single", "avg": "#63645d", "accent": "#a18078", "hueOrder": 29, "moods": ["breeze", "nostalgia"], "scene": "微风拂面的午后书桌旁", "searchQuery": "喂 单依纯", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/d3/27/93/d3279395-d467-3b09-3a50-3ca41a02874f/mzaf_17359702096095910696.plus.aac.p.m4a", "previewLabel": "單依純《喂》", "note": "收录于 Chris 的私人华语歌单，單依純以细腻真挚的声线演绎《喂》，封面质感与旋律情绪相得益彰。"},
+      {"id": "030", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "在夜里跳舞 单依纯.jpg", "title": "在夜里跳舞", "artist": "单依纯", "album": "《在夜里跳舞》", "avg": "#130f0f", "accent": "#925f5e", "hueOrder": 30, "moods": ["midnight", "nostalgia"], "scene": "夜色渐浓时的私人耳机时刻", "searchQuery": "單依純 在夜裡跳舞", "previewUrl": "", "previewLabel": "单依纯《在夜里跳舞》", "note": "收录于 Chris 的私人华语歌单，单依纯以细腻真挚的声线演绎《在夜里跳舞》，封面质感与旋律情绪相得益彰。"},
+      {"id": "031", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "在水一方.jpg", "title": "在水一方", "artist": "邓丽君", "album": "《在水一方》", "avg": "#913632", "accent": "#d26641", "hueOrder": 31, "moods": ["nostalgia", "breeze"], "scene": "老式黑胶唱机旁茶香袅袅的午后", "searchQuery": "鄧麗君 在水一方", "previewUrl": "", "previewLabel": "邓丽君《在水一方》", "note": "温柔婉转的经典声线，把「溯洄从之」唱进华语流行史。"},
+      {"id": "032", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "在水一方 李建.jpg", "title": "在水一方 (Live)", "artist": "李健", "album": "经典翻唱", "avg": "#5d5948", "accent": "#b2892a", "hueOrder": 32, "moods": ["breeze", "nostalgia"], "scene": "薄雾笼罩的江畔黄昏", "searchQuery": "李健 在水一方", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/fc/4e/18/fc4e1891-51db-0ea9-8e5c-33e8cbe5ea6d/mzaf_10949766389379060783.plus.aac.p.m4a", "previewLabel": "Li Jian《在水一方 (Live)》", "note": "诗经意象在李健温润的演绎下化作一幅流动的水墨长卷。"},
+      {"id": "033", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "天外来物.jpg", "title": "天外来物", "artist": "薛之谦", "album": "《天外来物》", "avg": "#9c5775", "accent": "#fa4045", "hueOrder": 33, "moods": ["midnight", "cinematic"], "scene": "城市高架桥上飞驰而过的夜景", "searchQuery": "薛之謙 天外來物", "previewUrl": "", "previewLabel": "薛之谦《天外来物》", "note": "从低吟到副歌爆发的深情告白，带着星际漫游般的浪漫孤独。"},
+      {"id": "034", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "太聪明.jpg", "title": "太聪明", "artist": "陈绮贞", "album": "《Groupies 吉他手》", "avg": "#8396b3", "accent": "#4b7fb7", "hueOrder": 34, "moods": ["breeze", "nostalgia"], "scene": "夏日午后树影斑驳的校园单车", "searchQuery": "太聪明", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/34/5c/6f/345c6f7a-3fc7-c085-86b6-394c919995fc/mzaf_2568625725453958612.plus.aac.p.m4a", "previewLabel": "陳綺貞《太聰明》", "note": "轻快清新的民谣吉他，记录少女心事里可爱又倔强的试探。"},
+      {"id": "035", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "奇观 单依纯.jpg", "title": "奇观", "artist": "单依纯", "album": "《奇观》", "avg": "#8381a1", "accent": "#a98373", "hueOrder": 35, "moods": ["breeze", "nostalgia"], "scene": "微风拂面的午后书桌旁", "searchQuery": "單依純 奇觀", "previewUrl": "", "previewLabel": "单依纯《奇观》", "note": "收录于 Chris 的私人华语歌单，单依纯以细腻真挚的声线演绎《奇观》，封面质感与旋律情绪相得益彰。"},
+      {"id": "036", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "安和桥.jpg", "title": "安和桥", "artist": "宋冬野", "album": "《安和桥北》", "avg": "#951d21", "accent": "#af3d3f", "hueOrder": 36, "moods": ["nostalgia", "midnight"], "scene": "夜深人静时响起的手鼓与马头琴", "searchQuery": "安和桥", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/81/95/9a/81959a92-3c9b-68e1-8b2b-0f2152ee8435/mzaf_17689482315590812934.plus.aac.p.m4a", "previewLabel": "宋冬野《安和橋》", "note": "一段低回的马头琴拉响记忆里的北京城南旧事。"},
+      {"id": "037", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "幻觉动物 林忆莲.jpg", "title": "幻觉动物", "artist": "林忆莲", "album": "《0》", "avg": "#b1afad", "accent": "#908b88", "hueOrder": 37, "moods": ["midnight", "cinematic"], "scene": "都市霓虹熄灭后的午夜独白", "searchQuery": "林憶蓮 幻覺動物", "previewUrl": "", "previewLabel": "林忆莲《幻觉动物》", "note": "迷幻电子与深沉贝斯铺陈出都市夜色里的孤独幻象。"},
+      {"id": "038", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "心动 陈洁仪.jpg", "title": "心动", "artist": "陈洁仪", "album": "电影《心动》主题曲", "avg": "#5d5d5d", "accent": "#b5b5b5", "hueOrder": 38, "moods": ["nostalgia", "cinematic"], "scene": "翻开旧日记本的温柔夜晚", "searchQuery": "陳潔儀 心動", "previewUrl": "", "previewLabel": "陈洁仪《心动》", "note": "几十年后再听依然让人心头一颤的华语抒情典范。"},
+      {"id": "039", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "忘记他.jpg", "title": "忘记他", "artist": "邓丽君", "album": "《势不两立》", "avg": "#aaa190", "accent": "#c07b32", "hueOrder": 39, "moods": ["nostalgia", "midnight"], "scene": "老香港霓虹闪烁的雨夜", "searchQuery": "鄧麗君 忘記他", "previewUrl": "", "previewLabel": "邓丽君《忘记他》", "note": "黄霑词曲与邓丽君粤语深情交融，自带胶片电影的隽永质感。"},
+      {"id": "040", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "忽然之间 莫文蔚.jpg", "title": "忽然之间", "artist": "莫文蔚", "album": "《就是莫文蔚》", "avg": "#797f6a", "accent": "#b18c4e", "hueOrder": 40, "moods": ["midnight", "nostalgia"], "scene": "暴雨突至时独坐窗边", "searchQuery": "莫文蔚 忽然之間", "previewUrl": "", "previewLabel": "莫文蔚《忽然之间》", "note": "吉他拨弦与近乎耳语的吟唱，定格世界突然安静的那一秒。"},
+      {"id": "041", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "想你时风起.jpg", "title": "想你时风起", "artist": "单依纯", "album": "《我的人间烟火》OST", "avg": "#ad908c", "accent": "#fa7217", "hueOrder": 41, "moods": ["cinematic", "nostalgia"], "scene": "晚风吹过旧街巷的傍晚", "searchQuery": "想你时风起", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/26/6d/d0/266dd050-3ac9-5048-2ee7-12fe4b97e79d/mzaf_15637666342140675736.plus.aac.p.m4a", "previewLabel": "單依純《想你時風起 (電視劇《我的人間煙火》回憶主題曲)》", "note": "极具画面感的细腻嗓音，让思念随着晚风与烟火一起升腾。"},
+      {"id": "042", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "我管不住我自己.jpg", "title": "我管不住我自己", "artist": "群星 / 典藏", "album": "《我管不住我自己》", "avg": "#8b9592", "accent": "#a4e81a", "hueOrder": 42, "moods": ["breeze", "nostalgia"], "scene": "微风拂面的午后书桌旁", "searchQuery": "單依純 我管不住我自己", "previewUrl": "", "previewLabel": "群星 / 典藏《我管不住我自己》", "note": "收录于 Chris 的私人华语歌单，群星 / 典藏以细腻真挚的声线演绎《我管不住我自己》，封面质感与旋律情绪相得益彰。"},
+      {"id": "043", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "挪威的森林.jpg", "title": "挪威的森林", "artist": "伍佰 & China Blue", "album": "《爱情的尽头》", "avg": "#6b7d83", "accent": "#b47766", "hueOrder": 43, "moods": ["nostalgia", "cinematic"], "scene": "深夜公路上摇下车窗吹风", "searchQuery": "挪威的森林", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/14/5f/34/145f34ba-bfa9-9010-e23f-6d21dcf1865d/mzaf_17091275338838619783.plus.aac.p.m4a", "previewLabel": "伍佰 & China Blue《挪威的森林》", "note": "摇滚吉他与沙哑呐喊，成为几代人共同的青春夜色。"},
+      {"id": "044", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "旅行中忘记.jpg", "title": "旅行中忘记", "artist": "袁娅维", "album": "《T.I.A.》", "avg": "#a5a5a5", "accent": "#d9d9d9", "hueOrder": 44, "moods": ["breeze", "midnight"], "scene": "异国机场候机室的落地窗前", "searchQuery": "旅行中忘记", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/e2/74/51/e2745142-cbe6-ec34-f140-086b41477170/mzaf_11148848370146658546.plus.aac.p.m4a", "previewLabel": "袁婭維《旅行中忘記》", "note": "灵动转音与都会 R&B 律动，把旅途中的思念酿成微醺旋律。"},
+      {"id": "045", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "日落计数器.jpg", "title": "日落计数器", "artist": "群星 / 典藏", "album": "《日落计数器》", "avg": "#2f2f38", "accent": "#ce6c46", "hueOrder": 45, "moods": ["midnight", "nostalgia"], "scene": "夜色渐浓时的私人耳机时刻", "searchQuery": "日落計數器", "previewUrl": "", "previewLabel": "群星 / 典藏《日落计数器》", "note": "收录于 Chris 的私人华语歌单，群星 / 典藏以细腻真挚的声线演绎《日落计数器》，封面质感与旋律情绪相得益彰。"},
+      {"id": "046", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "星 Sailing 单依纯.jpg", "title": "星 · Sailing", "artist": "单依纯", "album": "《中国好声音》", "avg": "#37676d", "accent": "#02a2d7", "hueOrder": 46, "moods": ["cinematic", "breeze"], "scene": "深夜独自航行在静谧海面", "searchQuery": "单依纯 星 Sailing", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a1/73/be/a173bed1-327f-6b2f-a7af-3cae6b912828/mzaf_2656073641075059468.plus.aac.p.m4a", "previewLabel": "單依純《Sailing (Live)》", "note": "温柔而坚定的声线宛如夜空星光，带来穿越风浪的抚慰力量。"},
+      {"id": "047", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "春雪.jpg", "title": "春雪", "artist": "群星 / 典藏", "album": "《春雪》", "avg": "#b4b881", "accent": "#f8cb26", "hueOrder": 47, "moods": ["midnight", "nostalgia"], "scene": "夜色渐浓时的私人耳机时刻", "searchQuery": "春雪 單依純", "previewUrl": "", "previewLabel": "群星 / 典藏《春雪》", "note": "收录于 Chris 的私人华语歌单，群星 / 典藏以细腻真挚的声线演绎《春雪》，封面质感与旋律情绪相得益彰。"},
+      {"id": "048", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "最难得 单依纯.jpg", "title": "最难得", "artist": "单依纯", "album": "《最难得》", "avg": "#8ab293", "accent": "#6fb55e", "hueOrder": 48, "moods": ["breeze", "nostalgia"], "scene": "微风拂面的午后书桌旁", "searchQuery": "單依純 最難得", "previewUrl": "", "previewLabel": "单依纯《最难得》", "note": "收录于 Chris 的私人华语歌单，单依纯以细腻真挚的声线演绎《最难得》，封面质感与旋律情绪相得益彰。"},
+      {"id": "049", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "爱情沙拉拉拉 单依纯.jpg", "title": "爱情沙拉拉拉", "artist": "单依纯", "album": "《爱情沙拉拉拉》", "avg": "#302619", "accent": "#b08451", "hueOrder": 49, "moods": ["breeze", "nostalgia"], "scene": "微风拂面的午后书桌旁", "searchQuery": "單依純 愛情沙拉拉拉", "previewUrl": "", "previewLabel": "单依纯《爱情沙拉拉拉》", "note": "收录于 Chris 的私人华语歌单，单依纯以细腻真挚的声线演绎《爱情沙拉拉拉》，封面质感与旋律情绪相得益彰。"},
+      {"id": "050", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "理想三旬.jpg", "title": "理想三旬", "artist": "陈鸿宇", "album": "《浓烟下的诗歌电台》", "avg": "#c7cfbd", "accent": "#758054", "hueOrder": 50, "moods": ["nostalgia", "midnight"], "scene": "深夜书桌前一杯温热的黑咖啡", "searchQuery": "陳鴻宇 理想三旬", "previewUrl": "", "previewLabel": "陈鸿宇《理想三旬》", "note": "低沉磁性的民谣声线，致敬所有在岁月里依然怀抱理想的人。"},
+      {"id": "051", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "笔记 周笔畅.jpg", "title": "笔记", "artist": "周笔畅", "album": "《谁动了我的琴弦》", "avg": "#c8357f", "accent": "#fe0176", "hueOrder": 51, "moods": ["nostalgia", "breeze"], "scene": "阳光穿过教室窗帘的课间十分钟", "searchQuery": "周筆暢 筆記", "previewUrl": "", "previewLabel": "周笔畅《笔记》", "note": "清澈温暖的钢琴伴奏，写满青春纪念册里的纯粹记忆。"},
+      {"id": "052", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "纤维 Angels 林忆莲.jpg", "title": "纤维 (Angels)", "artist": "林忆莲", "album": "《0》", "avg": "#b1afad", "accent": "#908b88", "hueOrder": 52, "moods": ["midnight", "nostalgia"], "scene": "凌晨微雨窗前的静默沉思", "searchQuery": "林憶蓮 纖維", "previewUrl": "", "previewLabel": "林忆莲《纤维 (Angels)》", "note": "如丝如缕的细腻唱腔，将告别的余温织进声纹里。"},
+      {"id": "053", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "纯妹妹 单依纯.jpg", "title": "纯妹妹", "artist": "单依纯", "album": "《纯妹妹》", "avg": "#531a25", "accent": "#bf8255", "hueOrder": 53, "moods": ["breeze", "nostalgia"], "scene": "微风拂面的午后书桌旁", "searchQuery": "單依純 純妹妹", "previewUrl": "", "previewLabel": "单依纯《纯妹妹》", "note": "收录于 Chris 的私人华语歌单，单依纯以细腻真挚的声线演绎《纯妹妹》，封面质感与旋律情绪相得益彰。"},
+      {"id": "054", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "续写 单依纯.jpg", "title": "续写", "artist": "单依纯", "album": "《续写》", "avg": "#7e7b7c", "accent": "#b6839a", "hueOrder": 54, "moods": ["breeze", "nostalgia"], "scene": "微风拂面的午后书桌旁", "searchQuery": "單依純 續寫", "previewUrl": "", "previewLabel": "单依纯《续写》", "note": "收录于 Chris 的私人华语歌单，单依纯以细腻真挚的声线演绎《续写》，封面质感与旋律情绪相得益彰。"},
+      {"id": "055", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "胆小鬼.jpg", "title": "胆小鬼", "artist": "梁咏琪", "album": "《梁咏琪》", "avg": "#bfa17f", "accent": "#fe9700", "hueOrder": 55, "moods": ["breeze", "nostalgia"], "scene": "晴朗周末的街头咖啡馆", "searchQuery": "梁詠琪 膽小鬼", "previewUrl": "", "previewLabel": "梁咏琪《胆小鬼》", "note": "轻快明亮的节奏里藏着 90 年代末香港都市恋爱的青涩甜意。"},
+      {"id": "056", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "词不达意 林忆莲.jpg", "title": "词不达意", "artist": "林忆莲", "album": "《呼吸》", "avg": "#6d5f5b", "accent": "#a47369", "hueOrder": 56, "moods": ["midnight", "nostalgia"], "scene": "深夜戴上耳机听见微弱呼吸的时刻", "searchQuery": "林憶蓮 詞不達意", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/28/1b/a5/281ba5a2-6964-1239-5dc9-0aea8fcefff2/mzaf_1182129068327034790.plus.aac.p.m4a", "previewLabel": "林憶蓮《詞不達意》", "note": "林忆莲清冷克制的声线在极简编曲里吐露无法言说的心事。"},
+      {"id": "057", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "贝加尔湖畔.jpg", "title": "贝加尔湖畔", "artist": "李健", "album": "《依然》", "avg": "#9ea4a8", "accent": "#0f9ee2", "hueOrder": 57, "moods": ["breeze", "nostalgia"], "scene": "雪后初霁、湖面泛起微光的清晨", "searchQuery": "李健 貝加爾湖畔", "previewUrl": "", "previewLabel": "李健《贝加尔湖畔》", "note": "手风琴与清澈男声交织出如画般宁静的西伯利亚湖光。"},
+      {"id": "058", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "走马 陈粒.jpg", "title": "走马", "artist": "陈粒", "album": "《如也》", "avg": "#544a46", "accent": "#957177", "hueOrder": 58, "moods": ["breeze", "nostalgia"], "scene": "一个人背起行囊出发的清晨", "searchQuery": "陳粒 走馬", "previewUrl": "", "previewLabel": "陈粒《走马》", "note": "洒脱利落的吉他扫弦，唱出青春里不问归期的豁达与执着。"},
+      {"id": "059", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "越人歌.jpg", "title": "越人歌", "artist": "古风典藏", "album": "《山海·越人歌》", "avg": "#d8cfcd", "accent": "#b27175", "hueOrder": 59, "moods": ["cinematic", "nostalgia"], "scene": "月下泛舟古渡口", "searchQuery": "越人歌", "previewUrl": "", "previewLabel": "古风典藏《越人歌》", "note": "「山有木兮木有枝」，千年古辞在当代弦乐中重焕幽微诗意。"},
+      {"id": "060", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "还你茉莉.jpg", "title": "还你茉莉", "artist": "群星 / 典藏", "album": "《还你茉莉》", "avg": "#b88c87", "accent": "#ffa100", "hueOrder": 60, "moods": ["breeze", "nostalgia"], "scene": "微风拂面的午后书桌旁", "searchQuery": "單依純 還你茉莉", "previewUrl": "", "previewLabel": "群星 / 典藏《还你茉莉》", "note": "收录于 Chris 的私人华语歌单，群星 / 典藏以细腻真挚的声线演绎《还你茉莉》，封面质感与旋律情绪相得益彰。"},
+      {"id": "061", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "还有什么更好的 单依纯.jpg", "title": "还有什么更好的", "artist": "单依纯", "album": "《还有什么更好的》", "avg": "#252b26", "accent": "#08bcbb", "hueOrder": 61, "moods": ["breeze", "nostalgia"], "scene": "微风拂面的午后书桌旁", "searchQuery": "單依純 還有什麼更好的", "previewUrl": "", "previewLabel": "单依纯《还有什么更好的》", "note": "收录于 Chris 的私人华语歌单，单依纯以细腻真挚的声线演绎《还有什么更好的》，封面质感与旋律情绪相得益彰。"},
+      {"id": "062", "wing": "chinese", "wingName": "I. 华语叙事与声景", "file": "雨后日记 单依纯.jpg", "title": "雨后日记", "artist": "单依纯", "album": "《雨后日记》", "avg": "#261e1d", "accent": "#a2715f", "hueOrder": 62, "moods": ["breeze", "nostalgia"], "scene": "微风拂面的午后书桌旁", "searchQuery": "單依純 雨後日記", "previewUrl": "", "previewLabel": "单依纯《雨后日记》", "note": "收录于 Chris 的私人华语歌单，单依纯以细腻真挚的声线演绎《雨后日记》，封面质感与旋律情绪相得益彰。"},
+      {"id": "063", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Besame Mucho Laura Fygi.jpg", "title": "Bésame Mucho", "artist": "Laura Fygi", "album": "The Latin Touch", "avg": "#72787b", "accent": "#ac7262", "hueOrder": 63, "moods": ["breeze", "nostalgia"], "scene": "暖灯爵士角落或午后咖啡座", "searchQuery": "Besame Mucho Laura Fygi", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/f4/a2/6b/f4a26b54-632e-0bf6-2876-a8c1cbf6e9ca/mzaf_12152962896559349595.plus.aac.p.m4a", "previewLabel": "Laura Fygi《Bésame Mucho》", "note": "爵士与法式香颂单元珍藏，Laura Fygi带来松弛优雅的《Bésame Mucho》，适合在杯盏微晃间细细品味。"},
+      {"id": "064", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Danger in loving you -halie loren.jpg", "title": "Danger In Loving You", "artist": "Halie Loren", "album": "They Oughta Write a Song", "avg": "#505042", "accent": "#40ab95", "hueOrder": 64, "moods": ["breeze", "nostalgia"], "scene": "暖灯爵士角落或午后咖啡座", "searchQuery": "Danger in loving you -halie loren", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/2c/fc/02/2cfc02d5-c123-3696-3040-96b72ac739d8/mzaf_4830050825599823332.plus.aac.p.m4a", "previewLabel": "Halie Loren《Danger In Loving You》", "note": "爵士与法式香颂单元珍藏，Halie Loren带来松弛优雅的《Danger In Loving You》，适合在杯盏微晃间细细品味。"},
+      {"id": "065", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Do you hear the people sing.jpg", "title": "Do You Hear the People Sing?", "artist": "电影《悲惨世界》原声卡司", "album": "《Les Misérables OST》", "avg": "#555350", "accent": "#ac8058", "hueOrder": 65, "moods": ["cinematic"], "scene": "剧场幕布拉开、合唱声震动穹顶", "searchQuery": "Do you hear the people sing", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/47/ec/1b/47ec1b88-76dc-dd4e-56f7-166c5ecec634/mzaf_2369387479048651917.plus.aac.p.m4a", "previewLabel": "Aaron Tveit, 艾迪‧瑞梅恩, Students & Les Misérables Cast《Do You Hear the People Sing?》", "note": "震撼人心的音乐剧群像合唱，燃起跨越时代的勇气与理想。"},
+      {"id": "066", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Fly Vietra.jpg", "title": "Fly", "artist": "Vietra / 跨界声景", "album": "《Fly》", "avg": "#b0c4f6", "accent": "#097cfd", "hueOrder": 66, "moods": ["breeze"], "scene": "乘风穿过云层的舒展时刻", "searchQuery": "Fly Vitas", "previewUrl": "", "previewLabel": "Vietra / 跨界声景《Fly》", "note": "轻盈清新的流行律动，带来自由舒展的听觉呼吸感。"},
+      {"id": "067", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "From The Start.jpg", "title": "From The Start", "artist": "Laufey", "album": "《Bewitched》", "avg": "#874f33", "accent": "#cd6e48", "hueOrder": 67, "moods": ["breeze", "nostalgia"], "scene": "城市阳台吹着晚风微醺的傍晚", "searchQuery": "From The Start", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b0/8c/e1/b08ce131-3860-fdbd-43a9-dc4bf1ec78f8/mzaf_18185086236351287888.plus.aac.p.m4a", "previewLabel": "Laufey《From The Start》", "note": "新生代爵士才女 Laufey 用波萨诺瓦律动唱出暗恋的小鹿乱撞。"},
+      {"id": "068", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "I Wish You Love Laufey.jpg", "title": "I Wish You Love", "artist": "Laufey", "album": "《Typical of Me》", "avg": "#c9c3b8", "accent": "#d29780", "hueOrder": 68, "moods": ["breeze", "nostalgia"], "scene": "暖黄台灯下的微凉秋夜", "searchQuery": "I Wish You Love Laufey", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b9/45/55/b945550b-ce0a-c543-1fad-d7eda8a6bb1f/mzaf_1000907941593275532.plus.aac.p.m4a", "previewLabel": "Laufey《I Wish You Love》", "note": "大提琴与沙哑中音把经典爵士情歌唱出跨越时代的温柔祝福。"},
+      {"id": "069", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Je Cherche Un Homme (I Want A Man).jpg", "title": "Je cherche un homme (I Want a Man)", "artist": "Eartha Kitt", "album": "Something's Gotta Give (Music from the Motion Picture)", "avg": "#6c4910", "accent": "#ff9f00", "hueOrder": 69, "moods": ["breeze", "nostalgia"], "scene": "暖灯爵士角落或午后咖啡座", "searchQuery": "Je Cherche Un Homme (I Want A Man)", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0f/e9/6c/0fe96c30-b5a9-484b-ed93-f76bfc9d27b9/mzaf_430682813418415394.plus.aac.p.m4a", "previewLabel": "Eartha Kitt《Je cherche un homme (I Want a Man)》", "note": "爵士与法式香颂单元珍藏，Eartha Kitt带来松弛优雅的《Je cherche un homme (I Want a Man)》，适合在杯盏微晃间细细品味。"},
+      {"id": "070", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Je dors sur des roses Mikelangelo Loconte.jpg", "title": "Je dors sur des roses（我睡在玫瑰上）", "artist": "Mikelangelo Loconte", "album": "法语音乐剧《摇滚莫扎特》", "avg": "#282526", "accent": "#e2478d", "hueOrder": 70, "moods": ["cinematic"], "scene": "华丽摇滚舞台灯束交错的瞬间", "searchQuery": "Je dors sur des roses Mikelangelo Loconte", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/73/cd/76/73cd7601-b6ca-10ed-8aec-1ec3a4209f76/mzaf_8390411376382749526.plus.aac.p.m4a", "previewLabel": "Mikelangelo Loconte《Je dors sur les roses》", "note": "狂放不羁又脆弱深情，将天才莫扎特的生命燃成玫瑰与火焰。"},
+      {"id": "071", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Je M'Suis Fait Tout Petit Georges Brassens.jpg", "title": "Je m'suis fait tout petit", "artist": "Georges Brassens", "album": "Je t'aime", "avg": "#383833", "accent": "#948532", "hueOrder": 71, "moods": ["breeze", "nostalgia"], "scene": "暖灯爵士角落或午后咖啡座", "searchQuery": "Je M'Suis Fait Tout Petit Georges Brassens", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/be/50/ae/be50ae6d-c624-ccf5-b0b2-1413959a2c66/mzaf_5975274386858738752.plus.aac.p.m4a", "previewLabel": "Georges Brassens《Je m'suis fait tout petit》", "note": "爵士与法式香颂单元珍藏，Georges Brassens带来松弛优雅的《Je m'suis fait tout petit》，适合在杯盏微晃间细细品味。"},
+      {"id": "072", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "La Vie En Rose Sophie.jpg", "title": "La Vie En Rose", "artist": "Sophie Milman", "album": "Sophie Milman", "avg": "#52392b", "accent": "#e87d2f", "hueOrder": 72, "moods": ["breeze", "nostalgia"], "scene": "暖灯爵士角落或午后咖啡座", "searchQuery": "La Vie En Rose Sophie", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/80/98/eb/8098eb0b-1d03-c939-7d7f-c99a51c237e1/mzaf_11510322690315645635.plus.aac.p.m4a", "previewLabel": "Sophie Milman《La Vie En Rose》", "note": "爵士与法式香颂单元珍藏，Sophie Milman带来松弛优雅的《La Vie En Rose》，适合在杯盏微晃间细细品味。"},
+      {"id": "073", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Larmes de caramel Elsa Kopf.jpg", "title": "Larmes de caramel", "artist": "Elsa Kopf", "album": "Acoustic Joys", "avg": "#c39c7a", "accent": "#c47a4d", "hueOrder": 73, "moods": ["breeze", "nostalgia"], "scene": "暖灯爵士角落或午后咖啡座", "searchQuery": "Larmes de caramel Elsa Kopf", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/23/ce/29/23ce294d-2072-0895-a909-f53a2def2f71/mzaf_13850974307183071490.plus.aac.p.m4a", "previewLabel": "Elsa Kopf《Larmes de caramel》", "note": "爵士与法式香颂单元珍藏，Elsa Kopf带来松弛优雅的《Larmes de caramel》，适合在杯盏微晃间细细品味。"},
+      {"id": "074", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Les rois du monde.jpg", "title": "Les rois du monde（世界之王）", "artist": "Damien Sargue / 法语音乐剧卡司", "album": "法语音乐剧《罗密欧与朱丽叶》", "avg": "#781b26", "accent": "#d31830", "hueOrder": 74, "moods": ["cinematic", "breeze"], "scene": "少年们并肩奔跑在维罗纳广场", "searchQuery": "Les rois du monde", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/02/1b/e3/021be3dc-b4eb-c209-ae61-96b51bb06184/mzaf_17564739204860965125.plus.aac.p.m4a", "previewLabel": "達米安, Cyril Niccolaï & John Eyzen《Les rois du monde》", "note": "洋溢着青春荷尔蒙与自由气息的法语音乐剧神曲。"},
+      {"id": "075", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Lune Notre-Dame de Paris Bruno Pelletier.jpg", "title": "Lune（月亮）", "artist": "Bruno Pelletier", "album": "法语音乐剧《巴黎圣母院》", "avg": "#cd8343", "accent": "#fd7a07", "hueOrder": 75, "moods": ["cinematic", "midnight"], "scene": "夜色下的巴黎圣母院钟楼", "searchQuery": "Lune Notre-Dame de Paris Bruno Pelletier", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/1f/3b/5e/1f3b5eef-c613-95cc-edbb-0ff951fe74fd/mzaf_14167585671837850261.plus.aac.p.m4a", "previewLabel": "Bruno Pelletier《Lune》", "note": "「游吟诗人」极具穿透力的法语摇滚高音，唱尽对命运与爱情的悲悯。"},
+      {"id": "076", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Memory.jpg", "title": "Memory", "artist": "Betty Buckley / 音乐剧《猫》", "album": "《Cats (Original Broadway Cast)》", "avg": "#0e0e07", "accent": "#d1d002", "hueOrder": 76, "moods": ["cinematic", "nostalgia"], "scene": "月光洒满空旷舞台的午夜独白", "searchQuery": "Memory", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b9/4e/3c/b94e3c83-34d3-b37c-8ca1-e873c2ad88fa/mzaf_6273587308286726178.plus.aac.p.m4a", "previewLabel": "Betty Buckley《Memory》", "note": "百老汇永恒经典咏叹，在孤寂与回忆中等待黎明到来。"},
+      {"id": "077", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "My one and Only Love john coltrane.jpg", "title": "My One And Only Love", "artist": "John Coltrane & Johnny Hartman", "album": "《John Coltrane and Johnny Hartman》", "avg": "#1b2317", "accent": "#d16719", "hueOrder": 77, "moods": ["midnight", "nostalgia"], "scene": "凌晨一点霓虹微弱的爵士酒吧", "searchQuery": "My one and Only Love john coltrane", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/50/d5/d3/50d5d345-07d7-345f-d274-fbf7a54a825a/mzaf_9674954398858282019.plus.aac.p.m4a", "previewLabel": "John Coltrane & Johnny Hartman《My One And Only Love》", "note": "萨克斯风与丝绒男中音的世纪合作，堪称爵士情歌的终极浪漫。"},
+      {"id": "078", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Non, je ne regrette rien.jpg", "title": "Non, je ne regrette rien（我无怨无悔）", "artist": "Édith Piaf 艾迪特·皮雅芙", "album": "香颂殿堂经典", "avg": "#6f6466", "accent": "#e86581", "hueOrder": 78, "moods": ["cinematic", "nostalgia"], "scene": "黑白胶片里的巴黎雨夜街道", "searchQuery": "Non, je ne regrette rien", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ed/e9/c6/ede9c670-276f-9fc4-e088-2358473fca57/mzaf_547657207237159306.plus.aac.p.m4a", "previewLabel": "Édith Piaf《Non, je ne regrette rien》", "note": "法国香颂灵魂「小云雀」铿锵有力的一生写照，震撼而决绝。"},
+      {"id": "079", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Orange Colored Sky Nat King Cole.png", "title": "Orange Colored Sky", "artist": "Nat \"King\" Cole", "album": "《The Musician In Jazz》", "avg": "#514c43", "accent": "#908568", "hueOrder": 79, "moods": ["breeze", "nostalgia"], "scene": "50 年代阳光灿烂的加州大道", "searchQuery": "Orange Colored Sky Nat King Cole", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/b3/9a/fb/b39afb51-f64c-1aaf-e9eb-778a7f7bf3a7/mzaf_16654219460389018013.plus.aac.p.m4a", "previewLabel": "Nat \"King\" Cole《Orange Colored Sky》", "note": "轻快摇摆的大乐队铜管与 Nat King Cole 标志性的温暖微笑嗓音。"},
+      {"id": "080", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Orange Colored Sky Oscar.jpg", "title": "Orange Colored Sky", "artist": "Oscar Peterson Trio", "album": "《With Respect to Nat》", "avg": "#653637", "accent": "#cc544e", "hueOrder": 80, "moods": ["breeze", "nostalgia"], "scene": "黑胶唱片店里随节拍轻点脚尖", "searchQuery": "Orange Colored Sky Oscar", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview125/v4/56/95/1f/56951f49-0164-bb46-e588-9cf49a5d0cf8/mzaf_12492222421541134674.plus.aac.p.m4a", "previewLabel": "Oscar Peterson Trio《Orange Colored Sky》", "note": "爵士钢琴大师奥斯卡·彼得森向偶像 Nat King Cole 致敬的摇摆杰作。"},
+      {"id": "081", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Perhaps, Perhaps, Perhaps.jpg", "title": "Perhaps, Perhaps, Perhaps", "artist": "Halie Loren", "album": "They Oughta Write a Song", "avg": "#c3a49e", "accent": "#762567", "hueOrder": 81, "moods": ["breeze", "nostalgia"], "scene": "暖灯爵士角落或午后咖啡座", "searchQuery": "Perhaps, Perhaps, Perhaps", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/6c/70/19/6c70194e-7b41-372a-0fbb-b171289a16e4/mzaf_1162200247892878529.plus.aac.p.m4a", "previewLabel": "Halie Loren《Perhaps, Perhaps, Perhaps》", "note": "爵士与法式香颂单元珍藏，Halie Loren带来松弛优雅的《Perhaps, Perhaps, Perhaps》，适合在杯盏微晃间细细品味。"},
+      {"id": "082", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Que reste-t-il Tina May.jpg", "title": "Que Reste't'il de nos Amours", "artist": "Tina May & Guillermo Rozenthuler", "album": "Música Paradiso - Songs And Stories From The Silver Screen", "avg": "#927c65", "accent": "#b19217", "hueOrder": 82, "moods": ["breeze", "nostalgia"], "scene": "暖灯爵士角落或午后咖啡座", "searchQuery": "Que reste-t-il Tina May", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/Music49/v4/f8/4c/73/f84c733c-5f34-c33c-b6cf-98e668a63b5a/mzaf_1449593037292652939.plus.aac.p.m4a", "previewLabel": "Tina May & Guillermo Rozenthuler《Que Reste't'il de nos Amours》", "note": "爵士与法式香颂单元珍藏，Tina May & Guillermo Rozenthuler带来松弛优雅的《Que Reste't'il de nos Amours》，适合在杯盏微晃间细细品味。"},
+      {"id": "083", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Que Reste-T-Il De Nos Amours Stacey Kent.jpg", "title": "Que Reste-T-Il De Nos Amours?", "artist": "Stacey Kent", "album": "The Boy Next Door (French Version)", "avg": "#dfd5c0", "accent": "#ad884a", "hueOrder": 83, "moods": ["breeze", "nostalgia"], "scene": "暖灯爵士角落或午后咖啡座", "searchQuery": "Que Reste-T-Il De Nos Amours? The Boy Next Door (French version) Stacey Kent", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/bc/18/9c/bc189c6c-9d1c-c5e8-e595-6c58ccd4c1ca/mzaf_6881020240695139029.plus.aac.p.m4a", "previewLabel": "Stacey Kent《Que Reste-T-Il De Nos Amours?》", "note": "爵士与法式香颂单元珍藏，Stacey Kent带来松弛优雅的《Que Reste-T-Il De Nos Amours?》，适合在杯盏微晃间细细品味。"},
+      {"id": "084", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Quiza Quizas Quizas Lisa Ono.jpg", "title": "Quizás Quizás Quizás", "artist": "小野麗莎", "album": "Ono Lisa Best 2002-2006", "avg": "#a77f57", "accent": "#e3851a", "hueOrder": 84, "moods": ["breeze", "nostalgia"], "scene": "暖灯爵士角落或午后咖啡座", "searchQuery": "Quiza Quizas Quizas Lisa Ono", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/c8/6b/4e/c86b4e80-9b82-3320-33fa-4d0bfb83bb82/mzaf_8264328592005669816.plus.aac.p.m4a", "previewLabel": "小野麗莎《Quizás Quizás Quizás》", "note": "爵士与法式香颂单元珍藏，小野麗莎带来松弛优雅的《Quizás Quizás Quizás》，适合在杯盏微晃间细细品味。"},
+      {"id": "085", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Samba de mon coeur qui bat Coralie Clement.jpg", "title": "Samba de mon cœur qui bat", "artist": "Coralie Clément", "album": "Salle des pas perdus", "avg": "#923b29", "accent": "#df4017", "hueOrder": 85, "moods": ["breeze", "nostalgia"], "scene": "暖灯爵士角落或午后咖啡座", "searchQuery": "samba de mon coeur qui bat coralie clement lyrics", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c0/d2/11/c0d21116-c951-c1f7-ef7e-38e3303b3b3c/mzaf_1607122357628694483.plus.aac.p.m4a", "previewLabel": "Coralie Clément《Samba de mon cœur qui bat》", "note": "爵士与法式香颂单元珍藏，Coralie Clément带来松弛优雅的《Samba de mon cœur qui bat》，适合在杯盏微晃间细细品味。"},
+      {"id": "086", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Spider's Web (Single Version).jpg", "title": "Spider's Web (Single Version)", "artist": "Katie Melua", "album": "Piece By Piece", "avg": "#a7a997", "accent": "#c08d67", "hueOrder": 86, "moods": ["breeze", "nostalgia"], "scene": "暖灯爵士角落或午后咖啡座", "searchQuery": "Spider's Web (Single Version)", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/b8/09/c0/b809c0c3-2269-20a9-d520-f8b4fb6676d5/mzaf_6888441796321101681.plus.aac.p.m4a", "previewLabel": "Katie Melua《Spider's Web (Single Version)》", "note": "爵士与法式香颂单元珍藏，Katie Melua带来松弛优雅的《Spider's Web (Single Version)》，适合在杯盏微晃间细细品味。"},
+      {"id": "087", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "Tu sais je vais t'aimer Diana Panton.jpg", "title": "Tu sais je vais t'aimer", "artist": "Diana Panton", "album": "To Brazil With Love", "avg": "#8a7e6e", "accent": "#ab7f40", "hueOrder": 87, "moods": ["breeze", "nostalgia"], "scene": "暖灯爵士角落或午后咖啡座", "searchQuery": "Tu sais je vais t'aimer Diana Panton To Brazil With Love 2011", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/09/11/9c/09119cce-a6a7-447e-2308-e34adc122bc6/mzaf_11913280385599707594.plus.aac.p.m4a", "previewLabel": "Diana Panton《Tu sais je vais t'aimer》", "note": "爵士与法式香颂单元珍藏，Diana Panton带来松弛优雅的《Tu sais je vais t'aimer》，适合在杯盏微晃间细细品味。"},
+      {"id": "088", "wing": "jazz", "wingName": "II. 爵士、香颂与跨界", "file": "What a Difference a Day Makes Ingram Washington.jpg", "title": "What a Difference a Day Makes", "artist": "The Cooltrane Quartet & Nenei", "album": "What a Difference a Day Makes - Single", "avg": "#5f4946", "accent": "#dc7153", "hueOrder": 88, "moods": ["breeze", "nostalgia"], "scene": "暖灯爵士角落或午后咖啡座", "searchQuery": "what a difference a day makes ingram washington", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/3c/16/f2/3c16f25f-9821-bd22-f7df-552118d05f01/mzaf_10030232973415657700.plus.aac.p.m4a", "previewLabel": "The Cooltrane Quartet & Nenei《What a Difference a Day Makes》", "note": "爵士与法式香颂单元珍藏，The Cooltrane Quartet & Nenei带来松弛优雅的《What a Difference a Day Makes》，适合在杯盏微晃间细细品味。"},
+      {"id": "089", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "1812序曲 柴可夫斯基.jpg", "title": "1812 序曲 Op.49", "artist": "Pyotr Ilyich Tchaikovsky 柴可夫斯基", "album": "《1812 Overture》", "avg": "#9a8d8e", "accent": "#ff6367", "hueOrder": 89, "moods": ["cinematic"], "scene": "气势恢宏的交响音乐会现场", "searchQuery": "Tchaikovsky 1812 Overture", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview116/v4/30/0e/e3/300ee3ad-24e3-ada3-b815-fabac5347157/mzaf_12770781820702469296.plus.aac.p.m4a", "previewLabel": "尋人啟事《柴可夫斯基:1812序曲 (Intro)》", "note": "从低沉圣咏到礼炮齐鸣的终曲凯歌，震撼人心的古典史诗。"},
+      {"id": "090", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "Charms.jpg", "title": "Charms", "artist": "Abel Korzeniowski", "album": "电影《W.E.》原声带", "avg": "#6b605d", "accent": "#cf5454", "hueOrder": 90, "moods": ["cinematic", "midnight"], "scene": "古典宫廷舞会散场后的长廊", "searchQuery": "Abel Korzeniowski Charms", "previewUrl": "", "previewLabel": "Abel Korzeniowski《Charms》", "note": "大提琴与钢琴在幽微光影中交织出极致唯美的宿命感。"},
+      {"id": "091", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "Suite Bergamasque- III. Clair De Lune.jpg", "title": "Clair de Lune（月光 · 组曲第三乐章）", "artist": "Claude Debussy 德彪西", "album": "《Suite Bergamasque》", "avg": "#324864", "accent": "#537db0", "hueOrder": 91, "moods": ["midnight", "breeze"], "scene": "夜半推窗望见远山薄雾", "searchQuery": "Debussy Clair de Lune", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/0f/b1/98/0fb1980e-cc98-565a-5c3d-bac8d4ddf740/mzaf_3073873792505184398.plus.aac.p.m4a", "previewLabel": "Richard Clayderman《Clair de Lune》", "note": "轻柔流动的和声色彩，把深夜的喧嚣全部融化在月色里。"},
+      {"id": "092", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "德彪西 月光.jpg", "title": "Clair de Lune（月光）", "artist": "Claude Debussy 德彪西", "album": "《贝加马斯克组曲》", "avg": "#b9b096", "accent": "#cf9d49", "hueOrder": 92, "moods": ["midnight", "breeze"], "scene": "银色月光铺满静谧湖面的午夜", "searchQuery": "Debussy Clair de lune", "previewUrl": "", "previewLabel": "Claude Debussy 德彪西《Clair de Lune（月光）》", "note": "印象派钢琴最温柔的一页，每一个琶音都像水面上碎裂的月影。"},
+      {"id": "093", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "Crosswords The Imitation Game Alexandre Desplat.jpg", "title": "Crosswords", "artist": "Alexandre Desplat", "album": "电影《模仿游戏》原声带", "avg": "#2b2930", "accent": "#a48676", "hueOrder": 93, "moods": ["cinematic", "midnight"], "scene": "深夜台灯下推演密码的书桌", "searchQuery": "Crosswords The Imitation Game (Original Motion Picture Soundtrack) Alexandre Desplat : London Symphony Orchestra", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/03/68/89/0368892a-1fba-0a47-d681-b0b33bd436d0/mzaf_11374841630037106213.plus.aac.p.m4a", "previewLabel": "亞歷山大・戴斯培 & London Symphony Orchestra《The Imitation Game》", "note": "精密跃动的钢琴与弦乐，勾勒天才头脑中疾驰的逻辑火花。"},
+      {"id": "094", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "Mozart Divertimento K.334 Minuet.jpg", "title": "D 大调第 17 号嬉游曲 K.334 · 小步舞曲", "artist": "W.A. Mozart 莫扎特", "album": "《Divertimento K.334》", "avg": "#7f7063", "accent": "#e4d900", "hueOrder": 94, "moods": ["breeze"], "scene": "维也纳金色阳光下的宫廷花园", "searchQuery": "Mozart Divertimento K 334 Minuet", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/3e/c6/08/3ec60863-6adb-1c32-c08a-2f38f02ba106/mzaf_1075572934651317085.plus.aac.p.m4a", "previewLabel": "Sir Colin Davis & Philharmonia Orchestra《Divertimento No. 17 in D Major, K. 334: Minuet》", "note": "古典主义最明朗优雅的小步舞曲，轻快如丝绸般流动。"},
+      {"id": "095", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "Por Una Cabeza（一步之遥）.jpg", "title": "Por Una Cabeza（一步之遥）", "artist": "经典探戈名曲", "album": "电影《闻香识女人》配乐", "avg": "#6f5747", "accent": "#7a5a43", "hueOrder": 95, "moods": ["cinematic", "nostalgia"], "scene": "华灯初上的古典舞厅中央", "searchQuery": "Por Una Cabeza（一步之遥）", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/ae/08/9b/ae089bad-cd80-8ff8-c147-18fcf2ac9065/mzaf_12951321735392913988.plus.aac.p.m4a", "previewLabel": "Rhapsody Quintet《Por una Cabeza》", "note": "小提琴滑音拉出探戈的骄傲与炽热，每一步都踩在优雅的刀锋上。"},
+      {"id": "096", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "Revolving Door Abel Korzeniowski.jpg", "title": "Revolving Door", "artist": "Abel Korzeniowski", "album": "电影《W.E.》原声带", "avg": "#6b605d", "accent": "#cf5454", "hueOrder": 96, "moods": ["cinematic", "midnight"], "scene": "冬日午后旋转门外的街景", "searchQuery": "Abel Korzeniowski Revolving Door", "previewUrl": "", "previewLabel": "Abel Korzeniowski《Revolving Door》", "note": "循环往复的弦乐动机如同命运的齿轮，优雅而略带忧伤。"},
+      {"id": "097", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "Satin Birds.jpg", "title": "Satin Birds", "artist": "Abel Korzeniowski", "album": "电影《W.E.》原声带", "avg": "#6b605d", "accent": "#cf5454", "hueOrder": 97, "moods": ["cinematic", "breeze"], "scene": "清晨窗台上停驻的白色飞鸟", "searchQuery": "Abel Korzeniowski Satin Birds", "previewUrl": "", "previewLabel": "Abel Korzeniowski《Satin Birds》", "note": "轻盈灵动的琴键与弦乐对话，如缎面般丝滑流畅。"},
+      {"id": "098", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "肖邦 A小调圆舞曲 Linna Yin.jpg", "title": "a 小调圆舞曲 (Linna Yin)", "artist": "Frédéric Chopin 肖邦", "album": "《Chopin Waltzes》", "avg": "#59230e", "accent": "#ea9325", "hueOrder": 98, "moods": ["breeze", "nostalgia"], "scene": "秋日落叶纷飞的林荫道", "searchQuery": "Chopin Waltz in A Minor", "previewUrl": "", "previewLabel": "Frédéric Chopin 肖邦《a 小调圆舞曲 (Linna Yin)》", "note": "小巧而带着淡淡忧愁的圆舞曲，优雅克制。"},
+      {"id": "099", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "肖邦 a小调圆舞曲.jpg", "title": "a 小调圆舞曲 Op. posth.", "artist": "Frédéric Chopin 肖邦", "album": "《Chopin Waltzes》", "avg": "#6a6b55", "accent": "#95a834", "hueOrder": 99, "moods": ["breeze", "nostalgia"], "scene": "旧书店午后转动的黑胶唱盘", "searchQuery": "Chopin Waltz A minor", "previewUrl": "", "previewLabel": "Frédéric Chopin 肖邦《a 小调圆舞曲 Op. posth.》", "note": "两分钟的精致小品，藏着肖邦最平易近人的浪漫。"},
+      {"id": "100", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "悲怆奏鸣曲.jpg", "title": "c 小调第八钢琴奏鸣曲《悲怆》", "artist": "Ludwig van Beethoven 贝多芬", "album": "贝多芬钢琴奏鸣曲集", "avg": "#3c352f", "accent": "#b27b5f", "hueOrder": 100, "moods": ["cinematic", "midnight"], "scene": "风雨欲来的深沉黄昏", "searchQuery": "Beethoven Piano Sonata No 8 Pathetique", "previewUrl": "", "previewLabel": "Ludwig van Beethoven 贝多芬《c 小调第八钢琴奏鸣曲《悲怆》》", "note": "第一乐章庄严的引子与第二乐章如歌的柔板，构成力量与温柔的对照。"},
+      {"id": "101", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "Concerto in D Minor after Marcello, BWV 974-II. Adagio.jpg", "title": "d 小调协奏曲 BWV 974 · 第二乐章柔板", "artist": "J.S. Bach / Marcello (Ólafsson & 坂本龙一)", "album": "《Bach: BWV 974》", "avg": "#acb5b5", "accent": "#e23e4f", "hueOrder": 101, "moods": ["midnight", "cinematic"], "scene": "极简雪夜里的一盏孤灯", "searchQuery": "Bach Concerto D Minor BWV 974 Adagio", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/ec/83/16/ec831617-3ff3-13ed-5e75-c872547d26d9/mzaf_4493512854892682381.plus.aac.p.m4a", "previewLabel": "Víkingur Ólafsson & 坂本龍一《BWV 974 - II Adagio (Rework)》", "note": "巴赫改编马切洛的双簧管协奏曲，在当代钢琴家指尖化作穿越时空的冥想。"},
+      {"id": "102", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "Turandot Nessun dorma Pavarotti.jpg", "title": "图兰朵《今夜无人入睡》(Nessun Dorma)", "artist": "Luciano Pavarotti 帕瓦罗蒂", "album": "《Pavarotti: Turandot》", "avg": "#5d4e60", "accent": "#e8582d", "hueOrder": 102, "moods": ["cinematic"], "scene": "星夜下座无虚席的露天歌剧院", "searchQuery": "Turandot Nessun dorma Pavarotti", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c7/73/4c/c7734cc3-042b-e96f-f0c6-b676f4de54f8/mzaf_8512936017635076352.plus.aac.p.m4a", "previewLabel": "Luciano Pavarotti, 約翰 · 阿爾迪斯合唱團, Wandsworth School Boys' Choir, London Philharmonic Orchestra & 祖賓・梅塔《Turandot: \"Nessun dorma!\"》", "note": "高音 C 王者帕瓦罗蒂最具代表性的辉煌咏叹调，尾音直冲云霄。"},
+      {"id": "103", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "La Donna e Mobile 帕瓦罗蒂.jpg", "title": "弄臣《善变的女人》(La donna è mobile)", "artist": "Luciano Pavarotti 帕瓦罗蒂", "album": "《Rigoletto》", "avg": "#7c7d77", "accent": "#6d84a8", "hueOrder": 103, "moods": ["cinematic", "breeze"], "scene": "意大利阳光广场上的街头咖啡座", "searchQuery": "La Donna e Mobile 帕瓦罗蒂", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/99/9e/4c/999e4ce1-6393-8903-189b-8635824ba159/mzaf_274563422274566373.plus.aac.p.m4a", "previewLabel": "Luciano Pavarotti, London Symphony Orchestra & 李察・波寧《Rigoletto, Act III: La donna è mobile》", "note": "明快俏皮、朗朗上口的男高音咏叹调经典。"},
+      {"id": "104", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "'O Sole Mio.jpg", "title": "我的太阳 ('O Sole Mio)", "artist": "Lisa Ono 小野丽莎 / 拿波里经典", "album": "《O Sole Mio》", "avg": "#882524", "accent": "#de3230", "hueOrder": 104, "moods": ["breeze", "nostalgia"], "scene": "阳光明媚的地中海午后", "searchQuery": "'O Sole Mio", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/eb/56/82/eb568245-d50a-51a6-567b-d9ddb26b35a4/mzaf_12710183834264722770.plus.aac.p.m4a", "previewLabel": "小野麗莎《'O sole mio》", "note": "经典意大利民歌换上慵懒温暖的波萨诺瓦轻装。"},
+      {"id": "105", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "Sonata No. 14 in C-Sharp Minor, Op. 27 No. 2 \"Moonlight\"- I. Adagio sostenuto.jpg", "title": "月光奏鸣曲 Op.27 No.2 · 第一乐章", "artist": "Ludwig van Beethoven 贝多芬", "album": "《Moonlight Sonata》", "avg": "#404f5f", "accent": "#398eb8", "hueOrder": 105, "moods": ["midnight"], "scene": "凌晨两点月光斜照的琴房", "searchQuery": "Beethoven Moonlight Sonata Adagio sostenuto", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/eb/61/11/eb611160-69b6-ab71-1523-e80253079bcf/mzaf_6973686984034185507.plus.aac.p.m4a", "previewLabel": "Lee Galloway《Moonlight Sonata, Adagio sostenuto (Beethoven)》", "note": "三连音如湖水轻轻拍岸，沉静而深邃。"},
+      {"id": "106", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "母亲教我的歌 Arthur.jpg", "title": "母亲教我的歌 (Grumiaux)", "artist": "Antonín Dvořák / Arthur Grumiaux", "album": "《Songs My Mother Taught Me》", "avg": "#c3c2c2", "accent": "#a7b4c2", "hueOrder": 106, "moods": ["nostalgia", "breeze"], "scene": "黄昏炉火旁翻看童年旧照", "searchQuery": "Songs My Mother Taught Me Arthur Grumiaux", "previewUrl": "", "previewLabel": "Antonín Dvořák / Arthur Grumiaux《母亲教我的歌 (Grumiaux)》", "note": "小提琴大师格鲁米欧如泣如诉的弓法，拉出最动人的乡愁与亲情。"},
+      {"id": "107", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "母亲教我的歌.jpg", "title": "母亲教我的歌 Op.55 No.4", "artist": "Antonín Dvořák 德沃夏克", "album": "《Gypsy Songs》", "avg": "#b09680", "accent": "#ce7c3a", "hueOrder": 107, "moods": ["nostalgia", "breeze"], "scene": "微风吹过麦田的故乡傍晚", "searchQuery": "Dvorak Songs My Mother Taught Me", "previewUrl": "", "previewLabel": "Antonín Dvořák 德沃夏克《母亲教我的歌 Op.55 No.4》", "note": "温柔质朴的旋律跨越语言，直击心底最柔软的记忆。"},
+      {"id": "108", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "Waltz No.19 in A minor, Op.posth..jpg", "title": "第 19 号 a 小调圆舞曲 (Thibaudet)", "artist": "Frédéric Chopin / Jean-Yves Thibaudet", "album": "《Chopin: Waltzes》", "avg": "#592d24", "accent": "#aa371d", "hueOrder": 108, "moods": ["breeze", "nostalgia"], "scene": "巴黎老公寓的午后阳光", "searchQuery": "Chopin Waltz A minor Op posth", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/a4/50/ff/a450ff13-d4f9-6836-c500-2219d552a866/mzaf_12860368032534313117.plus.aac.p.m4a", "previewLabel": "尚-伊夫・提鮑德《Waltz No. 19 in A Minor, Op. Posth. B. 150》", "note": "蒂博代轻盈灵动的琴音让这首遗作圆舞曲宛若天成。"},
+      {"id": "109", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "花之圆舞曲 柴可夫斯基.jpg", "title": "花之圆舞曲（胡桃夹子）", "artist": "Pyotr Ilyich Tchaikovsky 柴可夫斯基", "album": "《The Nutcracker》", "avg": "#bbb3af", "accent": "#f88e10", "hueOrder": 109, "moods": ["cinematic", "breeze"], "scene": "冬日圣诞夜点亮水晶吊灯的剧院", "searchQuery": "Tchaikovsky Waltz of the Flowers", "previewUrl": "", "previewLabel": "Pyotr Ilyich Tchaikovsky 柴可夫斯基《花之圆舞曲（胡桃夹子）》", "note": "竖琴华彩引出圆号与弦乐的盛大圆舞，华丽而充满童话暖意。"},
+      {"id": "110", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "La traviata Libiamo ne lieti calici Pavarotti.jpg", "title": "茶花女《饮酒歌》(Libiamo)", "artist": "Luciano Pavarotti / 大都会歌剧院", "album": "《La Traviata》", "avg": "#9aaead", "accent": "#bd7b54", "hueOrder": 110, "moods": ["cinematic", "breeze"], "scene": "举杯祝酒、笑语盈盈的晚宴大厅", "searchQuery": "La traviata Libiamo ne lieti calici", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview115/v4/66/6c/c8/666cc87b-7de4-d230-def7-b3c66ea8b002/mzaf_6311686059664401727.plus.aac.p.m4a", "previewLabel": "詹姆斯・李汶, 大都會歌劇院管弦樂團, Luciano Pavarotti, Wendy White, 安東尼 · 拉休拉 & 大都會歌劇院合唱團《La Traviata: \"Libiamo Ne'lieti Calici (Brindisi)》", "note": "威尔第最欢快华丽的歌剧二重唱与合唱，洋溢着生命的热烈。"},
+      {"id": "111", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "Torna a Surriento.jpg", "title": "重归苏莲托 (Torna a Surriento)", "artist": "Luciano Pavarotti 帕瓦罗蒂", "album": "意大利经典拿波里民歌", "avg": "#30312f", "accent": "#c93441", "hueOrder": 111, "moods": ["nostalgia", "cinematic"], "scene": "眺望那不勒斯海湾落日的悬崖露台", "searchQuery": "Torna a Surriento", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/13/9b/dc/139bdcc9-3e0b-0b2d-1e21-6122369d7116/mzaf_14607187424241677354.plus.aac.p.m4a", "previewLabel": "Luciano Pavarotti, 國家愛樂管弦樂團 & Giancarlo Chiaramello《Torna a Surriento》", "note": "深情浑厚的男高音把地中海的海风与眷恋唱进心坎。"},
+      {"id": "112", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "La Campanella.jpg", "title": "钟（La Campanella）", "artist": "Franz Liszt / 郎朗", "album": "《Liszt: Grandes études de Paganini》", "avg": "#553a35", "accent": "#f63550", "hueOrder": 112, "moods": ["cinematic"], "scene": "聚光灯下飞舞琴键的音乐厅", "searchQuery": "La Campanella", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview211/v4/c7/82/20/c7822090-ca6b-710a-350c-5f73a5dde1c7/mzaf_5662038264780835509.plus.aac.p.m4a", "previewLabel": "郎朗《Grandes études de Paganini, S. 141: No. 3 in G-Sharp Minor \"La campanella\"》", "note": "高难度的清脆跳音如银铃般在钢琴高音区闪烁回荡。"},
+      {"id": "113", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "肖邦 夜曲 Op.9 No.2.jpg", "title": "降 E 大调夜曲 Op.9 No.2", "artist": "Frédéric Chopin 肖邦", "album": "《Chopin: Nocturnes》", "avg": "#504643", "accent": "#b36f5e", "hueOrder": 113, "moods": ["breeze", "nostalgia"], "scene": "烛光摇曳的沙龙晚宴后", "searchQuery": "Chopin Nocturne Op 9 No 2", "previewUrl": "https://audio-ssl.itunes.apple.com/itunes-assets/AudioPreview221/v4/1e/d8/5e/1ed85e94-044d-2ec8-fe02-ec9963e01ca2/mzaf_3571156599103399366.plus.aac.p.m4a", "previewLabel": "Relax α Wave《Chopin Nocturne Op.9 No.2》", "note": "肖邦最家喻户晓的夜曲，华丽装饰音中透着无尽温柔。"},
+      {"id": "114", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "舒伯特 降E大调第二钢琴三重奏 Op.100.jpg", "title": "降 E 大调第二钢琴三重奏 Op.100", "artist": "Franz Schubert 舒伯特", "album": "《Piano Trio in E-flat》", "avg": "#c58992", "accent": "#ec553a", "hueOrder": 114, "moods": ["cinematic", "midnight"], "scene": "电影《巴里·林登》的古典烛光长镜头", "searchQuery": "Schubert Piano Trio No 2 Op 100", "previewUrl": "", "previewLabel": "Franz Schubert 舒伯特《降 E 大调第二钢琴三重奏 Op.100》", "note": "大提琴与钢琴在第二乐章奏出宿命般的悲壮行板。"},
+      {"id": "115", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "肖邦 降B小调夜曲 Op.9 No.1.jpg", "title": "降 b 小调夜曲 Op.9 No.1", "artist": "Frédéric Chopin 肖邦", "album": "《Chopin: Nocturnes》", "avg": "#a39abf", "accent": "#4b3ada", "hueOrder": 115, "moods": ["midnight"], "scene": "静谧夜色中的钢琴独白", "searchQuery": "Chopin Nocturne Op 9 No 1", "previewUrl": "", "previewLabel": "Frédéric Chopin 肖邦《降 b 小调夜曲 Op.9 No.1》", "note": "右手如歌的旋律在左手低音摇曳中缓缓展开。"},
+      {"id": "116", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "肖邦 降B小调夜曲 Op.9 No.1 Daniel.jpg", "title": "降 b 小调夜曲 Op.9 No.1 (Barenboim)", "artist": "Frédéric Chopin / Daniel Barenboim", "album": "《Chopin: Nocturnes》", "avg": "#a4b9c6", "accent": "#e1c419", "hueOrder": 116, "moods": ["midnight", "nostalgia"], "scene": "深夜独自熄灯后的书房", "searchQuery": "Chopin Nocturne Op 9 No 1 Daniel Barenboim", "previewUrl": "", "previewLabel": "Frédéric Chopin / Daniel Barenboim《降 b 小调夜曲 Op.9 No.1 (Barenboim)》", "note": "巴伦博伊姆温厚深沉的触键，让肖邦的夜曲充满哲思般的叹息。"},
+      {"id": "117", "wing": "classical", "wingName": "III. 古典乐章与影像配乐", "file": "肖邦 降B小调夜曲 Op.9 No.1 Maria.jpg", "title": "降 b 小调夜曲 Op.9 No.1 (Pires)", "artist": "Frédéric Chopin / Maria João Pires", "album": "DG《Chopin: The Nocturnes》", "avg": "#454245", "accent": "#efe105", "hueOrder": 117, "moods": ["midnight", "breeze"], "scene": "秋夜微风吹动纱帘的窗边", "searchQuery": "Chopin Nocturne Op 9 No 1 Maria Joao Pires", "previewUrl": "", "previewLabel": "Frédéric Chopin / Maria João Pires《降 b 小调夜曲 Op.9 No.1 (Pires)》", "note": "皮尔斯如珠玉般清澈细腻的演绎，被誉为当代夜曲天花板。"}
+    ];
+
+    const MOOD_META = {
+      "01": { moods: ["breeze", "nostalgia"], scene: "窗边翻阅旧相册的微凉黄昏" },
+      "02": { moods: ["cinematic", "midnight"], scene: "散场后的深夜电影院走廊" },
+      "03": { moods: ["cinematic", "nostalgia"], scene: "傍晚高速路与落日余晖" },
+      "04": { moods: ["breeze", "midnight"], scene: "高原风起、放空独处的清晨" },
+      "05": { moods: ["midnight", "cinematic"], scene: "雷雨前寂静的深夜书桌" },
+      "06": { moods: ["midnight", "nostalgia"], scene: "阴天不开灯的房间" },
+      "07": { moods: ["nostalgia", "breeze"], scene: "微醺晚风里的旧时光回望" },
+      "08": { moods: ["midnight", "nostalgia"], scene: "远离喧嚣的黄昏乡野小径" },
+      "09": { moods: ["midnight", "cinematic"], scene: "独自踏上夜班列车的窗畔" },
+      "10": { moods: ["cinematic", "midnight"], scene: "灯火阑珊处的一场水墨大戏" },
+      "11": { moods: ["nostalgia", "midnight"], scene: "给老友写信的安静夜晚" },
+      "12": { moods: ["breeze", "nostalgia"], scene: "阳光洒满木桌的周日早午餐" },
+      "13": { moods: ["breeze", "nostalgia"], scene: "巴黎左岸露天咖啡座的午后" },
+      "14": { moods: ["breeze"], scene: "踩着梧桐落叶漫步香榭丽舍" },
+      "15": { moods: ["breeze", "nostalgia"], scene: "暖灯爵士酒廊里摇晃的冰块" },
+      "16": { moods: ["breeze", "midnight"], scene: "复古留声机旁的深夜小酌" },
+      "17": { moods: ["midnight", "cinematic"], scene: "万籁俱寂时推开雪夜的窗" },
+      "18": { moods: ["cinematic", "nostalgia"], scene: "独自沉浸在宏阔弦乐的黄昏" },
+      "19": { moods: ["cinematic", "nostalgia"], scene: "落日时分的塞纳河亚历山大三世桥" },
+      "20": { moods: ["midnight"], scene: "凌晨两点月光斜照的琴房" },
+      "21": { moods: ["midnight", "breeze"], scene: "巴黎蒙马特微雨的薄雾凌晨" }
+    };
+
+
+    // ===== Extended mood taxonomy & wing sub-categories (by 3-digit id) =====
+    const MOOD_DEFS = [
+      { key: "midnight", label: "🌙 深夜独处" },
+      { key: "breeze", label: "☕ 午后慵懒" },
+      { key: "cinematic", label: "🎬 电影史诗" },
+      { key: "nostalgia", label: "🎞️ 怀旧微醺" },
+      { key: "rain", label: "🌧️ 雨天窗边" },
+      { key: "drive", label: "🚗 夜路兜风" },
+      { key: "sweet", label: "💗 心动恋爱" },
+      { key: "focus", label: "📖 专注阅读" }
+    ];
+    const EXTRA_MOODS = {
+      rain: "006 062 073 075 021 070 026 036 082 083 064 067 025 056 107",
+      drive: "043 007 030 033 008 027 058 016 066 089 112 095 012 015 063 084 085 079 088 010",
+      sweet: "038 040 048 049 053 055 029 012 013 015 063 081 084 067 068 087 085 041 004 001",
+      focus: "020 021 091 092 098 099 101 105 113 115 116 117 108 107 106 114 094 100 083 077"
+    };
+    const SUB_DEFS = {
+      chinese: [
+        { key: "c_shan", label: "🎤 单依纯专题" },
+        { key: "c_folk", label: "🎸 民谣 · 独立 · 李健" },
+        { key: "c_diva", label: "👑 天后与金曲老歌" },
+        { key: "c_pop", label: "🎹 流行 · 摇滚 · 古风" }
+      ],
+      jazz: [
+        { key: "j_chanson", label: "🥖 法式香颂" },
+        { key: "j_vocal", label: "🎷 爵士人声 · Bossa" },
+        { key: "j_inst", label: "🎺 器乐与复古名盘" },
+        { key: "j_stage", label: "🎭 音乐剧 · 跨界" }
+      ],
+      classical: [
+        { key: "k_piano", label: "🎹 钢琴诗篇" },
+        { key: "k_orch", label: "🎻 管弦与室内乐" },
+        { key: "k_opera", label: "🎙️ 歌剧与美声" },
+        { key: "k_film", label: "🎞️ 影视配乐与探戈" }
+      ]
+    };
+    const SUB_IDS = {
+      c_folk: "003 004 032 057 026 027 036 050 058 034 044",
+      c_diva: "005 006 031 037 038 039 040 052 056",
+      c_pop: "007 008 009 010 011 033 043 051 055 045 059",
+      j_chanson: "014 069 070 071 073 075 078 082 083 087 085",
+      j_inst: "077 079 080 088",
+      j_stage: "065 074 076 066 016",
+      k_piano: "020 021 091 092 098 099 100 101 105 108 112 113 115 116 117",
+      k_orch: "017 018 089 094 109 114 106 107",
+      k_opera: "102 103 104 110 111",
+      k_film: "019 090 093 096 097 095"
+    };
+    const ID3 = id => String(id).padStart(3, "0");
+    const _subOf = {}, _extraOf = {};
+    Object.entries(SUB_IDS).forEach(([k, v]) => v.split(" ").forEach(i => { _subOf[i] = k; }));
+    Object.entries(EXTRA_MOODS).forEach(([k, v]) => v.split(" ").forEach(i => { (_extraOf[i] = _extraOf[i] || []).push(k); }));
+    const SUB_FALLBACK = { chinese: "c_pop", jazz: "j_vocal", classical: "k_orch" };
+
+    RECORDS.forEach(r => {
+      if (!r.moods || !r.scene) {
+        const m = MOOD_META[r.id] || { moods: ["breeze"], scene: "静谧聆听时刻" };
+        r.moods = m.moods;
+        r.scene = m.scene;
+      }
+      const id3 = ID3(r.id);
+      r.moods = Array.from(new Set([...(r.moods || []), ...(_extraOf[id3] || [])]));
+      r.sub = (r.artistGroup_pre = (r.artist || "").includes("单依纯") || (r.artist || "").includes("單依純") || (r.artist || "").includes("Yichun") || (r.file || "").includes("单依纯")) && r.wing === "chinese"
+        ? "c_shan" : (_subOf[id3] || SUB_FALLBACK[r.wing]);
+      if (["042", "047", "060"].includes(id3)) r.sub = "c_shan";
+      // Clean residual generic artist tags
+      if (r.id === "042" || r.id === "047" || r.id === "060") r.artist = "单依纯";
+      if (r.id === "045") r.artist = "日落计数器 · 精选";
+
+      // Canonical artistGroup for >=3-track artist filter
+      const a = r.artist || "", f = r.file || "", q = r.searchQuery || "";
+      if (a.includes("单依纯") || a.includes("單依純") || f.includes("单依纯")) r.artistGroup = "单依纯";
+      else if (a.includes("肖邦") || a.includes("Chopin")) r.artistGroup = "肖邦";
+      else if (a.includes("李健") || f.includes("李建")) r.artistGroup = "李健";
+      else if (a.includes("林忆莲") || a.includes("林憶蓮")) r.artistGroup = "林忆莲";
+      else if (a.includes("薛之谦") || a.includes("薛之謙")) r.artistGroup = "薛之谦";
+      else if (a.includes("帕瓦罗蒂") || a.includes("Pavarotti")) r.artistGroup = "帕瓦罗蒂";
+      else if (f.includes("拉赫马尼诺夫") || q.includes("Rachmaninoff")) r.artistGroup = "拉赫马尼诺夫";
+      else if (a.includes("Abel Korzeniowski")) r.artistGroup = "Abel Korzeniowski";
+      else r.artistGroup = "";
+    });
+
+    const WINGS = [
+      { key: "chinese", num: "GALLERY I", title: "华语叙事与声景", desc: "Poetic Pop, Nostalgia & Contemporary Chinese Sleeves" },
+      { key: "jazz", num: "GALLERY II", title: "爵士、香颂与跨界", desc: "Parisian Afternoons, Bossa Nova & Vintage Reimaginings" },
+      { key: "classical", num: "GALLERY III", title: "古典乐章与影像配乐", desc: "Deutsche Grammophon, Late Romanticism & Nocturnes" }
+    ];
+
+    let activeFilter = "all";
+    let activeMood = "all";
+    let activeArtist = "all";
+    let activeAudioFilter = "all";
+    let activeSub = "all";
+    let searchQueryText = "";
+    let compactGrid = false;
+    let activeMode = "gallery";
+    let crateIndex = 0;
+    let modalIndex = 0;
+
+    const FAV_KEY = "chris_vinyl_favs_v1";
+    let favSet = new Set();
+    try {
+      const saved = JSON.parse(localStorage.getItem(FAV_KEY) || "[]");
+      if (Array.isArray(saved)) favSet = new Set(saved);
+    } catch (e) {}
+
+    function saveFavs() {
+      try { localStorage.setItem(FAV_KEY, JSON.stringify([...favSet])); } catch (e) {}
+      const btn = document.getElementById("favFilterBtn");
+      if (btn) btn.textContent = `♥ 红心私藏 (${favSet.size})`;
+    }
+
+    function toggleFav(id) {
+      if (favSet.has(id)) favSet.delete(id);
+      else favSet.add(id);
+      playBrassClickSound();
+      saveFavs();
+      if (activeMood === "fav") switchMode(activeMode);
+      else {
+        document.querySelectorAll(`.fav-btn[data-id="${id}"]`).forEach(b => {
+          const isF = favSet.has(id);
+          b.classList.toggle("faved", isF);
+          b.textContent = isF ? "♥" : "♡";
+        });
+      }
+    }
+
+    const galleryMode = document.getElementById("galleryMode");
+    const crateMode = document.getElementById("crateMode");
+    const mosaicMode = document.getElementById("mosaicMode");
+    const ambientBackdrop = document.getElementById("ambientBackdrop");
+
+    function hexToGlow(hex, alpha = 0.24) {
+      const n = parseInt(hex.slice(1), 16);
+      const r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+      return `rgba(${r}, ${g}, ${b}, ${alpha})`;
+    }
+
+    function hasAudioSource(rec) {
+      return Boolean(rec.localUrl || rec.previewUrl);
+    }
+
+    function refreshAudioCounts() {
+      const hasCnt = RECORDS.filter(hasAudioSource).length;
+      const noneCnt = RECORDS.length - hasCnt;
+      const elAll = document.getElementById("afAll");
+      const elHas = document.getElementById("afHas");
+      const elNone = document.getElementById("afNone");
+      if (elAll) elAll.textContent = `全部 (${RECORDS.length})`;
+      if (elHas) elHas.textContent = `🎧 有音源 (${hasCnt})`;
+      if (elNone) elNone.textContent = `⊘ 暂无 (${noneCnt})`;
+    }
+
+    function filteredRecords() {
+      const q = searchQueryText.trim().toLowerCase();
+      return RECORDS.filter(r => {
+        const wingOk = activeFilter === "all" || r.wing === activeFilter;
+        const moodOk = activeMood === "all"
+          ? true
+          : (activeMood === "fav" ? favSet.has(r.id) : (r.moods && r.moods.includes(activeMood)));
+        const subOk = activeSub === "all" || r.sub === activeSub;
+        const artistOk = activeArtist === "all" || r.artistGroup === activeArtist;
+        const audioOk = activeAudioFilter === "all"
+          ? true
+          : (activeAudioFilter === "has" ? hasAudioSource(r) : !hasAudioSource(r));
+        const searchOk = !q || (
+          (r.title + " " + r.artist + " " + r.album + " " + r.scene + " " + r.file).toLowerCase().includes(q)
+        );
+        return wingOk && moodOk && subOk && artistOk && audioOk && searchOk;
+      }).sort((a, b) => {
+        // Put tracks with audio first, tracks without audio at the end
+        const ha = hasAudioSource(a) ? 0 : 1;
+        const hb = hasAudioSource(b) ? 0 : 1;
+        return ha - hb;
+      });
+    }
+
+    function renderArtistPills() {
+      const container = document.getElementById("artistPills");
+      if (!container) return;
+      const counts = {};
+      RECORDS.forEach(r => {
+        if (r.artistGroup) counts[r.artistGroup] = (counts[r.artistGroup] || 0) + 1;
+      });
+      const topArtists = Object.entries(counts)
+        .filter(([, c]) => c >= 3)
+        .sort((a, b) => b[1] - a[1]);
+
+      container.innerHTML = `<span class="mood-label">ARTIST · 专题</span><button class="mood-pill ${activeArtist === "all" ? "active" : ""}" data-artist="all">全部音乐人</button>`;
+      topArtists.forEach(([name, cnt]) => {
+        const btn = document.createElement("button");
+        btn.className = "mood-pill" + (activeArtist === name ? " active" : "");
+        btn.dataset.artist = name;
+        btn.textContent = `${name} (${cnt})`;
+        container.appendChild(btn);
+      });
+
+      container.querySelectorAll("[data-artist]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          playBrassClickSound();
+          activeArtist = btn.dataset.artist;
+          container.querySelectorAll("[data-artist]").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          crateIndex = 0;
+          switchMode(activeMode);
+        });
+      });
+    }
+
+    function renderGallery() {
+      galleryMode.innerHTML = "";
+      const visible = filteredRecords();
+      if (!visible.length) {
+        galleryMode.innerHTML = `<div class="empty-state">${activeMood === "fav" ? "还没有点亮红心私藏哦 · 点击任意唱片铭牌右下角的 ♡ 即可收入私藏" : "当前「风格 + 心境」组合下暂无匹配唱片，换个心境试试吧"}</div>`;
+        document.getElementById("wingRail").style.display = "none";
+        return;
+      }
+      const wingsToShow = activeFilter === "all" ? WINGS : WINGS.filter(w => w.key === activeFilter);
+
+      wingsToShow.forEach(wing => {
+        const items = visible.filter(r => r.wing === wing.key);
+        if (!items.length) return;
+        const sec = document.createElement("section");
+        sec.className = "wing-section";
+        sec.innerHTML = `
+          <div class="wing-header">
+            <h2 class="wing-title"><span class="wing-num">${wing.num}</span> ${wing.title}</h2>
+            <span class="wing-desc">${wing.desc}</span>
+          </div>
+          <div class="gallery-grid ${compactGrid ? "compact" : ""}"></div>
+        `;
+        const grid = sec.querySelector(".gallery-grid");
+
+        items.forEach(rec => {
+          const recIdx = RECORDS.indexOf(rec);
+          const isCurrentPlaying = (playingIndex === recIdx && isPlaying);
+          const hasAudio = hasAudioSource(rec);
+          const isFaved = favSet.has(rec.id);
+          const card = document.createElement("article");
+          card.className = "exhibit-card" + (isCurrentPlaying ? " is-playing" : "") + (hasAudio ? "" : " no-audio");
+          card.dataset.recIndex = recIdx;
+          card.style.setProperty("--vinyl-label", rec.accent);
+          card.style.setProperty("--card-accent", rec.accent);
+          card.style.setProperty("--card-glow", hexToGlow(rec.accent, 0.22));
+          card.innerHTML = `
+            <div class="sleeve-stage">
+              <div class="vinyl-disc-peek"></div>
+              <div class="sleeve-frame">
+                <img src="${encodeURI('./' + rec.file)}" alt="${rec.title}" loading="lazy" decoding="async" />
+              </div>
+            </div>
+            <div class="plaque">
+              <div class="plaque-top">
+                <span>ARCHIVE NO. ${rec.id}</span>
+                <span class="plaque-swatch" style="background:${rec.accent}"></span>
+              </div>
+              <div class="plaque-title">${rec.title}</div>
+              <div class="plaque-artist">${rec.artist}</div>
+              <div class="plaque-scene">🕯️ ${rec.scene}</div>
+              <div class="plaque-bottom">
+                <button class="play-chip" type="button" aria-label="试听 ${rec.title}">
+                  ${isCurrentPlaying ? "❚❚ 正在播放" : (rec.isFullTrack ? "▶ 完整播放" : (hasAudio ? "▶ 试听 30s" : "⊘ 暂无音源"))}
+                </button>
+                <button class="fav-btn ${isFaved ? "faved" : ""}" data-id="${rec.id}" type="button" title="收入红心私藏">${isFaved ? "♥" : "♡"}</button>
+              </div>
+            </div>
+          `;
+          card.addEventListener("mouseenter", () => {
+            document.documentElement.style.setProperty("--ambient-color", hexToGlow(rec.accent, 0.16));
+          });
+          // Subtle 3D tilt parallax only on fine-pointer desktop devices
+          if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            const frame = card.querySelector(".sleeve-frame");
+            card.addEventListener("mousemove", e => {
+              const rect = card.getBoundingClientRect();
+              const nx = (e.clientX - rect.left) / rect.width - 0.5;
+              const ny = (e.clientY - rect.top) / rect.height - 0.5;
+              frame.style.transform = `rotateY(${(nx * 9).toFixed(2)}deg) rotateX(${(-ny * 9).toFixed(2)}deg)`;
+            });
+            card.addEventListener("mouseleave", () => {
+              frame.style.transform = "";
+            });
+          }
+          card.querySelector(".play-chip").addEventListener("click", e => {
+            e.stopPropagation();
+            togglePlayRecord(recIdx);
+          });
+          card.querySelector(".fav-btn").addEventListener("click", e => {
+            e.stopPropagation();
+            toggleFav(rec.id);
+          });
+          card.addEventListener("click", () => openModal(recIdx));
+          grid.appendChild(card);
+        });
+
+        sec.dataset.wingKey = wing.key;
+        galleryMode.appendChild(sec);
+      });
+
+      setupScrollRevealAndWingRail();
+    }
+
+    function renderCrate() {
+      const list = filteredRecords();
+      const viewport = document.getElementById("crateViewport");
+      const caption = document.getElementById("crateCaption");
+      const slider = document.getElementById("crateSlider");
+      const maxLabel = document.getElementById("crateMaxLabel");
+      viewport.innerHTML = "";
+      if (!list.length) {
+        caption.innerHTML = `<div class="empty-state">当前筛选条件下暂无唱片</div>`;
+        if (slider) { slider.max = 0; slider.value = 0; }
+        if (maxLabel) maxLabel.textContent = "0";
+        return;
+      }
+      if (crateIndex >= list.length) crateIndex = 0;
+      if (crateIndex < 0) crateIndex = list.length - 1;
+      if (slider) {
+        slider.max = Math.max(0, list.length - 1);
+        slider.value = crateIndex;
+      }
+      if (maxLabel) maxLabel.textContent = String(list.length);
+
+      const isMobileCrate = window.innerWidth < 640;
+      const stepX = isMobileCrate ? 110 : 175;
+      const stepZ = isMobileCrate ? 105 : 140;
+
+      list.forEach((rec, i) => {
+        const offset = i - crateIndex;
+        if (Math.abs(offset) > (isMobileCrate ? 2 : 4)) return;
+        const el = document.createElement("div");
+        el.className = "crate-item";
+        const abs = Math.abs(offset);
+        const tx = offset * stepX;
+        const tz = -abs * stepZ;
+        const ry = offset === 0 ? 0 : (offset > 0 ? -34 : 34);
+        const scale = offset === 0 ? 1.06 : Math.max(0.68, 0.9 - abs * 0.08);
+        el.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`;
+        el.style.zIndex = 20 - abs;
+        el.style.opacity = offset === 0 ? 1 : Math.max(0.3, 0.82 - abs * 0.18);
+        el.innerHTML = `<img src="${encodeURI('./' + rec.file)}" alt="${rec.title}" />`;
+        el.addEventListener("click", () => {
+          if (offset === 0) openModal(RECORDS.indexOf(rec));
+          else { playCrateFlipSound(); crateIndex = i; renderCrate(); }
+        });
+        viewport.appendChild(el);
+      });
+
+      const cur = list[crateIndex];
+      document.documentElement.style.setProperty("--ambient-color", hexToGlow(cur.accent, 0.22));
+      caption.innerHTML = `
+        <div class="plaque-top" style="justify-content:center;gap:14px;">
+          <span>NO. ${cur.id} / ${list.length}</span>
+          <span>·</span>
+          <span>${cur.wingName}</span>
+        </div>
+        <div class="plaque-title">${cur.title}</div>
+        <div class="plaque-artist">${cur.artist} — ${cur.album}</div>
+        <p class="crate-note">“${cur.note}”</p>
+      `;
+    }
+
+    function renderMosaic() {
+      const list = [...filteredRecords()].sort((a, b) => a.hueOrder - b.hueOrder);
+      mosaicMode.innerHTML = "";
+      list.forEach(rec => {
+        const tile = document.createElement("div");
+        tile.className = "mosaic-tile";
+        tile.innerHTML = `
+          <img src="${encodeURI('./' + rec.file)}" alt="${rec.title}" loading="lazy" />
+          <div class="mosaic-overlay">
+            <strong>${rec.title}</strong>
+            <span>${rec.artist}</span>
+          </div>
+        `;
+        tile.addEventListener("mouseenter", () => {
+          document.documentElement.style.setProperty("--ambient-color", hexToGlow(rec.accent, 0.2));
+        });
+        tile.addEventListener("click", () => openModal(RECORDS.indexOf(rec)));
+        mosaicMode.appendChild(tile);
+      });
+    }
+
+    function switchMode(mode) {
+      activeMode = mode;
+      galleryMode.style.display = mode === "gallery" ? "block" : "none";
+      crateMode.classList.toggle("active", mode === "crate");
+      mosaicMode.classList.toggle("active", mode === "mosaic");
+      document.getElementById("wingRail").style.display = mode === "gallery" ? "" : "none";
+      if (mode === "gallery") renderGallery();
+      if (mode === "crate") renderCrate();
+      if (mode === "mosaic") renderMosaic();
+    }
+
+    // Filter pills
+    document.querySelectorAll("#filterPills .pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        playBrassClickSound();
+        document.querySelectorAll("#filterPills .pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeFilter = btn.dataset.filter;
+        activeSub = "all";
+        renderSubPills();
+        crateIndex = 0;
+        switchMode(activeMode);
+      });
+    });
+
+    // Mode pills
+    document.querySelectorAll("[data-mode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        playBrassClickSound();
+        document.querySelectorAll("[data-mode]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        switchMode(btn.dataset.mode);
+      });
+    });
+
+    // Theme & SFX toggles
+    document.getElementById("themeToggle").addEventListener("click", () => {
+      playBrassClickSound();
+      document.body.classList.toggle("light-gallery");
+    });
+
+    let sfxEnabled = true;
+    const sfxToggleBtn = document.getElementById("sfxToggle");
+    sfxToggleBtn.addEventListener("click", () => {
+      sfxEnabled = !sfxEnabled;
+      sfxToggleBtn.textContent = sfxEnabled ? "♪ 音效：开" : "♪ 音效：关";
+      if (sfxEnabled) playBrassClickSound();
+    });
+
+    // Crate buttons
+    document.getElementById("cratePrev").addEventListener("click", () => { playCrateFlipSound(); crateIndex--; renderCrate(); });
+    document.getElementById("crateNext").addEventListener("click", () => { playCrateFlipSound(); crateIndex++; renderCrate(); });
+    document.getElementById("crateInspect").addEventListener("click", () => {
+      const list = filteredRecords();
+      openModal(RECORDS.indexOf(list[crateIndex]));
+    });
+
+    // Audio & Analog Vinyl Engine
+    const audioEl = new Audio();
+    audioEl.preload = "none";
+    audioEl.volume = 0.82;
+
+    let playingIndex = -1;
+    let isPlaying = false;
+    let crackleEnabled = true;
+    let audioCtx = null;
+    let crackleSource = null;
+    let crackleGain = null;
+
+    const modalBackdrop = document.getElementById("modalBackdrop");
+    const turntableBox = document.getElementById("turntableBox");
+    const spinToggle = document.getElementById("spinToggle");
+    const audioCurTime = document.getElementById("audioCurTime");
+    const audioDurTime = document.getElementById("audioDurTime");
+    const audioBar = document.getElementById("audioBar");
+    const audioBarFill = document.getElementById("audioBarFill");
+    const audioStatus = document.getElementById("audioStatus");
+    const crackleToggle = document.getElementById("crackleToggle");
+    const volumeSlider = document.getElementById("volumeSlider");
+
+    const miniPlayer = document.getElementById("miniPlayer");
+    const miniDisc = document.getElementById("miniDisc");
+    const miniDiscImg = document.getElementById("miniDiscImg");
+    const miniTitle = document.getElementById("miniTitle");
+    const miniSub = document.getElementById("miniSub");
+    const miniProgressFill = document.getElementById("miniProgressFill");
+    const miniPlayBtn = document.getElementById("miniPlayBtn");
+
+    function ensureAudioCtx() {
+      if (!audioCtx) {
+        const AC = window.AudioContext || window.webkitAudioContext;
+        if (AC) audioCtx = new AC();
+      }
+      if (audioCtx && audioCtx.state === "suspended") {
+        audioCtx.resume().catch(() => {});
+      }
+    }
+
+    // Procedural Tactile Museum SFX
+    function playSleevePullSound() {
+      if (!sfxEnabled) return;
+      try {
+        ensureAudioCtx();
+        if (!audioCtx || audioCtx.state !== "running") return;
+        const now = audioCtx.currentTime;
+        // Soft cardboard sleeve slide noise
+        const sr = audioCtx.sampleRate;
+        const len = Math.floor(sr * 0.17);
+        const buf = audioCtx.createBuffer(1, len, sr);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          const env = Math.sin((i / len) * Math.PI);
+          data[i] = (Math.random() * 2 - 1) * env * 0.16;
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.setValueAtTime(950, now);
+        filter.frequency.exponentialRampToValueAtTime(2200, now + 0.16);
+        filter.Q.value = 1.1;
+        const gain = audioCtx.createGain();
+        gain.gain.value = 0.22;
+        src.connect(filter).connect(gain).connect(audioCtx.destination);
+        src.start(now);
+      } catch (e) {}
+    }
+
+    function playCrateFlipSound() {
+      if (!sfxEnabled) return;
+      try {
+        ensureAudioCtx();
+        if (!audioCtx || audioCtx.state !== "running") return;
+        const now = audioCtx.currentTime;
+        // Crisp wooden crate tap + brief paper brush
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(320, now);
+        osc.frequency.exponentialRampToValueAtTime(110, now + 0.045);
+        g.gain.setValueAtTime(0.08, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
+        osc.connect(g).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.06);
+      } catch (e) {}
+    }
+
+    function playBrassClickSound() {
+      if (!sfxEnabled) return;
+      try {
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(680, now);
+        osc.frequency.exponentialRampToValueAtTime(280, now + 0.032);
+        g.gain.setValueAtTime(0.06, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.038);
+        osc.connect(g).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.04);
+      } catch (e) {}
+    }
+
+    let lastWingSoundTime = 0;
+    function playWingStepSound() {
+      if (!sfxEnabled) return;
+      const t = Date.now();
+      if (t - lastWingSoundTime < 450) return;
+      lastWingSoundTime = t;
+      try {
+        ensureAudioCtx();
+        if (!audioCtx || audioCtx.state !== "running") return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(240, now);
+        osc.frequency.exponentialRampToValueAtTime(160, now + 0.09);
+        g.gain.setValueAtTime(0.035, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.1);
+        osc.connect(g).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.11);
+      } catch (e) {}
+    }
+
+    // Scroll reveal & Wing Progress Rail
+    let revealObserver = null;
+    let wingObserver = null;
+    let currentRailWing = "chinese";
+
+    function setupScrollRevealAndWingRail() {
+      if (revealObserver) revealObserver.disconnect();
+      if (wingObserver) wingObserver.disconnect();
+
+      const cards = document.querySelectorAll(".exhibit-card");
+      revealObserver = new IntersectionObserver((entries) => {
+        let batchIdx = 0;
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const card = entry.target;
+            card.style.transitionDelay = `${(batchIdx % 4) * 55}ms`;
+            card.classList.add("revealed");
+            revealObserver.unobserve(card);
+            batchIdx++;
+          }
+        });
+      }, { threshold: 0.1, rootMargin: "0px 0px -30px 0px" });
+
+      cards.forEach(c => revealObserver.observe(c));
+
+      const sections = document.querySelectorAll(".wing-section");
+      const wingRail = document.getElementById("wingRail");
+      wingRail.style.display = (activeMode === "gallery" && sections.length > 1) ? "" : "none";
+
+      wingObserver = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const wk = entry.target.dataset.wingKey;
+            if (wk && wk !== currentRailWing) {
+              currentRailWing = wk;
+              playWingStepSound();
+              document.querySelectorAll(".rail-dot").forEach(dot => {
+                dot.classList.toggle("active", dot.dataset.wing === wk);
+              });
+            }
+          }
+        });
+      }, { threshold: 0.25 });
+
+      sections.forEach(s => wingObserver.observe(s));
+    }
+
+    document.querySelectorAll(".rail-dot").forEach(dot => {
+      dot.addEventListener("click", () => {
+        const target = document.querySelector(`.wing-section[data-wing-key="${dot.dataset.wing}"]`);
+        if (target) {
+          playBrassClickSound();
+          target.scrollIntoView({ behavior: "smooth", block: "start" });
+        }
+      });
+    });
+
+    let introSource = null;
+    let introTimer = null;
+    let intermissionTimer = null;
+    let intermissionInterval = null;
+    let introFadeRaf = null;
+    let playToken = 0;
+    let inIntro = false;
+    let inIntermission = false;
+    let playbackMode = "auto_all"; // "auto_all" | "auto_wing" | "single"
+
+    const PLAY_MODE_META = {
+      auto_all: {
+        modalText: "⇄ 连播全部（含1.25s间隔）",
+        miniText: "⇄ 全馆",
+        active: true
+      },
+      auto_wing: {
+        modalText: "↻ 当前展区连播（含1.25s）",
+        miniText: "↻ 展区",
+        active: true
+      },
+      single: {
+        modalText: "1× 单曲试听（播完即停）",
+        miniText: "1× 单曲",
+        active: false
+      }
+    };
+
+    function stopGramophoneIntro() {
+      if (introTimer) { clearTimeout(introTimer); introTimer = null; }
+      if (intermissionTimer) { clearTimeout(intermissionTimer); intermissionTimer = null; }
+      if (intermissionInterval) { clearInterval(intermissionInterval); intermissionInterval = null; }
+      if (introFadeRaf) { cancelAnimationFrame(introFadeRaf); introFadeRaf = null; }
+      if (introSource) {
+        introSource.forEach(node => { try { node.stop(); } catch (e) {} });
+        introSource = null;
+      }
+      inIntro = false;
+      inIntermission = false;
+    }
+
+    function playArmLiftSound() {
+      if (!sfxEnabled) return;
+      try {
+        ensureAudioCtx();
+        if (!audioCtx || audioCtx.state !== "running") return;
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const g = audioCtx.createGain();
+        osc.type = "sine";
+        osc.frequency.setValueAtTime(140, now);
+        osc.frequency.exponentialRampToValueAtTime(260, now + 0.08);
+        g.gain.setValueAtTime(0.05, now);
+        g.gain.exponentialRampToValueAtTime(0.001, now + 0.09);
+        osc.connect(g).connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.1);
+      } catch (e) {}
+    }
+
+    function getNextPlayIndex(curIdx) {
+      if (playbackMode === "auto_wing") {
+        const list = filteredRecords();
+        const curRec = RECORDS[curIdx];
+        const pos = list.indexOf(curRec);
+        const nextRec = list[(pos + 1 + list.length) % list.length];
+        return RECORDS.indexOf(nextRec);
+      }
+      return (curIdx + 1) % RECORDS.length;
+    }
+
+    function getPrevPlayIndex(curIdx) {
+      if (playbackMode === "auto_wing") {
+        const list = filteredRecords();
+        const curRec = RECORDS[curIdx];
+        const pos = list.indexOf(curRec);
+        const prevRec = list[(pos - 1 + list.length) % list.length];
+        return RECORDS.indexOf(prevRec);
+      }
+      return (curIdx - 1 + RECORDS.length) % RECORDS.length;
+    }
+
+    function cyclePlaybackMode() {
+      const order = ["auto_all", "auto_wing", "single"];
+      playbackMode = order[(order.indexOf(playbackMode) + 1) % order.length];
+      playBrassClickSound();
+      syncPlaybackUI();
+    }
+
+    function playGramophoneIntroSound(durationSec = 0.68) {
+      stopGramophoneIntro();
+      try {
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        const sr = audioCtx.sampleRate;
+        const len = Math.floor(sr * durationSec);
+        const nodes = [];
+
+        // 1. Turntable motor warm low-end startup hum (0.0s - durationSec)
+        const hum = audioCtx.createOscillator();
+        const humGain = audioCtx.createGain();
+        hum.type = "sine";
+        hum.frequency.setValueAtTime(48, now);
+        hum.frequency.exponentialRampToValueAtTime(60, now + Math.min(0.22, durationSec));
+        humGain.gain.setValueAtTime(0.001, now);
+        humGain.gain.linearRampToValueAtTime(0.032, now + 0.06);
+        humGain.gain.linearRampToValueAtTime(0.001, now + durationSec);
+        hum.connect(humGain).connect(audioCtx.destination);
+        hum.start(now);
+        hum.stop(now + durationSec);
+        nodes.push(hum);
+
+        // 2. Stylus touchdown thump at 0.07s
+        const thump = audioCtx.createOscillator();
+        const thumpGain = audioCtx.createGain();
+        thump.type = "triangle";
+        thump.frequency.setValueAtTime(125, now + 0.07);
+        thump.frequency.exponentialRampToValueAtTime(36, now + 0.16);
+        thumpGain.gain.setValueAtTime(0.0001, now);
+        thumpGain.gain.setValueAtTime(0.22, now + 0.07);
+        thumpGain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        thump.connect(thumpGain).connect(audioCtx.destination);
+        thump.start(now + 0.06);
+        thump.stop(now + 0.19);
+        nodes.push(thump);
+
+        // 3. Brief lead-in groove analog crackle (0.07s - 0.68s)
+        const buf = audioCtx.createBuffer(1, len, sr);
+        const data = buf.getChannelData(0);
+        let lp = 0;
+        for (let i = 0; i < len; i++) {
+          const t = i / sr;
+          if (t < 0.06) {
+            data[i] = (t > 0.01 && t < 0.025) ? (Math.random() * 2 - 1) * 0.08 : 0;
+            continue;
+          }
+          const grooveCycle = 0.72 + 0.28 * Math.sin(2 * Math.PI * 1.4 * t);
+          const white = Math.random() * 2 - 1;
+          lp = lp * 0.72 + white * 0.28;
+          let sample = lp * 0.075 * grooveCycle;
+
+          if (t >= 0.075 && t <= 0.092) {
+            sample += (Math.random() * 2 - 1) * 0.36;
+          }
+          const r = Math.random();
+          if (r > 0.9975) {
+            sample += (Math.random() * 2 - 1) * 0.4;
+          } else if (r > 0.991) {
+            sample += (Math.random() * 2 - 1) * 0.13;
+          }
+
+          let env = 1;
+          if (t < 0.11) env = (t - 0.06) / 0.05;
+          if (t > durationSec - 0.16) env = Math.max(0, (durationSec - t) / 0.16);
+          data[i] = sample * env;
+        }
+
+        const noiseSrc = audioCtx.createBufferSource();
+        noiseSrc.buffer = buf;
+
+        const bp = audioCtx.createBiquadFilter();
+        bp.type = "bandpass";
+        bp.frequency.value = 1650;
+        bp.Q.value = 0.65;
+
+        const warmLp = audioCtx.createBiquadFilter();
+        warmLp.type = "lowpass";
+        warmLp.frequency.value = 4200;
+
+        const noiseGain = audioCtx.createGain();
+        noiseGain.gain.value = 0.78;
+
+        noiseSrc.connect(bp).connect(warmLp).connect(noiseGain).connect(audioCtx.destination);
+        noiseSrc.start(now);
+        nodes.push(noiseSrc);
+
+        introSource = nodes;
+      } catch (e) {}
+    }
+
+    function startCrackleLoop() {
+      stopCrackleLoop();
+      if (!crackleEnabled) return;
+      try {
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        const sr = audioCtx.sampleRate;
+        const len = sr * 3;
+        const buf = audioCtx.createBuffer(1, len, sr);
+        const data = buf.getChannelData(0);
+        for (let i = 0; i < len; i++) {
+          // Very delicate analog dust pops & warm hiss
+          const r = Math.random();
+          data[i] = (r > 0.9992) ? (Math.random() * 0.35 - 0.175) : ((Math.random() - 0.5) * 0.012);
+        }
+        const src = audioCtx.createBufferSource();
+        src.buffer = buf;
+        src.loop = true;
+
+        const filter = audioCtx.createBiquadFilter();
+        filter.type = "bandpass";
+        filter.frequency.value = 1800;
+        filter.Q.value = 0.7;
+
+        const gain = audioCtx.createGain();
+        gain.gain.value = 0.16;
+
+        src.connect(filter).connect(gain).connect(audioCtx.destination);
+        src.start();
+        crackleSource = src;
+        crackleGain = gain;
+      } catch (e) {}
+    }
+
+    function stopCrackleLoop() {
+      if (crackleSource) {
+        try { crackleSource.stop(); } catch (e) {}
+        crackleSource = null;
+      }
+    }
+
+    function fmtTime(sec) {
+      if (!isFinite(sec) || sec < 0) return "00:00";
+      const m = Math.floor(sec / 60);
+      const s = Math.floor(sec % 60);
+      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
+    }
+
+    const miniModeBtn = document.getElementById("miniModeBtn");
+    const playAllBtn = document.getElementById("playAllBtn");
+    const localAudioBtn = document.getElementById("localAudioBtn");
+    const localAudioInput = document.getElementById("localAudioInput");
+
+    function setPlaybackMode(mode) {
+      playbackMode = mode;
+      document.querySelectorAll("[data-playmode]").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.playmode === mode);
+      });
+      syncPlaybackUI();
+    }
+
+    document.querySelectorAll("[data-playmode]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        playBrassClickSound();
+        setPlaybackMode(btn.dataset.playmode);
+      });
+    });
+
+    // Local full-length audio matching (e.g. "照片 单依纯.mp3", "La Vie En Rose.flac")
+    function normMatchKey(s) {
+      return (s || "").toLowerCase().replace(/\.[^.]+$/, "").replace(/[\s_\-·()（）《》'",.!]/g, "");
+    }
+
+    localAudioBtn.addEventListener("click", () => {
+      playBrassClickSound();
+      localAudioInput.click();
+    });
+
+    localAudioInput.addEventListener("change", () => {
+      const files = Array.from(localAudioInput.files || []);
+      if (!files.length) return;
+      let matched = 0;
+      RECORDS.forEach(rec => {
+        const titleKey = normMatchKey(rec.title.split("(")[0]);
+        const fileKey = normMatchKey(rec.file);
+        const hit = files.find(f => {
+          const fk = normMatchKey(f.name);
+          return fk === fileKey || fk.includes(titleKey) || titleKey.includes(fk);
+        });
+        if (hit) {
+          if (rec.localUrl) URL.revokeObjectURL(rec.localUrl);
+          rec.localUrl = URL.createObjectURL(hit);
+          rec.isFullTrack = true;
+          matched++;
+        }
+      });
+      localAudioBtn.textContent = matched > 0 ? `✓ 已匹配 ${matched} 首完整版` : "未匹配到同名音频";
+      refreshAudioCounts();
+      switchMode(activeMode);
+      syncPlaybackUI();
+    });
+
+    function getTrackSource(rec) {
+      return rec.localUrl || rec.previewUrl;
+    }
+
+    function getTrackTag(rec) {
+      return rec.isFullTrack ? "完整版" : "30s 官方试听";
+    }
+
+    function syncPlaybackUI() {
+      const rec = playingIndex >= 0 ? RECORDS[playingIndex] : null;
+      const modalRec = RECORDS[modalIndex];
+      const modalIsPlaying = (isPlaying && playingIndex === modalIndex);
+      const modeMeta = PLAY_MODE_META[playbackMode];
+
+      miniModeBtn.textContent = modeMeta.miniText;
+
+      turntableBox.classList.toggle("spinning", modalIsPlaying);
+      if (modalRec) {
+        spinToggle.textContent = modalIsPlaying
+          ? "❚❚ 抬起唱针（暂停播放）"
+          : `▶ 落针播放（${getTrackTag(modalRec)}）`;
+      }
+
+      if (rec) {
+        miniPlayer.classList.add("visible");
+        miniDisc.classList.toggle("spinning", isPlaying);
+        miniDiscImg.src = encodeURI('./' + rec.file);
+        miniTitle.textContent = `${rec.id} · ${rec.title}`;
+        if (!inIntermission) {
+          miniSub.textContent = `${rec.previewLabel || rec.artist} · ${getTrackTag(rec)}`;
+        }
+        miniPlayBtn.textContent = (isPlaying || inIntermission) ? "❚❚" : "▶";
+      }
+
+      document.querySelectorAll(".exhibit-card").forEach(card => {
+        const idx = Number(card.dataset.recIndex);
+        const cardRec = RECORDS[idx];
+        const hasAudio = hasAudioSource(cardRec);
+        const active = isPlaying && idx === playingIndex;
+        card.classList.toggle("is-playing", active);
+        card.classList.toggle("no-audio", !hasAudio);
+        const chip = card.querySelector(".play-chip");
+        if (chip) chip.textContent = active ? "❚❚ 正在播放" : (cardRec.isFullTrack ? "▶ 完整播放" : (hasAudio ? "▶ 试听 30s" : "⊘ 暂无音源"));
+      });
+
+      if (modalRec && playingIndex !== modalIndex && !inIntermission) {
+        audioCurTime.textContent = "00:00";
+        audioDurTime.textContent = modalRec.isFullTrack ? "--:--" : "00:30";
+        audioBarFill.style.width = "0%";
+        audioStatus.textContent = modalRec.isFullTrack
+          ? `已加载本地完整版：${modalRec.title}`
+          : (hasAudioSource(modalRec)
+            ? `在线音源：${modalRec.previewLabel}（30s 官方试听）`
+            : "暂无在线音源 · 可点击导入本地完整歌曲，或播放时自动跳至下一首");
+      }
+    }
+
+    function fadeVolumeTo(targetVol, durationMs = 340, token) {
+      const start = performance.now();
+      const fromVol = audioEl.volume;
+      function step(now) {
+        if (token !== playToken || !isPlaying) return;
+        const p = Math.min(1, (now - start) / durationMs);
+        audioEl.volume = fromVol + (targetVol - fromVol) * p;
+        if (p < 1) introFadeRaf = requestAnimationFrame(step);
+      }
+      introFadeRaf = requestAnimationFrame(step);
+    }
+
+    // Soft muted vinyl needle-skip sound when a record has no audio (gentle, never loud)
+    function playUnavailableVinylSound() {
+      if (!sfxEnabled) return;
+      try {
+        ensureAudioCtx();
+        if (!audioCtx) return;
+        const now = audioCtx.currentTime;
+        [0, 0.14].forEach(offset => {
+          const osc = audioCtx.createOscillator();
+          const lp = audioCtx.createBiquadFilter();
+          const g = audioCtx.createGain();
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(165, now + offset);
+          osc.frequency.exponentialRampToValueAtTime(68, now + offset + 0.055);
+          lp.type = "lowpass";
+          lp.frequency.value = 1100;
+          g.gain.setValueAtTime(0.06, now + offset);
+          g.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.065);
+          osc.connect(lp).connect(g).connect(audioCtx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.07);
+        });
+      } catch (e) {}
+    }
+
+    const skipToast = document.getElementById("skipToast");
+    const skipToastText = document.getElementById("skipToastText");
+    const stayHereBtn = document.getElementById("stayHereBtn");
+    let skipTimer = null;
+    let skipToken = 0;
+
+    function cancelAutoSkip() {
+      skipToken++;
+      if (skipTimer) { clearTimeout(skipTimer); skipTimer = null; }
+      skipToast.classList.remove("show");
+    }
+
+    stayHereBtn.addEventListener("click", () => {
+      cancelAutoSkip();
+      playBrassClickSound();
+      audioStatus.textContent = "已留在此唱片 · 可通过顶部「导入完整本地歌曲」补充音源";
+    });
+
+    function findNextPlayableIndex(fromIdx) {
+      for (let step = 1; step <= RECORDS.length; step++) {
+        const candIdx = (fromIdx + step) % RECORDS.length;
+        if (hasAudioSource(RECORDS[candIdx])) return candIdx;
+      }
+      return -1;
+    }
+
+    function handleUnavailableTrack(failedIdx, reasonText) {
+      cancelAutoSkip();
+      stopGramophoneIntro();
+      stopCrackleLoop();
+      isPlaying = false;
+      playingIndex = failedIdx;
+      playUnavailableVinylSound();
+
+      const rec = RECORDS[failedIdx];
+      const nextPlayable = findNextPlayableIndex(failedIdx);
+      const token = ++skipToken;
+
+      if (nextPlayable < 0) {
+        audioStatus.textContent = reasonText || `《${rec.title}》暂无可用音源`;
+        syncPlaybackUI();
+        return;
+      }
+
+      const nextRec = RECORDS[nextPlayable];
+      const msg = `⊘ 《${rec.title}》暂无音源 · 2.2s 后切入《${nextRec.title}》`;
+      skipToastText.textContent = msg;
+      skipToast.classList.add("show");
+      audioStatus.textContent = msg;
+      syncPlaybackUI();
+
+      skipTimer = setTimeout(() => {
+        if (token !== skipToken) return;
+        skipToast.classList.remove("show");
+        if (modalBackdrop.classList.contains("open")) {
+          openModal(nextPlayable, true);
+        }
+        playRecord(nextPlayable);
+      }, 2250);
+    }
+
+    async function fetchPreviewOnDemand(rec) {
+      if (rec.previewUrl) return rec.previewUrl;
+      const term = rec.searchQuery || `${rec.artist} ${rec.title}`;
+      for (const country of ["hk", "us", "tw"]) {
+        try {
+          const res = await fetch(`https://itunes.apple.com/search?term=${encodeURIComponent(term)}&entity=song&country=${country}&limit=3`);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const hit = (data.results || []).find(x => x.previewUrl);
+          if (hit) {
+            rec.previewUrl = hit.previewUrl;
+            rec.previewLabel = `${hit.artistName}《${hit.trackName}》`;
+            refreshAudioCounts();
+            return rec.previewUrl;
+          }
+        } catch (e) {}
+      }
+      return "";
+    }
+
+    async function playRecord(idx) {
+      cancelAutoSkip();
+      const targetIdx = (idx + RECORDS.length) % RECORDS.length;
+      const rec = RECORDS[targetIdx];
+      // Auto-duck gentle Ambient BGM so two tracks never overlap
+      duckBgm();
+      let srcUrl = getTrackSource(rec);
+      if (!srcUrl) {
+        audioStatus.textContent = `正在联网检索音源：${rec.title}…`;
+        srcUrl = await fetchPreviewOnDemand(rec);
+        if (!srcUrl) {
+          handleUnavailableTrack(targetIdx, `暂未找到《${rec.title}》的在线试听源`);
+          return;
+        }
+      }
+
+      const token = ++playToken;
+      const isFreshTrack = (playingIndex !== targetIdx || audioEl.src !== srcUrl || audioEl.ended || audioEl.currentTime < 0.2);
+      const targetVol = Math.max(0.05, Number(volumeSlider.value) || 0.82);
+
+      stopGramophoneIntro();
+      stopCrackleLoop();
+
+      if (playingIndex !== targetIdx || audioEl.src !== srcUrl) {
+        audioEl.src = srcUrl;
+        audioEl.currentTime = 0;
+      }
+      playingIndex = targetIdx;
+      isPlaying = true;
+      inIntro = isFreshTrack;
+
+      if (isFreshTrack) {
+        // ~0.55s crisp gramophone lead-in groove before music swells in
+        playGramophoneIntroSound(0.68);
+        // Start at subtle audible floor 0.12 -> ramp to targetVol so volume never gets stuck at 0
+        audioEl.volume = 0.12;
+        audioStatus.textContent = "留声机落针中…";
+        syncPlaybackUI();
+
+        audioEl.play().then(() => {
+          if (token !== playToken) return;
+          introTimer = setTimeout(() => {
+            if (token !== playToken || !isPlaying) return;
+            inIntro = false;
+            fadeVolumeTo(targetVol, 220, token);
+            startCrackleLoop();
+            audioStatus.textContent = `正在播放：${rec.previewLabel}（${getTrackTag(rec)}）`;
+            syncPlaybackUI();
+          }, 480);
+        }).catch(() => {
+          if (token !== playToken) return;
+          handleUnavailableTrack(targetIdx, `《${rec.title}》音频加载失败`);
+        });
+      } else {
+        playGramophoneIntroSound(0.32);
+        audioEl.volume = targetVol;
+        audioEl.play().then(() => {
+          if (token !== playToken) return;
+          startCrackleLoop();
+          audioStatus.textContent = `正在播放：${rec.previewLabel}（${getTrackTag(rec)}）`;
+          syncPlaybackUI();
+        }).catch(() => {
+          if (token !== playToken) return;
+          handleUnavailableTrack(targetIdx, `《${rec.title}》音频加载失败`);
+        });
+        syncPlaybackUI();
+      }
+    }
+
+    function pausePlayback() {
+      cancelAutoSkip();
+      playToken++;
+      stopGramophoneIntro();
+      audioEl.pause();
+      isPlaying = false;
+      stopCrackleLoop();
+      if (playingIndex === modalIndex) {
+        audioStatus.textContent = "已抬起唱针 · 试听暂停";
+      }
+      syncPlaybackUI();
+      if (typeof scheduleBgmResume === "function") scheduleBgmResume();
+    }
+
+    function togglePlayRecord(idx) {
+      if (playingIndex === idx && (isPlaying || inIntermission)) {
+        pausePlayback();
+      } else {
+        playRecord(idx);
+      }
+    }
+
+    audioEl.addEventListener("timeupdate", () => {
+      if (inIntro) return;
+      const dur = audioEl.duration || 30;
+      const cur = audioEl.currentTime || 0;
+      const pct = Math.min(100, (cur / dur) * 100);
+      miniProgressFill.style.width = pct + "%";
+      if (playingIndex === modalIndex) {
+        audioCurTime.textContent = fmtTime(cur);
+        audioDurTime.textContent = fmtTime(dur);
+        audioBarFill.style.width = pct + "%";
+      }
+    });
+
+    audioEl.addEventListener("ended", () => {
+      isPlaying = false;
+      stopCrackleLoop();
+      playArmLiftSound();
+
+      if (playbackMode === "single") {
+        if (playingIndex === modalIndex) {
+          audioStatus.textContent = "30s 试听结束 · 点击上方按钮可重播";
+        }
+        syncPlaybackUI();
+        return;
+      }
+
+      // Auto-advance after a crisp breathing intermission (1.25s)
+      const token = playToken;
+      const nextIdx = getNextPlayIndex(playingIndex);
+      const nextRec = RECORDS[nextIdx];
+      inIntermission = true;
+      let leftSec = 1.25;
+
+      const updateCountdown = () => {
+        const msg = `曲终抬针留白 · ${leftSec.toFixed(2)}s 后播放《${nextRec.title}》`;
+        miniSub.textContent = msg;
+        if (playingIndex === modalIndex) {
+          audioStatus.textContent = msg;
+          audioBarFill.style.width = "0%";
+          audioCurTime.textContent = "00:00";
+        }
+      };
+
+      updateCountdown();
+      syncPlaybackUI();
+
+      intermissionInterval = setInterval(() => {
+        if (token !== playToken) {
+          clearInterval(intermissionInterval);
+          return;
+        }
+        leftSec = Math.max(0, leftSec - 0.25);
+        updateCountdown();
+      }, 250);
+
+      intermissionTimer = setTimeout(() => {
+        if (token !== playToken) return;
+        clearInterval(intermissionInterval);
+        inIntermission = false;
+        if (modalBackdrop.classList.contains("open")) {
+          openModal(nextIdx, true);
+        }
+        playRecord(nextIdx);
+      }, 1250);
+    });
+
+    audioBar.addEventListener("click", e => {
+      if (playingIndex !== modalIndex || !audioEl.duration) return;
+      const rect = audioBar.getBoundingClientRect();
+      const ratio = Math.max(0, Math.min(1, (e.clientX - rect.left) / rect.width));
+      audioEl.currentTime = ratio * audioEl.duration;
+    });
+
+    volumeSlider.addEventListener("input", () => {
+      if (!inIntro) audioEl.volume = Number(volumeSlider.value);
+    });
+
+    crackleToggle.addEventListener("click", () => {
+      crackleEnabled = !crackleEnabled;
+      crackleToggle.classList.toggle("active", crackleEnabled);
+      crackleToggle.textContent = crackleEnabled ? "✦ 黑胶底噪：开" : "✦ 黑胶底噪：关";
+      if (isPlaying && crackleEnabled) startCrackleLoop();
+      else stopCrackleLoop();
+    });
+
+    miniModeBtn.addEventListener("click", () => {
+      const order = ["auto_all", "auto_wing", "single"];
+      playBrassClickSound();
+      setPlaybackMode(order[(order.indexOf(playbackMode) + 1) % order.length]);
+    });
+    playAllBtn.addEventListener("click", () => {
+      setPlaybackMode(activeFilter === "all" ? "auto_all" : "auto_wing");
+      const list = filteredRecords();
+      const firstIdx = list.length ? RECORDS.indexOf(list[0]) : 0;
+      playRecord(firstIdx);
+    });
+
+    miniPlayBtn.addEventListener("click", () => {
+      if (playingIndex >= 0) togglePlayRecord(playingIndex);
+    });
+    miniPrev.addEventListener("click", () => {
+      if (playingIndex >= 0) playRecord(getPrevPlayIndex(playingIndex));
+    });
+    miniNext.addEventListener("click", () => {
+      if (playingIndex >= 0) playRecord(getNextPlayIndex(playingIndex));
+    });
+    document.getElementById("miniMeta").addEventListener("click", () => {
+      if (playingIndex >= 0) openModal(playingIndex);
+    });
+    document.getElementById("miniClose").addEventListener("click", () => {
+      pausePlayback();
+      miniPlayer.classList.remove("visible");
+    });
+
+    function openModal(idx, isFlip = false) {
+      modalIndex = (idx + RECORDS.length) % RECORDS.length;
+      const rec = RECORDS[modalIndex];
+      const src = encodeURI('./' + rec.file);
+      if (isFlip) playCrateFlipSound();
+      else playSleevePullSound();
+
+      const panel = document.querySelector(".modal-panel");
+      panel.classList.remove("animating");
+      void panel.offsetWidth;
+      panel.classList.add("animating");
+
+      document.getElementById("modalCover").src = src;
+      document.getElementById("modalLabelImg").src = src;
+      document.getElementById("modalVisual").style.setProperty("--modal-glow", hexToGlow(rec.accent, 0.28));
+      document.getElementById("modalCat").textContent = `EXHIBIT NO. ${rec.id} · ARCHIVAL SLEEVE`;
+      document.getElementById("modalTitle").textContent = rec.title;
+      document.getElementById("modalArtist").textContent = rec.artist;
+      document.getElementById("modalNote").textContent = rec.note;
+      document.getElementById("modalWing").textContent = rec.wingName;
+      document.getElementById("modalAlbum").textContent = rec.album;
+      document.getElementById("modalFile").textContent = rec.file;
+      document.getElementById("modalCounter").textContent = `${modalIndex + 1} / ${RECORDS.length}`;
+      document.getElementById("modalPalette").innerHTML = `
+        <span class="palette-chip" style="background:${rec.avg}" title="平均底色 ${rec.avg}"></span>
+        <span style="font-family:var(--mono);font-size:11px;">${rec.avg}</span>
+        <span class="palette-chip" style="background:${rec.accent}" title="点缀色 ${rec.accent}"></span>
+        <span style="font-family:var(--mono);font-size:11px;">${rec.accent}</span>
+      `;
+      modalBackdrop.classList.add("open");
+      syncPlaybackUI();
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove("open");
+    }
+
+    spinToggle.addEventListener("click", () => togglePlayRecord(modalIndex));
+    document.getElementById("modalClose").addEventListener("click", closeModal);
+    modalBackdrop.addEventListener("click", e => { if (e.target === modalBackdrop) closeModal(); });
+    document.getElementById("modalPrev").addEventListener("click", () => {
+      const nextIdx = (modalIndex - 1 + RECORDS.length) % RECORDS.length;
+      openModal(nextIdx, true);
+      if (isPlaying) playRecord(nextIdx);
+    });
+    document.getElementById("modalNext").addEventListener("click", () => {
+      const nextIdx = (modalIndex + 1) % RECORDS.length;
+      openModal(nextIdx, true);
+      if (isPlaying) playRecord(nextIdx);
+    });
+
+    // Touch swipe support for Crate & Modal on mobile
+    function attachSwipe(el, onLeft, onRight) {
+      let sx = 0, sy = 0;
+      el.addEventListener("touchstart", e => {
+        if (e.touches.length !== 1) return;
+        sx = e.touches[0].clientX;
+        sy = e.touches[0].clientY;
+      }, { passive: true });
+      el.addEventListener("touchend", e => {
+        if (e.changedTouches.length !== 1) return;
+        const dx = e.changedTouches[0].clientX - sx;
+        const dy = e.changedTouches[0].clientY - sy;
+        if (Math.abs(dx) > 48 && Math.abs(dx) > Math.abs(dy) * 1.4) {
+          if (dx < 0) onLeft();
+          else onRight();
+        }
+      }, { passive: true });
+    }
+
+    attachSwipe(
+      document.getElementById("crateViewport"),
+      () => { playCrateFlipSound(); crateIndex++; renderCrate(); },
+      () => { playCrateFlipSound(); crateIndex--; renderCrate(); }
+    );
+    attachSwipe(
+      document.querySelector(".modal-panel"),
+      () => {
+        const nextIdx = (modalIndex + 1) % RECORDS.length;
+        openModal(nextIdx, true);
+        if (isPlaying) playRecord(nextIdx);
+      },
+      () => {
+        const nextIdx = (modalIndex - 1 + RECORDS.length) % RECORDS.length;
+        openModal(nextIdx, true);
+        if (isPlaying) playRecord(nextIdx);
+      }
+    );
+    window.addEventListener("resize", () => {
+      if (activeMode === "crate") renderCrate();
+    });
+
+    // Keyboard navigation
+    document.addEventListener("keydown", e => {
+      if (modalBackdrop.classList.contains("open")) {
+        if (e.key === "Escape") closeModal();
+        if (e.key === "ArrowLeft") openModal(modalIndex - 1, true);
+        if (e.key === "ArrowRight") openModal(modalIndex + 1, true);
+        if (e.key === " ") { e.preventDefault(); spinToggle.click(); }
+      } else if (activeMode === "crate") {
+        if (e.key === "ArrowLeft") { playCrateFlipSound(); crateIndex--; renderCrate(); }
+        if (e.key === "ArrowRight") { playCrateFlipSound(); crateIndex++; renderCrate(); }
+      }
+    });
+
+    // Init
+    function renderStream() {
+      const topRow = document.getElementById("streamRowTop");
+      const bottomRow = document.getElementById("streamRowBottom");
+      const topList = RECORDS.filter((_, i) => i % 2 === 0).slice(0, 28);
+      const bottomList = RECORDS.filter((_, i) => i % 2 === 1).slice(0, 28);
+
+      function fillRow(container, list) {
+        container.innerHTML = "";
+        // Duplicate twice for seamless 50% infinite loop
+        [...list, ...list].forEach(rec => {
+          const wrap = document.createElement("div");
+          wrap.className = "stream-thumb-wrap";
+          const thumb = document.createElement("div");
+          thumb.className = "stream-thumb";
+          thumb.style.setProperty("--thumb-glow", hexToGlow(rec.accent, 0.32));
+          thumb.innerHTML = `
+            <img src="${encodeURI('./' + rec.file)}" alt="${rec.title}" loading="lazy" decoding="async" />
+            <span class="stream-tooltip">${rec.title}</span>
+          `;
+          thumb.addEventListener("mouseenter", () => {
+            document.documentElement.style.setProperty("--ambient-color", hexToGlow(rec.accent, 0.2));
+          });
+          thumb.addEventListener("click", () => openModal(RECORDS.indexOf(rec)));
+          wrap.appendChild(thumb);
+          container.appendChild(wrap);
+        });
+      }
+
+      fillRow(topRow, topList);
+      fillRow(bottomRow, bottomList);
+    }
+
+    const streamShowcase = document.getElementById("streamShowcase");
+    const streamPauseBtn = document.getElementById("streamPauseBtn");
+    const streamSpeedBtn = document.getElementById("streamSpeedBtn");
+    let streamFast = false;
+
+    streamPauseBtn.addEventListener("click", () => {
+      const paused = streamShowcase.classList.toggle("paused");
+      streamPauseBtn.textContent = paused ? "▶ 继续流动" : "❚❚ 暂停流动";
+    });
+
+    streamSpeedBtn.addEventListener("click", () => {
+      streamFast = !streamFast;
+      streamShowcase.style.setProperty("--stream-speed", streamFast ? "22s" : "44s");
+      streamShowcase.style.setProperty("--stream-speed-alt", streamFast ? "26s" : "52s");
+      streamSpeedBtn.textContent = streamFast ? "流速：轻快" : "流速：舒缓";
+    });
+
+
+    // Build extended mood pills + wing sub-category pills
+    function renderMoodPills() {
+      const box = document.getElementById("moodPills");
+      const cnt = k => RECORDS.filter(r => r.moods.includes(k)).length;
+      box.innerHTML = '<span class="mood-label">MOOD · 心境</span>'
+        + `<button class="mood-pill ${activeMood === "all" ? "active" : ""}" data-mood="all">全部心境</button>`
+        + MOOD_DEFS.map(m => `<button class="mood-pill ${activeMood === m.key ? "active" : ""}" data-mood="${m.key}">${m.label} (${cnt(m.key)})</button>`).join("")
+        + `<button class="mood-pill ${activeMood === "fav" ? "active" : ""}" data-mood="fav" id="favFilterBtn">♥ 红心私藏 (${favSet.size})</button>`;
+    }
+    function renderSubPills() {
+      const bar = document.getElementById("subBar");
+      const box = document.getElementById("subPills");
+      const wings = activeFilter === "all" ? ["chinese", "jazz", "classical"] : [activeFilter];
+      const defs = wings.flatMap(w => SUB_DEFS[w]);
+      const cnt = k => RECORDS.filter(r => r.sub === k).length;
+      box.innerHTML = '<span class="mood-label">GENRE · 细分</span>'
+        + `<button class="mood-pill ${activeSub === "all" ? "active" : ""}" data-sub="all">全部细分</button>`
+        + defs.map(d => `<button class="mood-pill ${activeSub === d.key ? "active" : ""}" data-sub="${d.key}">${d.label} (${cnt(d.key)})</button>`).join("");
+      bar.style.display = "";
+    }
+    renderMoodPills();
+    renderSubPills();
+    document.getElementById("moodPills").addEventListener("click", e => {
+      const btn = e.target.closest(".mood-pill[data-mood]");
+      if (!btn) return;
+      playBrassClickSound();
+      activeMood = btn.dataset.mood;
+      crateIndex = 0;
+      renderMoodPills();
+      switchMode(activeMode);
+    });
+    document.getElementById("subPills").addEventListener("click", e => {
+      const btn = e.target.closest(".mood-pill[data-sub]");
+      if (!btn) return;
+      playBrassClickSound();
+      activeSub = btn.dataset.sub;
+      crateIndex = 0;
+      renderSubPills();
+      switchMode(activeMode);
+    });
+
+    // (legacy static mood handler, harmless on dynamic pills)
+    document.querySelectorAll("#moodPillsLegacy .mood-pill").forEach(btn => {
+      btn.addEventListener("click", () => {
+        playBrassClickSound();
+        document.querySelectorAll("#moodPills .mood-pill").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeMood = btn.dataset.mood;
+        crateIndex = 0;
+        switchMode(activeMode);
+      });
+    });
+
+    // Blind Vinyl Pick ("今夜盲抽一张")
+    const blindToast = document.getElementById("blindToast");
+    let blindPickBusy = false;
+    document.getElementById("blindPickBtn").addEventListener("click", () => {
+      if (blindPickBusy) return;
+      const pool = filteredRecords();
+      const candidates = pool.length ? pool : RECORDS;
+      blindPickBusy = true;
+
+      let steps = 0;
+      const totalSteps = 6;
+      blindToast.classList.add("show");
+
+      const tick = setInterval(() => {
+        const sample = candidates[Math.floor(Math.random() * candidates.length)];
+        playCrateFlipSound();
+        blindToast.textContent = `🎲 正在翻阅唱片架… NO.${sample.id} 《${sample.title}》`;
+        steps++;
+        if (steps >= totalSteps) {
+          clearInterval(tick);
+          const chosen = candidates[Math.floor(Math.random() * candidates.length)];
+          const chosenIdx = RECORDS.indexOf(chosen);
+          blindToast.textContent = `✦ 今夜为你抽出：NO.${chosen.id} 《${chosen.title}》 · ${chosen.scene}`;
+          openModal(chosenIdx, true);
+          playRecord(chosenIdx);
+          setTimeout(() => {
+            blindToast.classList.remove("show");
+            blindPickBusy = false;
+          }, 2600);
+        }
+      }, 95);
+    });
+
+    // Ambient Salon BGM Engine (random gentle classical/jazz loop on entry)
+    const BGM_STORAGE_KEY = "chris_vinyl_bgm_enabled_v1";
+    const BGM_IDS = ["21", "12", "13", "20", "067", "068", "072", "073", "077", "082", "083", "087", "091", "101", "105", "113"];
+    const BGM_POOL = RECORDS.filter(r => BGM_IDS.includes(r.id) && r.previewUrl);
+    const bgmAudio = new Audio();
+    bgmAudio.preload = "none";
+    bgmAudio.volume = 0;
+
+    let bgmEnabled = localStorage.getItem(BGM_STORAGE_KEY) !== "false";
+    let bgmPlaying = false;
+    let bgmWaitingGesture = false;
+    let bgmCurRec = null;
+    let bgmFadeRaf = null;
+    const BGM_TARGET_VOL = 0.22;
+
+    const bgmToggleBtn = document.getElementById("bgmToggleBtn");
+    const bgmNextBtn = document.getElementById("bgmNextBtn");
+
+    function updateBgmUI() {
+      if (!bgmEnabled) {
+        bgmToggleBtn.classList.remove("waiting");
+        bgmToggleBtn.textContent = "🔇 背景乐：关";
+      } else if (bgmWaitingGesture) {
+        bgmToggleBtn.classList.add("waiting");
+        bgmToggleBtn.textContent = "🎵 轻触开启背景乐";
+      } else if (bgmPlaying && bgmCurRec) {
+        bgmToggleBtn.classList.remove("waiting");
+        bgmToggleBtn.textContent = `🎵 背景乐：${bgmCurRec.title}`;
+      } else {
+        bgmToggleBtn.classList.remove("waiting");
+        bgmToggleBtn.textContent = "🎵 背景乐：开";
+      }
+    }
+
+    function fadeBgmTo(target, durationMs = 700, onDone) {
+      if (bgmFadeRaf) cancelAnimationFrame(bgmFadeRaf);
+      const start = performance.now();
+      const from = bgmAudio.volume;
+      function step(now) {
+        const p = Math.min(1, (now - start) / durationMs);
+        bgmAudio.volume = Math.max(0, Math.min(1, from + (target - from) * p));
+        if (p < 1) bgmFadeRaf = requestAnimationFrame(step);
+        else if (onDone) onDone();
+      }
+      bgmFadeRaf = requestAnimationFrame(step);
+    }
+
+    function pickRandomBgm() {
+      if (!BGM_POOL.length) return null;
+      if (BGM_POOL.length === 1) return BGM_POOL[0];
+      let next;
+      do {
+        next = BGM_POOL[Math.floor(Math.random() * BGM_POOL.length)];
+      } while (bgmCurRec && next.id === bgmCurRec.id);
+      return next;
+    }
+
+    function startBgm(forceNew = false) {
+      clearTimeout(bgmResumeTimer);
+      if (!bgmEnabled || isPlaying || inIntermission) return;
+      if (!bgmCurRec || forceNew) bgmCurRec = pickRandomBgm();
+      if (!bgmCurRec) return;
+
+      if (bgmAudio.src !== bgmCurRec.previewUrl) {
+        bgmAudio.src = bgmCurRec.previewUrl;
+      }
+      bgmAudio.volume = 0;
+      bgmAudio.play().then(() => {
+        bgmPlaying = true;
+        bgmWaitingGesture = false;
+        fadeBgmTo(BGM_TARGET_VOL, 1100);
+        updateBgmUI();
+      }).catch(() => {
+        bgmPlaying = false;
+        bgmWaitingGesture = true;
+        updateBgmUI();
+      });
+    }
+
+    var bgmResumeTimer = null;
+    function scheduleBgmResume() {
+      clearTimeout(bgmResumeTimer);
+      bgmResumeTimer = setTimeout(() => {
+        if (bgmEnabled && !isPlaying && !inIntermission && !bgmPlaying) startBgm(false);
+      }, 5000);
+    }
+
+    function duckBgm() {
+      clearTimeout(bgmResumeTimer);
+      if (!bgmPlaying && !bgmWaitingGesture) return;
+      bgmWaitingGesture = false;
+      fadeBgmTo(0, 220, () => {
+        bgmAudio.pause();
+        bgmPlaying = false;
+        updateBgmUI();
+      });
+    }
+
+    bgmAudio.addEventListener("ended", () => {
+      if (!bgmEnabled || isPlaying) return;
+      setTimeout(() => {
+        if (bgmEnabled && !isPlaying) startBgm(true);
+      }, 900);
+    });
+
+    bgmToggleBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      bgmEnabled = !bgmEnabled;
+      try { localStorage.setItem(BGM_STORAGE_KEY, String(bgmEnabled)); } catch (err) {}
+      playBrassClickSound();
+      if (bgmEnabled) {
+        if (isPlaying) pausePlayback();
+        startBgm(!bgmCurRec);
+      } else {
+        duckBgm();
+      }
+      updateBgmUI();
+    });
+
+    bgmNextBtn.addEventListener("click", e => {
+      e.stopPropagation();
+      playBrassClickSound();
+      if (!bgmEnabled) {
+        bgmEnabled = true;
+        try { localStorage.setItem(BGM_STORAGE_KEY, "true"); } catch (err) {}
+      }
+      if (isPlaying) pausePlayback();
+      startBgm(true);
+    });
+
+    // Unlock BGM on first user gesture if browser blocked initial autoplay
+    function unlockBgmOnGesture() {
+      if (bgmEnabled && bgmWaitingGesture && !isPlaying) {
+        startBgm(false);
+      }
+    }
+    window.addEventListener("pointerdown", unlockBgmOnGesture, { once: true, passive: true });
+
+    // Search, Density, Crate Slider & Back-to-Top
+    const searchInput = document.getElementById("searchInput");
+    const searchClear = document.getElementById("searchClear");
+    let searchTimer = null;
+    searchInput.addEventListener("input", () => {
+      searchClear.classList.toggle("visible", Boolean(searchInput.value));
+      clearTimeout(searchTimer);
+      searchTimer = setTimeout(() => {
+        searchQueryText = searchInput.value;
+        crateIndex = 0;
+        switchMode(activeMode);
+      }, 120);
+    });
+    searchClear.addEventListener("click", () => {
+      searchInput.value = "";
+      searchClear.classList.remove("visible");
+      searchQueryText = "";
+      crateIndex = 0;
+      switchMode(activeMode);
+    });
+
+    const densityToggle = document.getElementById("densityToggle");
+    densityToggle.addEventListener("click", () => {
+      playBrassClickSound();
+      compactGrid = !compactGrid;
+      densityToggle.classList.toggle("active", compactGrid);
+      densityToggle.textContent = compactGrid ? "⊞ 宽敞展厅" : "⊞ 紧凑墙";
+      document.querySelectorAll(".gallery-grid").forEach(g => g.classList.toggle("compact", compactGrid));
+    });
+
+    document.getElementById("crateSlider").addEventListener("input", e => {
+      crateIndex = Number(e.target.value);
+      renderCrate();
+    });
+
+    const backToTopBtn = document.getElementById("backToTop");
+    window.addEventListener("scroll", () => {
+      backToTopBtn.classList.toggle("visible", window.scrollY > 520);
+    }, { passive: true });
+    backToTopBtn.addEventListener("click", () => {
+      playBrassClickSound();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+
+    // Audio availability filter pills
+    document.querySelectorAll("[data-audiofilter]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        playBrassClickSound();
+        document.querySelectorAll("[data-audiofilter]").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeAudioFilter = btn.dataset.audiofilter;
+        crateIndex = 0;
+        switchMode(activeMode);
+      });
+    });
+
+    saveFavs();
+    refreshAudioCounts();
+    renderArtistPills();
+    renderStream();
+    renderGallery();
+    updateBgmUI();
+    if (bgmEnabled) startBgm(true);
+  </script>
+</body>
+</html>
