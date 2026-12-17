@@ -2394,9 +2394,7 @@
       { key: "cinematic", label: "🎬 电影史诗" },
       { key: "nostalgia", label: "🎞️ 怀旧微醺" },
       { key: "rain", label: "🌧️ 雨天窗边" },
-      { key: "drive", label: "🚗 夜路兜风" },
-      { key: "sweet", label: "💗 心动恋爱" },
-      { key: "focus", label: "📖 专注阅读" }
+      { key: "sweet", label: "💗 心动恋爱" }
     ];
     const EXTRA_MOODS = {
       rain: "006 062 073 075 021 070 026 036 082 083 064 067 025 056 107",
@@ -3866,8 +3864,8 @@
     function renderSubPills() {
       const bar = document.getElementById("subBar");
       const box = document.getElementById("subPills");
-      const wings = activeFilter === "all" ? ["chinese", "jazz", "classical"] : [activeFilter];
-      const defs = wings.flatMap(w => SUB_DEFS[w]);
+      if (activeFilter === "all") { bar.style.display = "none"; return; }
+      const defs = SUB_DEFS[activeFilter] || [];
       const cnt = k => RECORDS.filter(r => r.sub === k).length;
       box.innerHTML = '<span class="mood-label">GENRE · 细分</span>'
         + `<button class="mood-pill ${activeSub === "all" ? "active" : ""}" data-sub="all">全部细分</button>`
