@@ -71,7 +71,6 @@
                 <a href="#research" class="nav-link">Research</a>
                 <a href="#publications" class="nav-link">Publications</a>
                 <a href="#experience" class="nav-link">Experience</a>
-                <a href="#blog" class="nav-link">Blog</a>
                 <a href="#contact" class="nav-link">Contact</a>
             </nav>
             <div class="nav-actions">
@@ -355,9 +354,9 @@
                                 <h3 class="agenda-pillar-title">Evaluation-First Benchmarking</h3>
                             </div>
                             <ul class="agenda-points">
-                                <li><strong>Bottleneck:</strong> Random splits and aggregated metrics inflate apparent performance via sequence leakage and shared-response shortcuts.</li>
-                                <li><strong>Approach:</strong> <strong>PepSpecBench</strong> (<em>NeurIPS 2026 D&amp;B</em>) unifies 6 MS/MS model families in a 234-dim fragment-ion space with sequence-disjoint splits; <strong>AmbiModBench</strong> (<em>arXiv</em>) decomposes single-cell perturbation prediction beyond shared responses.</li>
-                                <li><strong>Key Result:</strong> Uncovered 15–20% leakage-induced inflation, widespread metadata-insensitivity, and re-ranked leaderboards under physical distribution shifts.</li>
+                                <li><strong>Bottleneck:</strong> Random splits, shared-response shortcuts, and marginal metrics (e.g., Energy/Wasserstein <em>W</em><sub>1</sub> invariant to gene shuffling) obscure whether biological ML models learn target-specific signal.</li>
+                                <li><strong>Approach:</strong> <strong>PepSpecBench</strong> (<em>NeurIPS 2026 D&amp;B</em>) unifies 6 MS/MS model families in a 234-dim fragment-ion space with sequence-disjoint splits; <strong>AmbiModBench</strong> (<em>arXiv</em>) pairs every score with a split-matched training-mean contrast, a gene-coordinate permutation screen, and an ambiguity-modulus coverage bound across K562, RPE1, and Norman.</li>
+                                <li><strong>Key Result:</strong> Uncovered 15–20% leakage inflation and metadata-insensitivity in MS/MS prediction, and isolated a reproducible <strong>+2.31 pp</strong> [1.45, 3.18] target-specific directional gain on RPE1 across six splits.</li>
                             </ul>
                             <div class="agenda-dual-visual">
                                 <figure class="agenda-fig">
@@ -385,7 +384,7 @@
                             </div>
                             <ul class="agenda-points">
                                 <li><strong>Bottleneck:</strong> Inferred GRNs remain static or motif-bound, while black-box perturbation predictors extrapolate poorly to unseen regulators and cell contexts.</li>
-                                <li><strong>Approach:</strong> <strong>PerturboCast</strong> (preprinted as <em>VitaGRN</em> on <em>bioRxiv</em>) builds a perturbation-free signed virtual GRN combining sequence ISM (14 TFs), PPI routing (978 source regulators; 246,536 edges), and ProTrek structure priors with uncertainty tracking structural novelty.</li>
+                                <li><strong>Approach:</strong> <strong>PerturboCast</strong> (preprinted as <em>VitaGRN</em> on <em>bioRxiv</em>) builds a perturbation-free signed virtual GRN combining sequence ISM (14 TFs), PPI routing (978 source regulators; 246,536 edges), and ProTrek structure priors with uncertainty tracking structural novelty, paired with an uncertainty-guided agent workflow for perturbation prioritization.</li>
                                 <li><strong>Key Result:</strong> Ranked 1st among 22 GRN methods on withheld binding topology, outperformed 8 predictors across 218 held-out regulators, transferred zero-shot K562&rarr;RPE1 without retraining, and captured <em>EIF2B2</em>/<em>RPL13</em> knockdown stress responses.</li>
                             </ul>
                             <figure class="agenda-fig agenda-fig-single">
@@ -406,11 +405,12 @@
                             </div>
                             <ul class="agenda-points">
                                 <li><strong>Bottleneck:</strong> DIA-MS proteomics suffers from structured missing-not-at-random (MNAR) dropouts and heterogeneous instrument shifts that break naive imputation and prediction.</li>
-                                <li><strong>Approach:</strong> <strong>PRISM / JINGWEI</strong> pairs intensity-dependent MNAR masking with dual architectures (dilated DCAE, bilinear DMF) and a Gaussian copula digital twin across 94 DIA-MS runs (8,040 proteins); <strong>FlexMS</strong> (<em>AAAI 2027 AI2ASE Workshop</em>) and reference-guided test-time specialization improve transferable spectrum modeling.</li>
-                                <li><strong>Key Result:</strong> Reduced imputation MSE by up to 12.2% (ARI = 0.830) with statistically validated ground-truth fidelity (KS &amp; <em>t</em>-tests, <em>p</em> &gt; 0.05).</li>
+                                <li><strong>Approach:</strong> <strong>PRISM / JINGWEI</strong> (under review at <em>Molecular &amp; Cellular Proteomics</em>) pairs intensity-adaptive MNAR masking with dual architectures (DCAE, DMF) across 6 real-world cohorts (up to 16,233 samples) and a Gaussian copula synthetic benchmark (94 DIA-MS runs, 8,040 proteins); <strong>FlexMS</strong> (<em>AAAI 2027 AI2ASE Workshop</em>) and test-time specialization improve transferable spectrum prediction.</li>
+                                <li><strong>Key Result:</strong> Reduced imputation MSE by up to 12.2% (ARI = 0.830), improved clinical classification AUC across 3 cohorts, and verified synthetic benchmark fidelity (KS &amp; <em>t</em>-tests, <em>p</em> &gt; 0.05).</li>
                             </ul>
                             <div class="research-article-links">
                                 <a href="https://www.researchsquare.com/article/rs-7480159/v1" target="_blank" rel="noopener" class="btn btn-sm btn-outline"><i class="fa-solid fa-link"></i> PRISM Preprint</a>
+                                <a href="https://github.com/guomics-lab/JINGWEI" target="_blank" rel="noopener" class="btn btn-sm btn-outline"><i class="fa-brands fa-github"></i> JINGWEI Code</a>
                                 <a href="https://arxiv.org/abs/2602.22822" target="_blank" rel="noopener" class="btn btn-sm btn-outline"><i class="fa-solid fa-link"></i> FlexMS (AAAI 2027 WS)</a>
                                 <a href="https://arxiv.org/abs/2609.35649" target="_blank" rel="noopener" class="btn btn-sm btn-outline"><i class="fa-solid fa-link"></i> Test-Time Specialization</a>
                             </div>
@@ -446,9 +446,9 @@
                                 <h3 class="agenda-pillar-title">评测优先的基准体系</h3>
                             </div>
                             <ul class="agenda-points">
-                                <li><strong>核心瓶颈：</strong>随机划分与汇总指标容易因序列泄漏和“共享响应”捷径而虚高模型表现。</li>
-                                <li><strong>研究方法：</strong><strong>PepSpecBench</strong>（<em>NeurIPS 2026 D&amp;B</em>）在 234 维碎片离子空间中统一 6 类质谱预测模型并实施序列不交集划分；<strong>AmbiModBench</strong>（<em>arXiv</em>）拆解单细胞扰动预测中的共享响应假象。</li>
-                                <li><strong>主要结果：</strong>揭示 15–20% 的泄漏虚高与普遍的元数据不敏感性，并在物理分布偏移下重排排行榜。</li>
+                                <li><strong>核心瓶颈：</strong>随机划分、共享响应捷径以及对基因打乱完全不变的边际指标（如 Energy / Wasserstein <em>W</em><sub>1</sub>），掩盖了模型是否真正学到靶点特异性信号。</li>
+                                <li><strong>研究方法：</strong><strong>PepSpecBench</strong>（<em>NeurIPS 2026 D&amp;B</em>）在 234 维碎片离子空间中统一 6 类质谱模型并实施序列不交集划分；<strong>AmbiModBench</strong>（<em>arXiv</em>）跨 K562、RPE1 与 Norman 构建三元协议（同划分训练均值配对对比、基因置换检验与歧义模量覆盖界）。</li>
+                                <li><strong>主要结果：</strong>揭示质谱预测中 15–20% 的泄漏虚高与元数据不敏感性，并在 RPE1 6 个划分上分离出可复现的 <strong>+2.31 pp</strong> [1.45, 3.18] 靶点特异性方向增益。</li>
                             </ul>
                             <div class="agenda-dual-visual">
                                 <figure class="agenda-fig">
@@ -476,7 +476,7 @@
                             </div>
                             <ul class="agenda-points">
                                 <li><strong>核心瓶颈：</strong>传统 GRN 静态且受限于已知 motif，黑箱扰动模型难以泛化到未见调控因子与跨细胞系场景。</li>
-                                <li><strong>研究方法：</strong><strong>PerturboCast</strong>（<em>bioRxiv</em> 预印本 <em>VitaGRN</em>）仅用无扰动信息构建带符号虚拟调控网络（ISM 14 TFs &rarr; PPI 路由 978 源调控因子、246,536 条边 &rarr; ProTrek 蛋白结构零样本先验与不确定性估计）。</li>
+                                <li><strong>研究方法：</strong><strong>PerturboCast</strong>（<em>bioRxiv</em> 预印本 <em>VitaGRN</em>）仅用无扰动信息构建带符号虚拟调控网络（ISM 14 TFs &rarr; PPI 路由 978 源调控因子、246,536 条边 &rarr; ProTrek 蛋白结构零样本先验与不确定性估计），并配套面向不确定性引导的扰动优先级排序智能体模块。</li>
                                 <li><strong>主要结果：</strong>在 22 种 GRN 方法中排名第 1，在 218 个留出调控因子上超越 8 种预测模型，实现 K562&rarr;RPE1 零样本跨细胞系迁移，并捕捉 <em>EIF2B2</em>/<em>RPL13</em> 敲低应激响应。</li>
                             </ul>
                             <figure class="agenda-fig agenda-fig-single">
@@ -497,11 +497,12 @@
                             </div>
                             <ul class="agenda-points">
                                 <li><strong>核心瓶颈：</strong>DIA-MS 数据存在结构化非随机缺失（MNAR）与跨仪器分布偏移，破坏传统插补与预测。</li>
-                                <li><strong>研究方法：</strong><strong>PRISM / JINGWEI</strong> 将强度依赖 MNAR 建模与双架构（膨胀 DCAE、双线性 DMF）及 94 次 DIA-MS（8,040 蛋白）高斯 Copula 数字孪生结合；<strong>FlexMS</strong>（<em>AAAI 2027 AI2ASE Workshop</em>）与参考引导测试时特化进一步提升跨分布质谱预测。</li>
-                                <li><strong>主要结果：</strong>插补 MSE 最高降低 12.2%（ARI = 0.830），数字孪生通过 KS 与 <em>t</em> 检验（<em>p</em> &gt; 0.05）。</li>
+                                <li><strong>研究方法：</strong><strong>PRISM / JINGWEI</strong>（<em>Molecular &amp; Cellular Proteomics</em> 在投）在 6 个真实队列（最高 16,233 样本）与高斯 Copula 合成基准（94 次 DIA-MS、8,040 蛋白）上结合强度自适应 MNAR 掩码与双架构（DCAE、DMF）；<strong>FlexMS</strong>（<em>AAAI 2027 AI2ASE Workshop</em>）与测试时特化提升跨分布质谱预测。</li>
+                                <li><strong>主要结果：</strong>插补 MSE 最高降低 12.2%（ARI = 0.830），提升 3 个临床队列分类 AUC，合成基准通过 KS 与 <em>t</em> 检验（<em>p</em> &gt; 0.05）。</li>
                             </ul>
                             <div class="research-article-links">
                                 <a href="https://www.researchsquare.com/article/rs-7480159/v1" target="_blank" rel="noopener" class="btn btn-sm btn-outline"><i class="fa-solid fa-link"></i> PRISM 预印本</a>
+                                <a href="https://github.com/guomics-lab/JINGWEI" target="_blank" rel="noopener" class="btn btn-sm btn-outline"><i class="fa-brands fa-github"></i> JINGWEI 代码</a>
                                 <a href="https://arxiv.org/abs/2602.22822" target="_blank" rel="noopener" class="btn btn-sm btn-outline"><i class="fa-solid fa-link"></i> FlexMS (AAAI 2027 WS)</a>
                                 <a href="https://arxiv.org/abs/2609.35649" target="_blank" rel="noopener" class="btn btn-sm btn-outline"><i class="fa-solid fa-link"></i> 测试时特化</a>
                             </div>
@@ -741,9 +742,10 @@
                                     </div>
                                     <h4 class="pub-row-title"><a href="https://www.researchsquare.com/article/rs-7480159/v1" target="_blank" rel="noopener">PRISM: A Proteomics Robust Imputation Framework for Structure-aware Modeling of Missingness</a></h4>
                                     <p class="pub-row-authors">Zhaoxing Li, <span class="me-highlight">Zhiwen Yang</span>, Yi Chen, <a href="https://en.westlake.edu.cn/faculty/tiannan-guo.html" target="_blank" rel="noopener">Tiannan Guo</a></p>
-                                    <p class="pub-row-meta"><em>Research Square</em>, 2025. Preprint.</p>
+                                    <p class="pub-row-meta"><em>Research Square</em>, 2025 (Extended as <em>JINGWEI</em>, under review at <em>Molecular &amp; Cellular Proteomics</em>).</p>
                                     <div class="pub-row-links">
-                                        <a href="https://www.researchsquare.com/article/rs-7480159/v1" target="_blank" class="pub-res-link">Preprint</a>
+                                        <a href="https://www.researchsquare.com/article/rs-7480159/v1" target="_blank" rel="noopener" class="pub-res-link">Preprint</a>
+                                        <a href="https://github.com/guomics-lab/JINGWEI" target="_blank" rel="noopener" class="pub-res-link">Code</a>
                                         <button class="pub-res-link btn-bibtex-toggle" data-target="bib-prism">BibTeX</button>
                                     </div>
                                     <div class="bibtex-panel" id="bib-prism" style="display: none;">
@@ -1061,196 +1063,6 @@
         </div>
 
         <!-- ========================================== -->
-        <!-- TAB: BLOG & DISCUSSION (个人博客与讨论) -->
-        <!-- ========================================== -->
-        <div class="page-tab" id="tab-blog" style="display: none;">
-            <section class="section-padding">
-                <div class="container blog-container">
-                    <div class="bio-header-container animate-on-scroll">
-                        <h2 class="section-title">Blog</h2>
-                        <div class="bio-toggle">
-                            <button class="bio-btn active" data-lang="en">EN</button>
-                            <button class="bio-btn" data-lang="zh">中</button>
-                        </div>
-                    </div>
-                    
-                    <!-- PNAS Style Issue Header -->
-                    <div class="pnas-issue-header animate-on-scroll">
-                        <span class="pnas-issue-vol">Academic Insights &amp; Perspectives</span>
-                        <span class="pnas-issue-date">July 2026</span>
-                    </div>
-
-                    <div class="pnas-cover-section animate-on-scroll">
-                        <!-- Left Column: Cover Mock -->
-                        <div class="pnas-cover-col">
-                            <div class="journal-cover-mock">
-                                <div class="cover-journal-name">PERSPECTIVES</div>
-                                <div class="cover-art-container">
-                                    <svg viewBox="0 0 100 100" class="cover-svg-graphic">
-                                        <circle cx="50" cy="50" r="35" stroke="rgba(8, 145, 178, 0.4)" stroke-width="1.5" fill="none"/>
-                                        <circle cx="50" cy="50" r="20" stroke="rgba(168, 85, 247, 0.4)" stroke-width="1.5" fill="none"/>
-                                        <line x1="15" y1="50" x2="85" y2="50" stroke="var(--border-color)" stroke-dasharray="2" opacity="0.3"/>
-                                        <line x1="50" y1="15" x2="50" y2="85" stroke="var(--border-color)" stroke-dasharray="2" opacity="0.3"/>
-                                        <circle cx="30" cy="30" r="4.5" fill="var(--accent-cyan)"/>
-                                        <circle cx="70" cy="30" r="4.5" fill="var(--accent-purple)"/>
-                                        <circle cx="70" cy="70" r="4.5" fill="var(--accent-cyan)"/>
-                                        <circle cx="30" cy="70" r="4.5" fill="var(--accent-purple)"/>
-                                        <path d="M 30,30 Q 50,15 70,30" stroke="rgba(255,255,255,0.7)" stroke-width="1" fill="none"/>
-                                        <path d="M 30,70 Q 50,85 70,70" stroke="rgba(255,255,255,0.7)" stroke-width="1" fill="none"/>
-                                        <path d="M 30,30 Q 15,50 30,70" stroke="rgba(255,255,255,0.7)" stroke-width="1" fill="none"/>
-                                        <path d="M 70,30 Q 85,50 70,70" stroke="rgba(255,255,255,0.7)" stroke-width="1" fill="none"/>
-                                    </svg>
-                                </div>
-                                <div class="cover-journal-issue">AI for Science & Computational Biology</div>
-                                <div class="cover-journal-date">zwyang2004.github.io</div>
-                            </div>
-                        </div>
-                        
-                        <!-- Right Column: Commentary List -->
-                        <div class="pnas-cover-articles">
-                            <h3 class="pnas-sec-title">RESEARCH COMMENTARY</h3>
-                            <div id="pnas-commentaries-list" class="pnas-articles-list">
-                                <!-- Rendered dynamically by main.js -->
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Lower Sections: Thoughts & Musings -->
-                    <div class="pnas-lower-grid animate-on-scroll" style="grid-template-columns: 1fr;">
-                        <!-- Thoughts & Musings -->
-                        <div class="pnas-trending-col">
-                            <h3 class="pnas-sec-title">THOUGHTS &amp; MUSINGS</h3>
-                            <div id="pnas-trending-list" class="pnas-articles-list">
-                                <!-- Rendered dynamically by main.js -->
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- ========================================== -->
-        <!-- TAB: ACADEMIC ARTICLE READER (Nature/PNAS Style) -->
-        <!-- ========================================== -->
-        <div class="page-tab" id="tab-blog-post" style="display: none;">
-            <section class="section-padding">
-                <div class="container academic-reader-container">
-                    <!-- Back Button & Breadcrumbs -->
-                    <div class="reader-nav">
-                        <a href="#blog" class="btn-back-blog">
-                            <i class="fa-solid fa-arrow-left"></i>
-                            <span class="lang-en">Back to Articles</span>
-                            <span class="lang-zh" style="display:none;">返回文章列表</span>
-                        </a>
-                        <span class="reader-breadcrumb">/ Commentary</span>
-                    </div>
-
-                    <!-- Article Layout Wrapper -->
-                    <div class="academic-article-layout">
-                        <!-- Floating Toolbar (Left Column on wide screens) -->
-                        <div class="academic-sidebar">
-                            <div class="sidebar-sticky-box">
-                                <div class="sidebar-meta-item">
-                                    <span class="meta-label">SECTION</span>
-                                    <span class="meta-value" id="paper-sector-field">Commentary</span>
-                                </div>
-                                <div class="sidebar-actions">
-                                    <button class="sidebar-action-btn btn-share-site" title="Share link">
-                                        <i class="fa-solid fa-share-nodes"></i> Share
-                                    </button>
-                                    <a href="#feedback-section" class="sidebar-action-btn scroll-to-feedback" title="Write a comment" style="text-decoration: none;">
-                                        <i class="fa-solid fa-comments"></i> Comment
-                                    </a>
-                                </div>
-                                <!-- PNAS-style Table of Contents -->
-                                <nav class="pnas-toc" id="paper-toc-field">
-                                    <a href="#sec-significance" class="pnas-toc-item">Significance</a>
-                                    <a href="#sec-abstract" class="pnas-toc-item">Abstract</a>
-                                    <a href="#sec-results" class="pnas-toc-item">Results &amp; Detail</a>
-                                    <a href="#sec-references" class="pnas-toc-item">References</a>
-                                    <a href="#feedback-section" class="pnas-toc-item">Commentary</a>
-                                </nav>
-                            </div>
-                        </div>
-
-                        <!-- Main Paper Body (Right Column) -->
-                        <div class="academic-main animate-on-scroll">
-                            <!-- Paper Header -->
-                            <header class="paper-header">
-                                <div class="paper-category">RESEARCH COMMENTARY</div>
-                                <h1 class="paper-title" id="paper-title-field"></h1>
-
-                                <div class="pnas-paper-metrics-row">
-                                    <div class="paper-metadata">
-                                        <span class="paper-meta-date"><i class="fa-regular fa-calendar"></i> <span id="paper-date-field"></span></span>
-                                        <span class="paper-meta-read"><i class="fa-regular fa-clock"></i> <span id="paper-read-field"></span></span>
-                                    </div>
-                                </div>
-                            </header>
-
-                            <!-- Paper Content (Serif font, high line-height, elegant styling) -->
-                            <article class="paper-content" id="paper-content-field">
-                                <!-- Populated dynamically by JS -->
-                            </article>
-
-                            <!-- Comment & Feedback Section at the bottom of the article -->
-                            <section id="feedback-section" class="paper-feedback-section">
-                                <div class="feedback-divider"></div>
-                                <h3 class="feedback-title">
-                                    <span class="lang-en"><i class="fa-solid fa-envelope-open-text"></i> Submit Academic Commentary / Feedback</span>
-                                    <span class="lang-zh" style="display:none;"><i class="fa-solid fa-envelope-open-text"></i> 提交学术探讨/私密反馈意见</span>
-                                </h3>
-                                <p class="feedback-intro">
-                                    <span class="lang-en">Do you have comments, suggestions, or potential collaboration proposals regarding this article? Send a direct message to the author. Your message remains private.</span>
-                                    <span class="lang-zh" style="display:none;">您对本文有什么学术看法、疑问或潜在合作构想？欢迎通过表单向作者发送私密留言，留言信息直接送达邮箱。</span>
-                                </p>
-                                
-                                <form id="paper-feedback-form">
-                                    <div class="form-row-2">
-                                        <div class="form-group">
-                                            <label for="paper-feedback-name" class="form-label">
-                                                <span class="lang-en">Your Name</span>
-                                                <span class="lang-zh" style="display:none;">您的姓名 / 署名</span>
-                                            </label>
-                                            <input type="text" id="paper-feedback-name" class="form-input" placeholder="e.g., Dr. Smith" required>
-                                        </div>
-                                        <div class="form-group">
-                                            <label for="paper-feedback-email" class="form-label">
-                                                <span class="lang-en">Your Email</span>
-                                                <span class="lang-zh" style="display:none;">您的电子邮箱 (方便回复)</span>
-                                            </label>
-                                            <input type="email" id="paper-feedback-email" class="form-input" placeholder="e.g., smith@univ.edu" required>
-                                        </div>
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="paper-feedback-role" class="form-label">
-                                            <span class="lang-en">Affiliation / Institution</span>
-                                            <span class="lang-zh" style="display:none;">工作单位 / 学术身份 (可选)</span>
-                                        </label>
-                                        <input type="text" id="paper-feedback-role" class="form-input" placeholder="e.g., HKUST / PostDoc (Optional)">
-                                    </div>
-                                    <div class="form-group">
-                                        <label for="paper-feedback-content" class="form-label">
-                                            <span class="lang-en">Commentary Content</span>
-                                            <span class="lang-zh" style="display:none;">讨论观点与反馈内容</span>
-                                        </label>
-                                        <textarea id="paper-feedback-content" class="form-textarea" placeholder="Type your academic thoughts or feedback here..." required></textarea>
-                                    </div>
-                                    <button type="submit" class="btn btn-pill" style="border: none; background: var(--accent-purple); color: #ffffff; width: 100%; justify-content: center; margin-top: 1.2rem; cursor: pointer; box-shadow: 0 4px 12px var(--accent-purple-glow);">
-                                        <i class="fa-solid fa-paper-plane"></i> 
-                                        <span class="lang-en">Submit Commentary</span>
-                                        <span class="lang-zh" style="display:none;">提交学术评论</span>
-                                    </button>
-                                </form>
-                                <div id="paper-feedback-message" style="margin-top: 1rem; display: none; padding: 0.8rem; border-radius: 8px; font-size: 0.9rem; font-weight: 500;"></div>
-                            </section>
-                        </div>
-                    </div>
-                </div>
-            </section>
-        </div>
-
-        <!-- ========================================== -->
         <!-- TAB: CONTACT -->
         <!-- ========================================== -->
         <div class="page-tab" id="tab-contact" style="display: none;">
@@ -1329,7 +1141,6 @@
                     <a href="#research">Research</a>
                     <a href="#publications">Publications</a>
                     <a href="#experience">Experience</a>
-                    <a href="#blog">Blog</a>
                     <a href="#contact">Contact</a>
                 </div>
                 <div class="footer-contact">
