@@ -5747,10 +5747,11 @@ html.dark-mode .section-title::after {
    (Inspired by Kexin Huang, Sheng Mao, Jure Leskovec)
    ========================================== */
 .bio-questions-label {
-    margin: 0.9rem 0 0.4rem;
-    font-size: 0.95rem;
-    font-weight: 600;
-    color: var(--text-primary);
+    margin: 0.9rem 0 0.5rem;
+    font-size: 0.96rem;
+    font-weight: 400;
+    line-height: 1.65;
+    color: var(--text-secondary);
 }
 
 .bio-questions {
