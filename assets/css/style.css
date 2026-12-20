@@ -5741,3 +5741,498 @@ html.dark-mode .home-pub-authors a:hover {
 html.dark-mode .section-title::after {
     background: #d97373;
 }
+
+/* ==========================================
+   v2.5.0: Question-driven Bio, Compact Callout & News
+   (Inspired by Kexin Huang, Sheng Mao, Jure Leskovec)
+   ========================================== */
+.bio-questions-label {
+    margin: 0.9rem 0 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.bio-questions {
+    margin: 0 0 1rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+}
+
+.bio-questions li {
+    margin-bottom: 0.42rem;
+    font-size: 0.96rem;
+    line-height: 1.62;
+    color: var(--text-secondary);
+}
+
+.bio-questions li::marker {
+    color: #9b2c2c;
+}
+
+html.dark-mode .bio-questions li::marker {
+    color: #d97373;
+}
+
+.bio-collab-line {
+    margin-top: 0.85rem;
+    margin-bottom: 1.2rem;
+}
+
+.home-callout-compact {
+    margin-top: 0.6rem;
+    margin-bottom: 0.4rem;
+    padding: 0.72rem 1rem !important;
+    border-left: 3px solid #9b2c2c;
+}
+
+.home-callout-compact p {
+    margin: 0 !important;
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+
+html.dark-mode .home-callout-compact {
+    border-left-color: #d97373;
+}
+
+.home-section-block {
+    margin-top: 2.6rem;
+}
+
+.home-section-block .section-title {
+    margin-bottom: 1rem;
+}
+
+.news-list-compact .news-item {
+    padding: 0.34rem 0;
+    gap: 0.75rem;
+    align-items: baseline;
+}
+
+.news-list-compact .news-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.82rem;
+    white-space: nowrap;
+    color: var(--text-subtle);
+}
+
+.open-science-item {
+    list-style: none;
+}
+
+.open-science-meta {
+    margin: 0.25rem 0 0.45rem 0;
+}
+
+/* ==========================================
+   v2.6.0: Artful (Chris), Venue Badges,
+   Dual-Color Unified Experience & Awards Timeline,
+   & Home-only Vinyl Teaser
+   ========================================== */
+.name-aka {
+    font-family: 'Newsreader', Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    font-size: 0.84em;
+    color: #9b2c2c;
+    letter-spacing: 0.01em;
+    margin-left: 0.12em;
+}
+
+html.dark-mode .name-aka {
+    color: #d97373;
+}
+
+.home-pub-badge-row {
+    margin-bottom: 0.25rem;
+}
+
+.home-pub-badge {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    padding: 0.12rem 0.48rem;
+    border-radius: 3px;
+    background: rgba(100, 116, 139, 0.12);
+    color: var(--text-secondary);
+    border: 1px solid var(--border-color);
+}
+
+.home-pub-badge-top {
+    background: rgba(155, 44, 44, 0.1);
+    color: #9b2c2c;
+    border-color: rgba(155, 44, 44, 0.28);
+}
+
+html.dark-mode .home-pub-badge-top {
+    background: rgba(217, 115, 115, 0.16);
+    color: #e29595;
+    border-color: rgba(217, 115, 115, 0.35);
+}
+
+/* Unified Experience & Awards Dual-Color Timeline */
+.unified-tl-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    flex-wrap: wrap;
+    gap: 0.8rem;
+    margin-bottom: 2rem;
+}
+
+.unified-tl-header .section-title {
+    margin-bottom: 0;
+}
+
+.unified-tl-legend {
+    display: flex;
+    gap: 1.1rem;
+    font-size: 0.82rem;
+    color: var(--text-secondary);
+}
+
+.tl-legend-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+}
+
+.tl-legend-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    display: inline-block;
+}
+
+.tl-legend-exp {
+    background: #9b2c2c;
+    box-shadow: 0 0 0 2px rgba(155, 44, 44, 0.22);
+}
+
+.tl-legend-award {
+    background: #b08938;
+    box-shadow: 0 0 0 2px rgba(176, 137, 56, 0.24);
+}
+
+.unified-timeline {
+    position: relative;
+    padding-left: 2rem;
+    border-left: 1.5px solid var(--border-color);
+    margin-left: 0.5rem;
+}
+
+.tl-item {
+    position: relative;
+    padding-bottom: 1.55rem;
+}
+
+.tl-item:last-child {
+    padding-bottom: 0.25rem;
+}
+
+.tl-item-award {
+    padding-bottom: 1.15rem;
+}
+
+.tl-node {
+    position: absolute;
+    left: -2.47rem;
+    top: 0.22rem;
+    width: 13px;
+    height: 13px;
+    border-radius: 50%;
+    background: var(--bg-primary, #ffffff);
+    border: 2.5px solid #9b2c2c;
+    box-shadow: 0 0 0 3px var(--bg-primary, #ffffff);
+}
+
+.tl-node::after {
+    content: "";
+    position: absolute;
+    inset: 2px;
+    border-radius: 50%;
+    background: #9b2c2c;
+}
+
+.tl-node-award {
+    border-color: #b08938;
+}
+
+.tl-node-award::after {
+    background: #b08938;
+}
+
+html.dark-mode .tl-node-exp {
+    border-color: #d97373;
+}
+
+html.dark-mode .tl-node-exp::after {
+    background: #d97373;
+}
+
+html.dark-mode .tl-node-award {
+    border-color: #d4ae5c;
+}
+
+html.dark-mode .tl-node-award::after {
+    background: #d4ae5c;
+}
+
+.tl-date {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.8rem;
+    font-style: italic;
+    color: var(--text-subtle);
+    margin-bottom: 0.18rem;
+}
+
+.tl-title {
+    font-size: 1.04rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0 0 0.2rem;
+}
+
+.tl-org {
+    font-size: 0.9rem;
+    font-style: italic;
+    color: var(--text-secondary);
+    margin-bottom: 0.3rem;
+}
+
+.tl-desc {
+    font-size: 0.9rem;
+    line-height: 1.58;
+    color: var(--text-secondary);
+    margin: 0;
+}
+
+.tl-award-line {
+    font-size: 0.94rem;
+    font-weight: 600;
+    color: #8a6922;
+    line-height: 1.5;
+}
+
+.tl-award-line i {
+    color: #b08938;
+    margin-right: 0.35rem;
+}
+
+html.dark-mode .tl-award-line {
+    color: #dfc078;
+}
+
+html.dark-mode .tl-award-line i {
+    color: #d4ae5c;
+}
+
+.service-compact-list {
+    margin-top: 1rem;
+    max-width: 780px;
+}
+
+/* Home-only Vinyl Teaser */
+.vinyl-teaser-title {
+    margin-bottom: 0.4rem;
+}
+
+.vinyl-teaser-sub {
+    color: var(--text-secondary);
+    margin-bottom: 1.2rem;
+}
+
+.vinyl-teaser-grid {
+    display: grid;
+    grid-template-columns: repeat(6, 1fr);
+    gap: 10px;
+}
+
+.vinyl-teaser-grid a {
+    display: block;
+    aspect-ratio: 1;
+    overflow: hidden;
+    border-radius: 6px;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
+}
+
+.vinyl-teaser-grid img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s;
+}
+
+.vinyl-teaser-grid a:hover img {
+    transform: scale(1.08);
+}
+
+@media (max-width: 700px) {
+    .vinyl-teaser-grid {
+        grid-template-columns: repeat(3, 1fr);
+    }
+}
+
+/* ==========================================
+   v2.7.0: 3-Pillar Research Agenda
+   ========================================== */
+.research-agenda {
+    max-width: 920px;
+    margin: 0 auto;
+}
+
+.agenda-lead {
+    font-size: 1.05rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+    margin: 0 0 2.2rem;
+    padding-bottom: 1.2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.agenda-pillar {
+    margin-bottom: 2.8rem;
+    padding-bottom: 2.2rem;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.agenda-pillar-head {
+    margin-bottom: 0.9rem;
+}
+
+.agenda-pillar-num {
+    display: inline-block;
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    color: #9b2c2c;
+    margin-bottom: 0.3rem;
+}
+
+html.dark-mode .agenda-pillar-num {
+    color: #d97373;
+}
+
+.agenda-pillar-title {
+    font-size: 1.32rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.agenda-points {
+    margin: 0 0 1.2rem;
+    padding-left: 1.25rem;
+    list-style: disc;
+}
+
+.agenda-points li {
+    font-size: 0.96rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+    margin-bottom: 0.45rem;
+}
+
+.agenda-points li::marker {
+    color: #9b2c2c;
+}
+
+html.dark-mode .agenda-points li::marker {
+    color: #d97373;
+}
+
+.agenda-dual-visual {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+    margin: 1rem 0 1.2rem;
+}
+
+.agenda-fig {
+    margin: 0;
+    border: 1px solid var(--border-color);
+    border-radius: 6px;
+    overflow: hidden;
+    background: var(--bg-secondary, #fafafa);
+}
+
+.agenda-fig img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.agenda-fig figcaption {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 0.74rem;
+    color: var(--text-subtle);
+    padding: 0.45rem 0.7rem;
+    border-top: 1px solid var(--border-color);
+}
+
+.agenda-fig-single {
+    margin: 1rem 0 1.2rem;
+}
+
+.agenda-origin {
+    display: grid;
+    grid-template-columns: 1fr 220px;
+    gap: 1.4rem;
+    align-items: center;
+    padding: 1.25rem 1.4rem;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background: var(--bg-secondary, #fafafa);
+    margin-bottom: 1.6rem;
+}
+
+.agenda-origin-text h4 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    margin: 0 0 0.4rem;
+    color: var(--text-primary);
+}
+
+.agenda-origin-text p {
+    font-size: 0.91rem;
+    line-height: 1.6;
+    color: var(--text-secondary);
+    margin: 0 0 0.75rem;
+}
+
+.agenda-origin-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 1px solid var(--border-color);
+}
+
+.agenda-footer-link {
+    text-align: right;
+    font-size: 0.94rem;
+    font-weight: 600;
+    margin: 0;
+}
+
+.agenda-footer-link a {
+    color: #9b2c2c;
+}
+
+html.dark-mode .agenda-footer-link a {
+    color: #d97373;
+}
+
+@media (max-width: 720px) {
+    .agenda-dual-visual,
+    .agenda-origin {
+        grid-template-columns: 1fr;
+    }
+    .agenda-origin-img {
+        height: 180px;
+    }
+}
