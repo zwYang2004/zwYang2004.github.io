@@ -5832,17 +5832,17 @@ html.dark-mode .home-callout-compact {
    & Home-only Vinyl Teaser
    ========================================== */
 .name-aka {
-    font-family: 'Newsreader', Georgia, serif;
-    font-style: italic;
+    font-family: inherit;
+    font-style: normal;
     font-weight: 400;
-    font-size: 0.84em;
-    color: #9b2c2c;
-    letter-spacing: 0.01em;
-    margin-left: 0.12em;
+    font-size: 0.86em;
+    color: var(--text-secondary);
+    letter-spacing: 0;
+    margin-left: 0.14em;
 }
 
 html.dark-mode .name-aka {
-    color: #d97373;
+    color: var(--text-secondary);
 }
 
 .home-pub-badge-row {
